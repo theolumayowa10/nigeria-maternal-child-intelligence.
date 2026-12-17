@@ -1,6 +1,8 @@
 # Nigeria Maternal & Child Care Intelligence
 
-![Diagnosis page in the Power BI project](docs/preview/powerbi/diagnosis.png)
+![Overview](dashboard/overview.png)
+![Diagnosis](dashboard/diagnosis.png)
+![Action](dashboard/action.png)
 
 **Open it:** `powerbi/pbip/NigeriaMCH.pbip` in Power BI Desktop (data embedded, nothing to connect). See `docs/BUILD_GUIDE.md`.
 
