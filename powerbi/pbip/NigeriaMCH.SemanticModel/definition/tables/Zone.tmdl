@@ -1,0 +1,84 @@
+table Zone
+	lineageTag: 5e71442b-5556-5587-b782-3cfa6c85f5c5
+
+	column Zone
+		dataType: string
+		lineageTag: d366424c-248c-5f1b-9f8f-c89eacedff14
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column PHCs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36668e27-ecb6-5c92-aeb1-59271272bb56
+		summarizeBy: none
+		sourceColumn: PHCs
+
+		annotation SummarizationSetBy = User
+
+	column 'Avg PHC readiness'
+		dataType: double
+		formatString: 0.0
+		lineageTag: c0e9ab4d-2c19-57b0-b800-24333d9620b7
+		summarizeBy: none
+		sourceColumn: Avg PHC readiness
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs functional %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 72ebd529-9f27-5533-a2b7-ae78d2029e2b
+		summarizeBy: none
+		sourceColumn: PHCs functional %
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs in dark wards %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2eb0dba5-960d-55f2-b312-846f65247e1d
+		summarizeBy: none
+		sourceColumn: PHCs in dark wards %
+
+		annotation SummarizationSetBy = User
+
+	column Population
+		dataType: double
+		formatString: #,0
+		lineageTag: 56dda8fe-2caf-593a-9792-55fe4191623f
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = User
+
+	column 'People per PHC'
+		dataType: double
+		formatString: #,0
+		lineageTag: 6b70c1af-163c-5bb0-962a-9f6f9c51745c
+		summarizeBy: none
+		sourceColumn: People per PHC
+
+		annotation SummarizationSetBy = User
+
+	partition Zone = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Zone = text, PHCs = Int64.Type, #"Avg PHC readiness" = number, #"PHCs functional %" = number, #"PHCs in dark wards %" = number, Population = number, #"People per PHC" = number],
+				        {
+						{"North Central", 11258, 62.95, 39.86, 58.1, 36251561, 3293},
+						{"North East", 6909, 58.67, 25.97, 59.56, 32046537.5, 4669},
+						{"North West", 10220, 59.3, 26.72, 56.59, 57601397.9, 5653},
+						{"South East", 6614, 66.11, 52.95, 50.6, 26246255.2, 4050},
+						{"South South", 5390, 66.85, 42.65, 45.27, 34633019.3, 6627},
+						{"South West", 9161, 74.03, 60.26, 23.37, 48309043.2, 5292}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

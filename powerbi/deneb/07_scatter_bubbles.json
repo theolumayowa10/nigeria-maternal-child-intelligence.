@@ -1,0 +1,145 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Label",
+      "X",
+      "Y",
+      "Size",
+      "Colour Group",
+      "Show Label (bool)",
+      "Reference Y (optional)"
+    ],
+    "reference": "'Season-wide sales and margin by product' and 'Campaign spend and contribution' scatters"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "opacity": 0.6
+      },
+      "encoding": {
+        "y": {
+          "field": "Reference Y",
+          "type": "quantitative",
+          "title": null
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.8,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "X",
+          "type": "quantitative",
+          "axis": {
+            "format": "~s",
+            "grid": true
+          },
+          "title": null
+        },
+        "y": {
+          "field": "Y",
+          "type": "quantitative",
+          "axis": {
+            "format": "~s"
+          },
+          "title": null
+        },
+        "size": {
+          "field": "Size",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "range": [
+              30,
+              600
+            ]
+          }
+        },
+        "color": {
+          "field": "Colour Group",
+          "type": "nominal",
+          "scale": {
+            "scheme": "pbiColorNominal"
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Label"
+          },
+          {
+            "field": "X",
+            "format": ",.0f"
+          },
+          {
+            "field": "Y",
+            "format": ",.1f"
+          },
+          {
+            "field": "Size",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum['Show Label']"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "field": "X",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Label"
+        }
+      }
+    }
+  ]
+}

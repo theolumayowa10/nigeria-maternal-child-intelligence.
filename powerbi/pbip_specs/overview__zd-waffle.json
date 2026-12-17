@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "100",
+      "as": "full"
+    },
+    {
+      "calculate": "format(datum['Zero-dose %'], '.0f') + ' of 100'",
+      "as": "lab"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Zone",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "Zero-dose %",
+        "order": "descending"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "labelPadding": 8
+      }
+    },
+    "tooltip": [
+      {
+        "field": "Zone"
+      },
+      {
+        "field": "Zero-dose %",
+        "format": ".1f",
+        "title": "Zero-dose, % of children"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 14,
+        "cornerRadius": 7,
+        "color": "#223036"
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "height": 14,
+        "cornerRadius": 7
+      },
+      "encoding": {
+        "x": {
+          "field": "Zero-dose %",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum['Zero-dose %'] >= 25",
+            "value": "#E0858A"
+          },
+          "value": "#8A5457"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#E6ECEC"
+      },
+      "encoding": {
+        "x": {
+          "field": "Zero-dose %",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

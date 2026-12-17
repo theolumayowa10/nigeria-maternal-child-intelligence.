@@ -1,0 +1,131 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Category",
+      "Value",
+      "Marker (e.g. Component Max, Facility Delivery %)",
+      "Marker Style ('tick' or 'dot')"
+    ],
+    "reference": "'Sales and contribution by event' bar + dot (Overview) and 'Break-even vs actual discount' bar + tick (Pricing)"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "encoding": {
+    "y": {
+      "field": "Category",
+      "type": "nominal",
+      "sort": {
+        "field": "Value",
+        "order": "descending"
+      },
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 9,
+        "cornerRadius": 2,
+        "color": {
+          "expr": "pbiColor(0)"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "Value",
+          "type": "quantitative",
+          "title": null,
+          "axis": null
+        },
+        "tooltip": [
+          {
+            "field": "Category"
+          },
+          {
+            "field": "Value",
+            "format": ",.1f"
+          },
+          {
+            "field": "Marker",
+            "format": ",.1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum['Marker Style'] != 'dot'"
+        }
+      ],
+      "mark": {
+        "type": "tick",
+        "thickness": 2.5,
+        "size": 16,
+        "color": {
+          "expr": "pbiColor(1)"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "Marker",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum['Marker Style'] == 'dot'"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "stroke": "white",
+        "strokeWidth": 2,
+        "color": {
+          "expr": "pbiColor(1)"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "Marker",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "x": {
+          "expr": "width+48"
+        },
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "Value",
+          "format": ",.1f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

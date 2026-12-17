@@ -1,0 +1,475 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "priority-table",
+  "position": {
+    "x": 632,
+    "y": 436,
+    "z": 1500,
+    "height": 272,
+    "width": 632,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Rank"
+                }
+              },
+              "queryRef": "Priority List.Rank",
+              "nativeQueryRef": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "LGA"
+                }
+              },
+              "queryRef": "Priority List.LGA",
+              "nativeQueryRef": "LGA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Action"
+                }
+              },
+              "queryRef": "Priority List.Action",
+              "nativeQueryRef": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Population"
+                }
+              },
+              "queryRef": "Priority List.Population",
+              "nativeQueryRef": "Population"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Rank p05"
+                }
+              },
+              "queryRef": "Priority List.Rank p05",
+              "nativeQueryRef": "Rank p05"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Rank p95"
+                }
+              },
+              "queryRef": "Priority List.Rank p95",
+              "nativeQueryRef": "Rank p95"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority List"
+                    }
+                  },
+                  "Property": "Funded at ₦1bn"
+                }
+              },
+              "queryRef": "Priority List.Funded at ₦1bn",
+              "nativeQueryRef": "Funded at ₦1bn"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"transform\": [\n    {\n      \"filter\": \"datum.Rank <= 10\"\n    },\n    {\n      \"calculate\": \"datum.LGA\",\n      \"as\": \"Row\"\n    }\n  ],\n  \"encoding\": {\n    \"y\": {\n      \"field\": \"Row\",\n      \"type\": \"nominal\",\n      \"title\": null,\n      \"sort\": {\n        \"field\": \"Rank\"\n      },\n      \"axis\": {\n        \"labelColor\": \"#C3CDCF\",\n        \"labelFontSize\": 10,\n        \"labelLimit\": 160,\n        \"labelPadding\": 8\n      }\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"LGA\"\n      },\n      {\n        \"field\": \"Action\"\n      },\n      {\n        \"field\": \"Population\",\n        \"format\": \",.0f\"\n      },\n      {\n        \"field\": \"Rank\"\n      },\n      {\n        \"field\": \"Rank p05\",\n        \"title\": \"Best rank\"\n      },\n      {\n        \"field\": \"Rank p95\",\n        \"title\": \"Worst rank\"\n      },\n      {\n        \"field\": \"Funded at ₦1bn\"\n      }\n    ]\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 3,\n        \"strokeCap\": \"round\",\n        \"color\": \"#55636A\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Rank p05\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              150\n            ]\n          },\n          \"title\": null,\n          \"axis\": {\n            \"tickCount\": 3,\n            \"grid\": false,\n            \"labelColor\": \"#55636A\"\n          }\n        },\n        \"x2\": {\n          \"field\": \"Rank p95\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"circle\",\n        \"size\": 80,\n        \"color\": \"#3D8597\",\n        \"opacity\": 1,\n        \"stroke\": \"#192225\",\n        \"strokeWidth\": 1.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Rank\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"x\": \"width\",\n        \"dx\": 10,\n        \"fontSize\": 10,\n        \"color\": \"#C3CDCF\"\n      },\n      \"encoding\": {\n        \"x\": null,\n        \"text\": {\n          \"field\": \"Action\"\n        }\n      }\n    }\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\"\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"background\": null,\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"padding\": 4,\n  \"axis\": {\n    \"labelColor\": \"#8C989C\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"titleFontSize\": 10,\n    \"titleFontWeight\": \"normal\",\n    \"domain\": false,\n    \"ticks\": false,\n    \"gridColor\": \"#223036\",\n    \"labelPadding\": 4\n  },\n  \"legend\": {\n    \"labelColor\": \"#C3CDCF\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"orient\": \"top\",\n    \"symbolSize\": 60,\n    \"symbolType\": \"circle\",\n    \"title\": null\n  },\n  \"text\": {\n    \"color\": \"#C3CDCF\",\n    \"fontSize\": 10\n  },\n  \"title\": {\n    \"color\": \"#E6ECEC\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "272.0D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "632.0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#192225'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#26323A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 10 priority LGAs'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6ECEC'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dot is the rank, line is the likely range'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8C989C'"
+                    }
+                  }
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Rank",
+      "Value",
+      "Guide (optional constant, e.g. 10000)",
+      "Col Series 1",
+      "Col Negative",
+      "Col Grid",
+      "Col Ink 2"
+    ],
+    "reference": "'Sales by week' area charts, row 2 of Overview. Here: LGAs ranked by an access measure."
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "params": [
+    {
+      "name": "s1",
+      "expr": "data('dataset')[0]['Col Series 1']"
+    },
+    {
+      "name": "neg",
+      "expr": "data('dataset')[0]['Col Negative']"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "line": {
+          "strokeWidth": 2,
+          "color": {
+            "expr": "s1"
+          }
+        },
+        "color": {
+          "x1": 1,
+          "y1": 1,
+          "x2": 1,
+          "y2": 0,
+          "gradient": "linear",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "rgba(42,98,184,0.02)"
+            },
+            {
+              "offset": 1,
+              "color": "rgba(42,98,184,0.35)"
+            }
+          ]
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "Value",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "tickCount": 3,
+            "format": "~s"
+          }
+        },
+        "x": {
+          "field": "Rank",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "values": [
+              1,
+              774
+            ],
+            "labelExpr": "datum.value==1?'Best-served LGA':'Least-served'"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "color": {
+          "expr": "neg"
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "Guide",
+          "type": "quantitative"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "encodings": [
+              "x"
+            ],
+            "on": "pointerover",
+            "nearest": true,
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "opacity": 0.001
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "Rank",
+            "title": "LGA rank"
+          },
+          {
+            "field": "Value",
+            "format": ",.1f"
+          }
+        ],
+        "x": {
+          "field": "Rank",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "values": [
+              1,
+              774
+            ],
+            "labelExpr": "datum.value==1?'Best-served LGA':'Least-served'"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60,
+        "color": {
+          "expr": "s1"
+        },
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "Value",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "Rank",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "values": [
+              1,
+              774
+            ],
+            "labelExpr": "datum.value==1?'Best-served LGA':'Least-served'"
+          }
+        }
+      }
+    }
+  ]
+}

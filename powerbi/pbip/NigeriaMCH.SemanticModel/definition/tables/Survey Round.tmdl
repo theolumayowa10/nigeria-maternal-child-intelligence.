@@ -1,0 +1,37 @@
+table 'Survey Round'
+	lineageTag: 4b0c7fed-38d0-5b98-a302-0e189a5e9eda
+
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ad20ebf-f5c8-57ea-9bbb-e0627f4f6276
+		summarizeBy: none
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = User
+
+	column 'Round label'
+		dataType: string
+		lineageTag: 3f988442-6d18-5557-8248-3f78c433dd5c
+		summarizeBy: none
+		sourceColumn: Round label
+		sortByColumn: Round
+
+		annotation SummarizationSetBy = User
+
+	partition 'Survey Round' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Round = Int64.Type, #"Round label" = text],
+				        {
+						{2013, "NDHS 2013"},
+						{2018, "NDHS 2018"},
+						{2024, "NDHS 2023/24"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

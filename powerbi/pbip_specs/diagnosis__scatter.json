@@ -1,0 +1,152 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.9,
+        "stroke": "#192225",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "Avg PHC readiness",
+          "type": "quantitative",
+          "scale": {
+            "zero": false
+          },
+          "title": "Avg PHC readiness (0-100)"
+        },
+        "y": {
+          "field": "Skilled birth 2023/24",
+          "type": "quantitative",
+          "title": "Skilled birth %",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Northern states",
+              "Southern states"
+            ],
+            "range": [
+              "#C49D4E",
+              "#7CC3C5"
+            ]
+          }
+        },
+        "size": {
+          "value": 60
+        },
+        "tooltip": [
+          {
+            "field": "State"
+          },
+          {
+            "field": "Avg PHC readiness",
+            "format": ".1f"
+          },
+          {
+            "field": "Skilled birth 2023/24",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "Skilled birth 2023/24",
+          "on": "Avg PHC readiness"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "color": "#C49D4E"
+      },
+      "encoding": {
+        "x": {
+          "field": "Avg PHC readiness",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Skilled birth 2023/24",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "hi"
+            }
+          ],
+          "sort": [
+            {
+              "field": "Skilled birth 2023/24",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "lo"
+            }
+          ],
+          "sort": [
+            {
+              "field": "Skilled birth 2023/24"
+            }
+          ]
+        },
+        {
+          "filter": "datum.hi <= 2 || datum.lo <= 2"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 9,
+        "color": "#8C989C"
+      },
+      "encoding": {
+        "x": {
+          "field": "Avg PHC readiness",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Skilled birth 2023/24",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "State"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

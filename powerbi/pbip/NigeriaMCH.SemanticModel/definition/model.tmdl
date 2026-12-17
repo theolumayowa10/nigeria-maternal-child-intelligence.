@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Key Measures", "Survey Round", "Budget", "National Round", "National Trend", "Annual", "State Outcome", "Zone Outcome", "State", "Zone", "Association", "Lorenz", "Strategy", "Strategy Frontier", "LGA", "Priority List", "Zone Funding", "Facility KPI", "Readiness Component"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Key Measures'
+ref table 'Survey Round'
+ref table Budget
+ref table 'National Round'
+ref table 'National Trend'
+ref table Annual
+ref table 'State Outcome'
+ref table 'Zone Outcome'
+ref table State
+ref table Zone
+ref table Association
+ref table Lorenz
+ref table Strategy
+ref table 'Strategy Frontier'
+ref table LGA
+ref table 'Priority List'
+ref table 'Zone Funding'
+ref table 'Facility KPI'
+ref table 'Readiness Component'
+
+ref cultureInfo en-US

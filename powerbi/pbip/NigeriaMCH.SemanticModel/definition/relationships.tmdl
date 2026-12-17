@@ -1,0 +1,19 @@
+relationship d2c2b90f-5d61-5c3f-b58c-d5bb1e07ba81
+	fromColumn: 'State Outcome'.Round
+	toColumn: 'Survey Round'.Round
+
+relationship 82d271ff-d7b3-5f98-9388-0e1744724294
+	fromColumn: 'Zone Outcome'.Round
+	toColumn: 'Survey Round'.Round
+
+relationship 94b7c0f6-c127-526c-8125-9516bc13222a
+	fromColumn: 'National Round'.Round
+	toColumn: 'Survey Round'.Round
+
+relationship 8ca3ef48-a250-5bb3-99ba-9f7409871a84
+	fromColumn: Strategy.Budget
+	toColumn: Budget.Budget
+
+relationship 6cce601e-3e20-521a-94d5-59846b46f6c0
+	fromColumn: 'Zone Funding'.Budget
+	toColumn: Budget.Budget

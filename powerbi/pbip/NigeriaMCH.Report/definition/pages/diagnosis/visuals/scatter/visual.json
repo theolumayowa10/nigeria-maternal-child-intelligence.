@@ -1,0 +1,433 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "scatter",
+  "position": {
+    "x": 660,
+    "y": 166,
+    "z": 1300,
+    "height": 272,
+    "width": 604,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "State"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "State.State",
+              "nativeQueryRef": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "State"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "State.Region",
+              "nativeQueryRef": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "State"
+                    }
+                  },
+                  "Property": "Avg PHC readiness"
+                }
+              },
+              "queryRef": "State.Avg PHC readiness",
+              "nativeQueryRef": "Avg PHC readiness"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "State"
+                    }
+                  },
+                  "Property": "Skilled birth 2023/24"
+                }
+              },
+              "queryRef": "State.Skilled birth 2023/24",
+              "nativeQueryRef": "Skilled birth 2023/24"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"circle\",\n        \"opacity\": 0.9,\n        \"stroke\": \"#192225\",\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Avg PHC readiness\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"zero\": false\n          },\n          \"title\": \"Avg PHC readiness (0-100)\"\n        },\n        \"y\": {\n          \"field\": \"Skilled birth 2023/24\",\n          \"type\": \"quantitative\",\n          \"title\": \"Skilled birth %\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              100\n            ]\n          },\n          \"axis\": {\n            \"tickCount\": 5\n          }\n        },\n        \"color\": {\n          \"field\": \"Region\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"Northern states\",\n              \"Southern states\"\n            ],\n            \"range\": [\n              \"#C49D4E\",\n              \"#7CC3C5\"\n            ]\n          }\n        },\n        \"size\": {\n          \"value\": 60\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"State\"\n          },\n          {\n            \"field\": \"Avg PHC readiness\",\n            \"format\": \".1f\"\n          },\n          {\n            \"field\": \"Skilled birth 2023/24\",\n            \"format\": \".1f\"\n          }\n        ]\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"regression\": \"Skilled birth 2023/24\",\n          \"on\": \"Avg PHC readiness\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeDash\": [\n          4,\n          3\n        ],\n        \"color\": \"#C49D4E\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Avg PHC readiness\",\n          \"type\": \"quantitative\"\n        },\n        \"y\": {\n          \"field\": \"Skilled birth 2023/24\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"window\": [\n            {\n              \"op\": \"rank\",\n              \"as\": \"hi\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"Skilled birth 2023/24\",\n              \"order\": \"descending\"\n            }\n          ]\n        },\n        {\n          \"window\": [\n            {\n              \"op\": \"rank\",\n              \"as\": \"lo\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"Skilled birth 2023/24\"\n            }\n          ]\n        },\n        {\n          \"filter\": \"datum.hi <= 2 || datum.lo <= 2\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"dx\": 7,\n        \"fontSize\": 9,\n        \"color\": \"#8C989C\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Avg PHC readiness\",\n          \"type\": \"quantitative\"\n        },\n        \"y\": {\n          \"field\": \"Skilled birth 2023/24\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"State\"\n        }\n      }\n    }\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\"\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"background\": null,\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"padding\": 4,\n  \"axis\": {\n    \"labelColor\": \"#8C989C\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"titleFontSize\": 10,\n    \"titleFontWeight\": \"normal\",\n    \"domain\": false,\n    \"ticks\": false,\n    \"gridColor\": \"#223036\",\n    \"labelPadding\": 4\n  },\n  \"legend\": {\n    \"labelColor\": \"#C3CDCF\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"orient\": \"top\",\n    \"symbolSize\": 60,\n    \"symbolType\": \"circle\",\n    \"title\": null\n  },\n  \"text\": {\n    \"color\": \"#C3CDCF\",\n    \"fontSize\": 10\n  },\n  \"title\": {\n    \"color\": \"#E6ECEC\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "272.0D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "604.0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#192225'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#26323A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PHC readiness vs skilled birth'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6ECEC'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Each dot is a state'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8C989C'"
+                    }
+                  }
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

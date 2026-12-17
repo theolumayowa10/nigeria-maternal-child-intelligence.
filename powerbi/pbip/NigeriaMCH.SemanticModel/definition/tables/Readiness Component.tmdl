@@ -1,0 +1,47 @@
+table 'Readiness Component'
+	lineageTag: 491ee7db-beee-51ba-a7f4-292e26ace753
+
+	column Component
+		dataType: string
+		lineageTag: 2dde00ed-75ea-5dc4-933a-4d0384556987
+		summarizeBy: none
+		sourceColumn: Component
+
+		annotation SummarizationSetBy = User
+
+	column Points
+		dataType: double
+		formatString: 0.0
+		lineageTag: 39fc7df9-25f0-59e6-9cdb-000f8b00235f
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column Maximum
+		dataType: double
+		formatString: 0
+		lineageTag: 629ea5c7-a689-5a45-ad84-1e2679d3ec56
+		summarizeBy: none
+		sourceColumn: Maximum
+
+		annotation SummarizationSetBy = User
+
+	partition 'Readiness Component' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Component = text, Points = number, Maximum = number],
+				        {
+						{"Operating status", 23.2, 35},
+						{"Power", 9.7, 25},
+						{"Service scope", 16.2, 20},
+						{"Verified location", 7.1, 10},
+						{"Public, BHCPF-eligible", 8.2, 10}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

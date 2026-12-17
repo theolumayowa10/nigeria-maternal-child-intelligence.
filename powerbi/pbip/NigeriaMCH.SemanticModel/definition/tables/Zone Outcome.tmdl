@@ -1,0 +1,87 @@
+table 'Zone Outcome'
+	lineageTag: a6f0c150-e61a-59df-a826-e8d7a15ef81c
+
+	column Zone
+		dataType: string
+		lineageTag: 6246a42c-89f4-5d2b-a133-6921fb7ddd4f
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 5918b3b7-6f1f-5f82-8f85-6424bdddd310
+		summarizeBy: none
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8e8b3632-a446-58ed-b87d-29c97f9a5b2e
+		summarizeBy: none
+		sourceColumn: Skilled birth %
+
+		annotation SummarizationSetBy = User
+
+	column 'Facility delivery %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: ee90db80-c4f2-5aa4-902d-8044449aecd5
+		summarizeBy: none
+		sourceColumn: Facility delivery %
+
+		annotation SummarizationSetBy = User
+
+	column 'Zero-dose %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cb0280f1-5557-5230-ba1a-81f1c16da5e6
+		summarizeBy: none
+		sourceColumn: Zero-dose %
+
+		annotation SummarizationSetBy = User
+
+	column U5MR
+		dataType: double
+		formatString: 0
+		lineageTag: 7d558e1e-54da-53b7-9625-ce0078ccc42d
+		summarizeBy: none
+		sourceColumn: U5MR
+
+		annotation SummarizationSetBy = User
+
+	partition 'Zone Outcome' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Zone = text, Round = Int64.Type, #"Skilled birth %" = number, #"Facility delivery %" = number, #"Zero-dose %" = number, U5MR = number],
+				        {
+						{"North Central", 2013, 48.7, 47.9, 17.3, 100},
+						{"North East", 2013, 22.7, 21.9, 45.3, 160},
+						{"North West", 2013, 13.1, 12.3, 20.8, 185},
+						{"South East", 2013, 84.3, 80.1, 7.2, 131},
+						{"South West", 2013, 82.6, 74.7, 10.3, 90},
+						{"South South", 2013, 56.9, 51.3, 9.4, 91},
+						{"North Central", 2018, 53.2, 51.7, 14.1, 95},
+						{"North East", 2018, 28.8, 29.4, 23.9, 134},
+						{"North West", 2018, 19.6, 16.4, 30.8, 187},
+						{"South East", 2018, 85.8, 81.4, 5.2, 75},
+						{"South West", 2018, 85.8, 76, 7, 62},
+						{"South South", 2018, 63.9, 48.7, 10.5, 73},
+						{"North Central", 2024, 54.6, 49.7, 35.1, 65},
+						{"North East", 2024, 32.3, 37.2, 26, 127},
+						{"North West", 2024, 25.6, 21.9, 46.6, 140},
+						{"South East", 2024, 88.1, 86.7, 5.1, 70},
+						{"South West", 2024, 84.9, 82.5, 12.1, 42},
+						{"South South", 2024, 76.6, 64.8, 10.2, 50}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

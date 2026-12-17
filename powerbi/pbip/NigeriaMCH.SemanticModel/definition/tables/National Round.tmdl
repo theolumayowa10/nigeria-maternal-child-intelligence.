@@ -1,0 +1,127 @@
+table 'National Round'
+	lineageTag: d65e843e-2767-506c-adc2-c785097dda05
+
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: f749d986-a39c-56ed-a780-cf914a501a8f
+		summarizeBy: none
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 472e9941-daa0-5239-be18-ce72c3e77cba
+		summarizeBy: none
+		sourceColumn: Skilled birth %
+
+		annotation SummarizationSetBy = User
+
+	column 'Facility delivery %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: d77af697-e7b4-54af-9baf-360b1803b145
+		summarizeBy: none
+		sourceColumn: Facility delivery %
+
+		annotation SummarizationSetBy = User
+
+	column 'ANC4 %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 16478d07-3b22-552c-8acf-c0fc46b2a1e1
+		summarizeBy: none
+		sourceColumn: ANC4 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Basic vaccination %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: d001596a-f525-5611-95e9-de1d33299bc9
+		summarizeBy: none
+		sourceColumn: Basic vaccination %
+
+		annotation SummarizationSetBy = User
+
+	column 'Partly vaccinated %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5321623b-4ccb-506b-b836-f0e4c7b258e9
+		summarizeBy: none
+		sourceColumn: Partly vaccinated %
+
+		annotation SummarizationSetBy = User
+
+	column 'Zero-dose %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cb38ebd8-498a-559f-be6e-afe7be239b57
+		summarizeBy: none
+		sourceColumn: Zero-dose %
+
+		annotation SummarizationSetBy = User
+
+	column U5MR
+		dataType: double
+		formatString: 0
+		lineageTag: f63edd64-f4f0-577e-8471-6c56ea30ad08
+		summarizeBy: none
+		sourceColumn: U5MR
+
+		annotation SummarizationSetBy = User
+
+	column NMR
+		dataType: double
+		formatString: 0
+		lineageTag: 4bc06637-f563-5fe7-adad-b06f14580e73
+		summarizeBy: none
+		sourceColumn: NMR
+
+		annotation SummarizationSetBy = User
+
+	column 'Neonatal deaths'
+		dataType: double
+		formatString: 0
+		lineageTag: 922b012c-1fc1-5fd0-86c9-f0e640c44908
+		summarizeBy: none
+		sourceColumn: Neonatal deaths
+
+		annotation SummarizationSetBy = User
+
+	column 'Post-neonatal deaths'
+		dataType: double
+		formatString: 0
+		lineageTag: 997fa7c2-823a-5ed8-8d11-ea2a47039d09
+		summarizeBy: none
+		sourceColumn: Post-neonatal deaths
+
+		annotation SummarizationSetBy = User
+
+	column 'Age 1-4 deaths'
+		dataType: double
+		formatString: 0
+		lineageTag: 0ac35d10-4b73-5a5e-8ac8-9dfd148108e0
+		summarizeBy: none
+		sourceColumn: Age 1-4 deaths
+
+		annotation SummarizationSetBy = User
+
+	partition 'National Round' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Round = Int64.Type, #"Skilled birth %" = number, #"Facility delivery %" = number, #"ANC4 %" = number, #"Basic vaccination %" = number, #"Partly vaccinated %" = number, #"Zero-dose %" = number, U5MR = number, NMR = number, #"Neonatal deaths" = number, #"Post-neonatal deaths" = number, #"Age 1-4 deaths" = number],
+				        {
+						{2013, 40.2, 37.7, 51.1, 25.3, 54, 20.7, 128, 37, 37, 32, 59},
+						{2018, 45.3, 41, 56.2, 31.3, 49.5, 19.2, 132, 39, 39, 28, 65},
+						{2024, 45.7, 43.3, 52.4, 39.4, 29.7, 30.9, 110, 41, 41, 22, 47}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

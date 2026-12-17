@@ -1,0 +1,89 @@
+facility_type_key,care_level,facility_type,service_scope
+1,Primary,Clinic,Clinic services
+2,Primary,Cottage Hospital,Full MNCH package
+3,Primary,Dental Clinic,Clinic services
+4,Primary,Dental Hospital,Full MNCH package
+5,Primary,Diagnostic / Laboratory Center,Unclassified
+6,Primary,Eye Clinic,Clinic services
+7,Primary,Eye Hospital,Full MNCH package
+8,Primary,Federal Medical Center,Full MNCH package
+9,Primary,General Hospital,Full MNCH package
+10,Primary,Health Center,Full MNCH package
+11,Primary,Health Post,Basic outreach
+12,Primary,Hospital,Full MNCH package
+13,Primary,Maternity Home,Full MNCH package
+14,Primary,Medical Center,Full MNCH package
+15,Primary,Not recorded,Unclassified
+16,Primary,Nursing / Convalescent Home,Unclassified
+17,Primary,Outreach Center,Unclassified
+18,Primary,Primary Health Center,Full MNCH package
+19,Primary,Primary Health Clinic,Clinic services
+20,Primary,Specialist Clinic,Clinic services
+21,Primary,Specialist Hospital,Full MNCH package
+22,Primary,Unclassified,Unclassified
+23,Primary,Unknown,Unclassified
+24,Secondary,Clinic,Clinic services
+25,Secondary,Cottage Hospital,Full MNCH package
+26,Secondary,Dental Clinic,Clinic services
+27,Secondary,Dental Hospital,Full MNCH package
+28,Secondary,Diagnostic / Laboratory Center,Unclassified
+29,Secondary,Eye Clinic,Clinic services
+30,Secondary,Eye Hospital,Full MNCH package
+31,Secondary,Federal Medical Center,Full MNCH package
+32,Secondary,General Hospital,Full MNCH package
+33,Secondary,Health Center,Full MNCH package
+34,Secondary,Health Post,Basic outreach
+35,Secondary,Hospital,Full MNCH package
+36,Secondary,Maternity Home,Full MNCH package
+37,Secondary,Medical Center,Full MNCH package
+38,Secondary,Not recorded,Unclassified
+39,Secondary,Nursing / Convalescent Home,Unclassified
+40,Secondary,Primary Health Center,Full MNCH package
+41,Secondary,Primary Health Clinic,Clinic services
+42,Secondary,Specialist Clinic,Clinic services
+43,Secondary,Specialist Hospital,Full MNCH package
+44,Secondary,Teaching/Tertiary Hospital,Full MNCH package
+45,Secondary,Unclassified,Unclassified
+46,Secondary,Unknown,Unclassified
+47,Tertiary,Clinic,Clinic services
+48,Tertiary,Cottage Hospital,Full MNCH package
+49,Tertiary,Dental Clinic,Clinic services
+50,Tertiary,Diagnostic / Laboratory Center,Unclassified
+51,Tertiary,Eye Clinic,Clinic services
+52,Tertiary,Federal Medical Center,Full MNCH package
+53,Tertiary,General Hospital,Full MNCH package
+54,Tertiary,Health Center,Full MNCH package
+55,Tertiary,Hospital,Full MNCH package
+56,Tertiary,Maternity Home,Full MNCH package
+57,Tertiary,Medical Center,Full MNCH package
+58,Tertiary,Not recorded,Unclassified
+59,Tertiary,Nursing / Convalescent Home,Unclassified
+60,Tertiary,Outreach Center,Unclassified
+61,Tertiary,Primary Health Center,Full MNCH package
+62,Tertiary,Primary Health Clinic,Clinic services
+63,Tertiary,Specialist Clinic,Clinic services
+64,Tertiary,Specialist Hospital,Full MNCH package
+65,Tertiary,Teaching/Tertiary Hospital,Full MNCH package
+66,Unknown,Clinic,Clinic services
+67,Unknown,Cottage Hospital,Full MNCH package
+68,Unknown,Dental Clinic,Clinic services
+69,Unknown,Dental Hospital,Full MNCH package
+70,Unknown,Diagnostic / Laboratory Center,Unclassified
+71,Unknown,Eye Clinic,Clinic services
+72,Unknown,Eye Hospital,Full MNCH package
+73,Unknown,Federal Medical Center,Full MNCH package
+74,Unknown,General Hospital,Full MNCH package
+75,Unknown,Health Center,Full MNCH package
+76,Unknown,Health Post,Basic outreach
+77,Unknown,Hospital,Full MNCH package
+78,Unknown,Maternity Home,Full MNCH package
+79,Unknown,Medical Center,Full MNCH package
+80,Unknown,Not recorded,Unclassified
+81,Unknown,Nursing / Convalescent Home,Unclassified
+82,Unknown,Outreach Center,Unclassified
+83,Unknown,Primary Health Center,Full MNCH package
+84,Unknown,Primary Health Clinic,Clinic services
+85,Unknown,Specialist Clinic,Clinic services
+86,Unknown,Specialist Hospital,Full MNCH package
+87,Unknown,Teaching/Tertiary Hospital,Full MNCH package
+88,Unknown,Unclassified,Unclassified

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "filter": "datum.Rank <= 10"
+    },
+    {
+      "calculate": "datum.LGA",
+      "as": "Row"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Row",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "Rank"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "labelFontSize": 10,
+        "labelLimit": 160,
+        "labelPadding": 8
+      }
+    },
+    "tooltip": [
+      {
+        "field": "LGA"
+      },
+      {
+        "field": "Action"
+      },
+      {
+        "field": "Population",
+        "format": ",.0f"
+      },
+      {
+        "field": "Rank"
+      },
+      {
+        "field": "Rank p05",
+        "title": "Best rank"
+      },
+      {
+        "field": "Rank p95",
+        "title": "Worst rank"
+      },
+      {
+        "field": "Funded at ₦1bn"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "strokeCap": "round",
+        "color": "#55636A"
+      },
+      "encoding": {
+        "x": {
+          "field": "Rank p05",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              150
+            ]
+          },
+          "title": null,
+          "axis": {
+            "tickCount": 3,
+            "grid": false,
+            "labelColor": "#55636A"
+          }
+        },
+        "x2": {
+          "field": "Rank p95"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 80,
+        "color": "#3D8597",
+        "opacity": 1,
+        "stroke": "#192225",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "Rank",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "x": "width",
+        "dx": 10,
+        "fontSize": 10,
+        "color": "#C3CDCF"
+      },
+      "encoding": {
+        "x": null,
+        "text": {
+          "field": "Action"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

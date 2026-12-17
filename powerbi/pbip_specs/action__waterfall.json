@@ -1,0 +1,106 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "replace(replace(datum.Zone, 'North ', 'N '), 'South ', 'S ')",
+      "as": "Z"
+    },
+    {
+      "window": [
+        {
+          "op": "sum",
+          "field": "Naira millions",
+          "as": "end"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Naira millions",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.end - datum['Naira millions']",
+      "as": "start"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "Z",
+      "type": "nominal",
+      "sort": {
+        "field": "Naira millions",
+        "order": "descending"
+      },
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "labelColor": "#C3CDCF"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "Zone"
+      },
+      {
+        "field": "Naira millions",
+        "format": ",.0f",
+        "title": "₦ millions"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#3D8597",
+        "width": {
+          "band": 0.7
+        },
+        "cornerRadius": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "start",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "tickCount": 3,
+            "labelColor": "#55636A",
+            "gridDash": [
+              2,
+              3
+            ]
+          }
+        },
+        "y2": {
+          "field": "end"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": -8,
+        "fontSize": 10.5,
+        "color": "#C3CDCF"
+      },
+      "encoding": {
+        "y": {
+          "field": "end",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Naira millions",
+          "format": ",.0f"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "a": 0
+          },
+          {
+            "a": 1
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "color": "#55636A"
+      },
+      "encoding": {
+        "x": {
+          "field": "a",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "a",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "area",
+        "color": "#E0858A",
+        "opacity": 0.18
+      },
+      "encoding": {
+        "x": {
+          "field": "People share",
+          "type": "quantitative",
+          "axis": {
+            "format": ".0%",
+            "tickCount": 5
+          },
+          "title": "Share of people, worst-served LGAs first"
+        },
+        "y": {
+          "field": "PHC share",
+          "type": "quantitative",
+          "axis": {
+            "format": ".0%",
+            "tickCount": 5
+          },
+          "title": null
+        },
+        "y2": {
+          "field": "People share"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#7CC3C5",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "People share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "PHC share",
+          "type": "quantitative"
+        },
+        "order": {
+          "field": "Step"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "format(datum['People share'], '.0%')",
+          "as": "Worst-served people"
+        },
+        {
+          "calculate": "format(datum['PHC share'], '.1%')",
+          "as": "Share of PHCs they have"
+        }
+      ],
+      "params": [
+        {
+          "name": "hov",
+          "select": {
+            "type": "point",
+            "encodings": [
+              "x"
+            ],
+            "nearest": true,
+            "on": "mouseover",
+            "clear": "mouseout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "opacity": 0,
+        "size": 300
+      },
+      "encoding": {
+        "x": {
+          "field": "People share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "PHC share",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "Worst-served people"
+          },
+          {
+            "field": "Share of PHCs they have"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hov",
+            "empty": false
+          }
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#8C989C",
+            "strokeDash": [
+              2,
+              2
+            ]
+          },
+          "encoding": {
+            "x": {
+              "field": "People share",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 70,
+            "color": "#7CC3C5",
+            "stroke": "#192225"
+          },
+          "encoding": {
+            "x": {
+              "field": "People share",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "PHC share",
+              "type": "quantitative"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

@@ -1,0 +1,7 @@
+power_band_key,power_band,readiness_pts
+1,0-10% (dark),0
+2,10-25%,6
+3,25-50%,12
+4,50-75%,19
+5,75-100% (lit),25
+0,No reading,0

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "U5MR",
+          "as": "zm"
+        }
+      ],
+      "groupby": [
+        "Zone"
+      ]
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Zone",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "zm",
+        "order": "descending"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "grid": true,
+        "gridColor": "#223036",
+        "gridDash": [
+          1,
+          3
+        ],
+        "bandPosition": 0.5
+      }
+    },
+    "x": {
+      "field": "U5MR",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "tickCount": 4,
+        "labelColor": "#55636A",
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.55,
+        "stroke": "#192225",
+        "strokeWidth": 1,
+        "color": "#3D8597"
+      },
+      "encoding": {
+        "size": {
+          "field": "Population",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              20,
+              260
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "State"
+          },
+          {
+            "field": "Zone"
+          },
+          {
+            "field": "U5MR",
+            "format": ".0f"
+          },
+          {
+            "field": "Population",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#E6ECEC",
+        "thickness": 2.5,
+        "size": 18
+      },
+      "encoding": {
+        "x": {
+          "field": "zm",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "Zone"
+          },
+          {
+            "field": "zm",
+            "format": ".0f",
+            "title": "Average of states"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "mean",
+              "field": "U5MR",
+              "as": "zm"
+            }
+          ],
+          "groupby": [
+            "Zone"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "x": "width",
+        "dx": 8,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#E6ECEC"
+      },
+      "encoding": {
+        "x": null,
+        "text": {
+          "field": "zm",
+          "format": ".0f"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

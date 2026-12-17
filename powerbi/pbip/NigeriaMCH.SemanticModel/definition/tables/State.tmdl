@@ -1,0 +1,166 @@
+table State
+	lineageTag: 0793a7d0-30ba-52c0-8ea0-c4da53eec754
+
+	column State
+		dataType: string
+		lineageTag: aa0627d4-1891-587e-a12d-2ca7d7975c82
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	column Zone
+		dataType: string
+		lineageTag: 39e9d842-4c6d-5323-b28a-4766462460fa
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 08be3c0f-80b8-55d9-bf0d-383e9e430943
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column Population
+		dataType: double
+		formatString: #,0
+		lineageTag: 66518f6c-98b5-5d27-8f85-4f05faf417e0
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = User
+
+	column 'People per PHC'
+		dataType: double
+		formatString: #,0
+		lineageTag: 7d607c89-3e9c-5bb5-a54a-2fb62e565c20
+		summarizeBy: none
+		sourceColumn: People per PHC
+
+		annotation SummarizationSetBy = User
+
+	column 'Avg PHC readiness'
+		dataType: double
+		formatString: 0.0
+		lineageTag: c1ae464f-f874-5036-a6f5-2260d4463aa9
+		summarizeBy: none
+		sourceColumn: Avg PHC readiness
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs in dark wards %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 54cf04c1-705f-5308-afa6-181fec0aaf0b
+		summarizeBy: none
+		sourceColumn: PHCs in dark wards %
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth 2013'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 123d8fc7-117d-59b3-9cc1-eeeb56dd5651
+		summarizeBy: none
+		sourceColumn: Skilled birth 2013
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth 2018'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2d1aa83c-8e36-585b-89bd-2241f6b7132d
+		summarizeBy: none
+		sourceColumn: Skilled birth 2018
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth 2023/24'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6553c089-09af-5ebb-9159-46d2c0acd5c4
+		summarizeBy: none
+		sourceColumn: Skilled birth 2023/24
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth change'
+		dataType: double
+		formatString: +0.0;-0.0;0.0
+		lineageTag: e43c93e9-0406-5794-b87d-750b0ba0af82
+		summarizeBy: none
+		sourceColumn: Skilled birth change
+
+		annotation SummarizationSetBy = User
+
+	column Trend
+		dataType: string
+		lineageTag: bc90d706-3070-5003-b0d7-7abcc81c1cb5
+		summarizeBy: none
+		sourceColumn: Trend
+
+		annotation SummarizationSetBy = User
+
+	column 'Decline rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: 66ef9a2a-200f-5bf6-bc2f-0d90dbe0a036
+		summarizeBy: none
+		sourceColumn: Decline rank
+
+		annotation SummarizationSetBy = User
+
+	partition State = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [State = text, Zone = text, Region = text, Population = number, #"People per PHC" = number, #"Avg PHC readiness" = number, #"PHCs in dark wards %" = number, #"Skilled birth 2013" = number, #"Skilled birth 2018" = number, #"Skilled birth 2023/24" = number, #"Skilled birth change" = number, Trend = text, #"Decline rank" = Int64.Type],
+				        {
+						{"Kwara", "North Central", "Northern states", 3830345, 3785, 64.4, 52.7, 79.1, 63.9, 55.3, -23.8, "Clear decline", 1},
+						{"Adamawa", "North East", "Northern states", 5358511.2, 3931, 61.6, 64.2, 38.7, 49.6, 24.4, -14.3, "Clear decline", 2},
+						{"Kogi", "North Central", "Northern states", 5474204.7, 3170, 65, 66, 71.5, 72.1, 61.1, -10.4, "Clear decline", 3},
+						{"Ogun", "South West", "Southern states", 10700354.4, 6601, 76.7, 13.7, 87.1, 81.9, 82.6, -4.5, "No clear change", 4},
+						{"Osun", "South West", "Southern states", 5470840.4, 3304, 69.1, 40, 94.1, 94.9, 91.7, -2.4, "No clear change", 5},
+						{"Kebbi", "North West", "Northern states", 5141089.4, 4163, 55.3, 66, 9.8, 4.7, 9.6, -0.2, "No clear change", 6},
+						{"Anambra", "South East", "Southern states", 6807210.1, 4987, 70.9, 30.5, 91.9, 94.8, 91.8, -0.1, "No clear change", 7},
+						{"Kaduna", "North West", "Northern states", 10003146.6, 6012, 63.1, 45.6, 35.4, 27.6, 35.6, 0.2, "No clear change", 8},
+						{"Niger", "North Central", "Northern states", 6726599.2, 2914, 63.5, 46.5, 33.4, 27.7, 33.7, 0.3, "No clear change", 9},
+						{"Lagos", "South West", "Southern states", 13039389.5, 5513, 83.4, 0.4, 86.2, 82.2, 86.6, 0.4, "No clear change", 10},
+						{"Imo", "South East", "Southern states", 6371382.1, 4422, 65.7, 53.8, 95.7, 97.3, 97.2, 1.5, "No clear change", 11},
+						{"Enugu", "South East", "Southern states", 5016455.8, 4389, 66.4, 50.1, 94, 93.5, 96.3, 2.3, "No clear change", 12},
+						{"Akwa Ibom", "South South", "Southern states", 6469919.1, 7978, 63.3, 60.7, 48.5, 39.7, 51.5, 3, "No clear change", 13},
+						{"Oyo", "South West", "Southern states", 9682662.4, 5922, 71.7, 29.9, 77.4, 88, 83.2, 5.8, "No clear change", 14},
+						{"Sokoto", "North West", "Northern states", 5751679.6, 5032, 55.2, 64.6, 6.5, 10.3, 12.4, 5.9, "No clear change", 15},
+						{"Zamfara", "North West", "Northern states", 5298389.8, 4743, 55.1, 69.3, 6.9, 13.8, 13.2, 6.3, "No clear change", 16},
+						{"Ekiti", "South West", "Southern states", 4085818.8, 5146, 65.4, 35.6, 87.2, 86, 93.5, 6.3, "No clear change", 16},
+						{"Ebonyi", "South East", "Southern states", 3630065.7, 2963, 60.8, 77.4, 67, 52.8, 73.6, 6.6, "No clear change", 18},
+						{"Gombe", "North East", "Northern states", 3582238.5, 4295, 57.7, 39.5, 29.7, 21.1, 37.9, 8.2, "No clear change", 19},
+						{"Bauchi", "North East", "Northern states", 7780923.7, 5049, 55.3, 63.7, 20.1, 23.8, 28.4, 8.3, "No clear change", 20},
+						{"Ondo", "South West", "Southern states", 5329977.7, 5043, 66.8, 44.1, 67.3, 87.6, 76.3, 9, "No clear change", 21},
+						{"Katsina", "North West", "Northern states", 9291700.8, 3579, 59.3, 58.9, 8.3, 20.6, 19.1, 10.8, "Clear gain", 22},
+						{"FCT", "North Central", "Northern states", 4974242.6, 9792, 73.2, 30.8, 70.9, 72.9, 82.4, 11.5, "Clear gain", 23},
+						{"Borno", "North East", "Northern states", 7583385.3, 10402, 67.6, 40.8, 24.9, 31.6, 37.7, 12.8, "Clear gain", 24},
+						{"Jigawa", "North West", "Northern states", 6589633.4, 8227, 53.5, 58.7, 11.4, 22.3, 24.6, 13.2, "Clear gain", 25},
+						{"Edo", "South South", "Southern states", 5110418.1, 4790, 72.2, 36.2, 79.3, 86.3, 92.8, 13.5, "Clear gain", 26},
+						{"Plateau", "North Central", "Northern states", 4904734, 2793, 57.8, 65.8, 35.8, 46.4, 50.1, 14.3, "Clear gain", 27},
+						{"Benue", "North Central", "Northern states", 6618609.7, 2672, 60.8, 77.5, 52.1, 70, 66.7, 14.6, "Clear gain", 28},
+						{"Cross River", "South South", "Southern states", 4348111.2, 2868, 55.1, 80.2, 41.3, 57.8, 56.2, 14.9, "Clear gain", 29},
+						{"Taraba", "North East", "Northern states", 3430358.8, 2063, 57.2, 70.7, 15.7, 30.2, 33.8, 18.1, "Clear gain", 30},
+						{"Delta", "South South", "Southern states", 6717921.7, 8922, 73.9, 16.8, 61.9, 67.5, 81.4, 19.5, "Clear gain", 31},
+						{"Abia", "South East", "Southern states", 4421141.5, 3383, 66.1, 44.4, 74.6, 96.9, 95.2, 20.6, "Clear gain", 32},
+						{"Kano", "North West", "Northern states", 15525758.3, 9502, 66.9, 41.7, 14.6, 23.1, 36.3, 21.7, "Clear gain", 33},
+						{"Yobe", "North East", "Northern states", 4311120, 5873, 55.8, 58.9, 11.9, 21.1, 35.4, 23.5, "Clear gain", 34},
+						{"Nasarawa", "North Central", "Northern states", 3722825.8, 3047, 64.1, 36.3, 44.2, 61.4, 69.2, 25, "Clear gain", 35},
+						{"Bayelsa", "South South", "Southern states", 2793321.1, 8097, 78.4, 5.5, 31.1, 30.7, 56.7, 25.6, "Clear gain", 36},
+						{"Rivers", "South South", "Southern states", 9193328.1, 12525, 73.3, 19.6, 65.8, 77, 91.6, 25.8, "Clear gain", 37}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

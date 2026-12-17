@@ -1,0 +1,282 @@
+table 'Priority List'
+	lineageTag: f5984072-4d04-5e91-b97a-db3258a9da2a
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: da79730d-9ba6-5aaa-be97-188f1874954b
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = User
+
+	column LGA
+		dataType: string
+		lineageTag: 63a8dc7a-4046-56ac-ba74-4e45091c398a
+		summarizeBy: none
+		sourceColumn: LGA
+
+		annotation SummarizationSetBy = User
+
+	column Zone
+		dataType: string
+		lineageTag: cec0a31e-37d8-509d-9b2b-46b052b74da0
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column Action
+		dataType: string
+		lineageTag: 6fd4ce10-6210-5cde-8bd5-b1ec43b0514c
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = User
+
+	column Population
+		dataType: double
+		formatString: #,0
+		lineageTag: 28e47382-376f-5708-91a2-8cebe9c30540
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = User
+
+	column Readiness
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7aa4249c-56a5-5352-8854-5bb44c57dff9
+		summarizeBy: none
+		sourceColumn: Readiness
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs dark %'
+		dataType: double
+		formatString: 0
+		lineageTag: 8cc09993-231d-5745-a2c1-ce605880beaa
+		summarizeBy: none
+		sourceColumn: PHCs dark %
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth %'
+		dataType: double
+		formatString: 0
+		lineageTag: eaa11ca7-7c4b-568b-b955-e1a33785c1f6
+		summarizeBy: none
+		sourceColumn: Skilled birth %
+
+		annotation SummarizationSetBy = User
+
+	column 'Rank p05'
+		dataType: double
+		formatString: 0
+		lineageTag: cb89eedd-33ff-50d6-b8ff-d09ad7283ce7
+		summarizeBy: none
+		sourceColumn: Rank p05
+
+		annotation SummarizationSetBy = User
+
+	column 'Rank p95'
+		dataType: double
+		formatString: 0
+		lineageTag: 99665d9e-7140-5c04-8b39-c238b3ca293c
+		summarizeBy: none
+		sourceColumn: Rank p95
+
+		annotation SummarizationSetBy = User
+
+	column 'Rank range'
+		dataType: string
+		lineageTag: 3993abfd-f6d7-5c42-ab1a-d043d6aca90d
+		summarizeBy: none
+		sourceColumn: Rank range
+
+		annotation SummarizationSetBy = User
+
+	column Robustness
+		dataType: string
+		lineageTag: 01eceb4e-3a1d-567a-99da-baaf7d225d08
+		summarizeBy: none
+		sourceColumn: Robustness
+
+		annotation SummarizationSetBy = User
+
+	column 'Funded at ₦1bn'
+		dataType: string
+		lineageTag: a205c9b0-dc5c-52f9-81e1-005353016860
+		summarizeBy: none
+		sourceColumn: Funded at ₦1bn
+
+		annotation SummarizationSetBy = User
+
+	partition 'Priority List' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Rank = Int64.Type, LGA = text, Zone = text, Action = text, Population = number, Readiness = number, #"PHCs dark %" = number, #"Skilled birth %" = number, #"Rank p05" = number, #"Rank p95" = number, #"Rank range" = text, Robustness = text, #"Funded at ₦1bn" = text],
+				        {
+						{1, "Gumel, Jigawa", "North West", "Extend coverage", 218049, 58.1, 38.9, 24.6, 1, 3, "1-3", "Robust priority", "Yes"},
+						{2, "Rimin Gado, Kano", "North West", "Extend coverage", 196210, 54.1, 69, 36.3, 1, 17, "1-17", "Robust priority", "Yes"},
+						{3, "Magumeri, Borno", "North East", "Extend coverage", 311617, 58.2, 70.6, 37.7, 2, 39, "2-39", "Robust priority", "Yes"},
+						{4, "Kukawa, Borno", "North East", "Extend coverage", 219213, 59.8, 30, 37.7, 3, 57, "3-57", "Robust priority", "Yes"},
+						{5, "Nganzai, Borno", "North East", "Extend coverage", 179470, 61.3, 50, 37.7, 5, 80.09999999999991, "5-80", "Robust priority", "Yes"},
+						{6, "Gubio, Borno", "North East", "Extend coverage", 306465, 62.8, 55.6, 37.7, 4.950000000000003, 92.09999999999991, "5-92", "Robust priority", "Yes"},
+						{8, "Hadejia, Jigawa", "North West", "Extend coverage", 186344, 76.4, 0, 24.6, 2, 145.04999999999995, "2-145", "Robust priority", "No"},
+						{9, "Abadam, Borno", "North East", "Power the PHCs", 152633, 64.3, 100, 37.7, 8, 114, "8-114", "Robust priority", "Yes"},
+						{7, "Abak, Akwa Ibom", "South South", "Extend coverage", 294123, 60.6, 53.8, 51.5, 6, 96.09999999999991, "6-96", "Robust priority", "Yes"},
+						{12, "Kafin Hausa, Jigawa", "North West", "Extend coverage", 527928, 52.1, 58.1, 24.6, 2, 102.04999999999995, "2-102", "Robust priority", "Yes"},
+						{13, "Maigatari, Jigawa", "North West", "Extend coverage", 254049, 52, 81, 24.6, 3, 103.04999999999995, "3-103", "Robust priority", "Yes"},
+						{11, "Essien Udim, Akwa Ibom", "South South", "Extend coverage", 350371, 59.7, 74.2, 51.5, 9, 96, "9-96", "Robust priority", "Yes"},
+						{10, "Oruk Anam, Akwa Ibom", "South South", "Power the PHCs", 269503, 58.3, 93.1, 51.5, 6, 84.09999999999991, "6-84", "Robust priority", "Yes"},
+						{15, "Garki, Jigawa", "North West", "Upgrade readiness", 227225, 48.4, 85.7, 24.6, 3, 112, "3-112", "Robust priority", "Yes"},
+						{17, "Guzamala, Borno", "North East", "Power the PHCs", 198036, 70.7, 100, 37.7, 11, 179.29999999999973, "11-179", "Robust priority", "No"},
+						{18, "Nassarawa, Kano", "North West", "Extend coverage", 858652, 78.3, 0, 36.3, 5, 204.04999999999995, "5-204", "Likely priority", "No"},
+						{14, "Etinan, Akwa Ibom", "South South", "Power the PHCs", 145041, 57.5, 100, 51.5, 9, 106.04999999999995, "9-106", "Robust priority", "Yes"},
+						{16, "Bodinga, Sokoto", "North West", "Upgrade readiness", 302388, 49.7, 62.9, 12.4, 3, 118.04999999999995, "3-118", "Robust priority", "Yes"},
+						{19, "Mobbar, Borno", "North East", "Extend coverage", 315719, 72.4, 40, 37.7, 10, 195, "10-195", "Robust priority", "No"},
+						{22, "Roni, Jigawa", "North West", "Upgrade readiness", 189608, 52.6, 50, 24.6, 8, 122, "8-122", "Robust priority", "Yes"},
+						{21, "Daura, Katsina", "North West", "Extend coverage", 388757, 72.4, 10.8, 19.1, 8.950000000000003, 171.04999999999995, "9-171", "Robust priority", "No"},
+						{23, "Babura, Jigawa", "North West", "Extend coverage", 321366, 54.6, 58.6, 24.6, 8, 126.04999999999995, "8-126", "Robust priority", "Yes"},
+						{26, "Marte, Borno", "North East", "Extend coverage", 114791, 69.4, 70, 37.7, 15, 184.14999999999986, "15-184", "Robust priority", "No"},
+						{25, "Jahun, Jigawa", "North West", "Upgrade readiness", 306310, 49.5, 81.8, 24.6, 6, 126.09999999999991, "6-126", "Robust priority", "Yes"},
+						{27, "Sokoto South, Sokoto", "North West", "Extend coverage", 455719, 78.4, 0, 12.4, 8, 220.04999999999995, "8-220", "Likely priority", "No"},
+						{20, "Ikono, Akwa Ibom", "South South", "Power the PHCs", 168433, 57.3, 92.9, 51.5, 11, 123, "11-123", "Robust priority", "Yes"},
+						{24, "Makoda, Kano", "North West", "Upgrade readiness", 361197, 50.5, 72.7, 36.3, 7, 138.04999999999995, "7-138", "Robust priority", "Yes"},
+						{28, "Birnin Kudu, Jigawa", "North West", "Extend coverage", 433108, 55.6, 24.4, 24.6, 12, 139, "12-139", "Robust priority", "Yes"},
+						{30, "Gwiwa, Jigawa", "North West", "Upgrade readiness", 185700, 50.8, 67.9, 24.6, 11, 140, "11-140", "Robust priority", "Yes"},
+						{29, "Ringim, Jigawa", "North West", "Upgrade readiness", 268665, 54, 36.4, 24.6, 16, 139.04999999999995, "16-139", "Robust priority", "Yes"},
+						{31, "Bukkuyum, Zamfara", "North West", "Upgrade readiness", 324280, 48.1, 85.7, 13.2, 8, 147.04999999999995, "8-147", "Robust priority", "Yes"},
+						{32, "Taura, Jigawa", "North West", "Upgrade readiness", 193184, 53.6, 53.8, 24.6, 19, 143, "19-143", "Robust priority", "No"},
+						{35, "Miga, Jigawa", "North West", "Upgrade readiness", 150279, 52.5, 77.3, 24.6, 18, 145.04999999999995, "18-145", "Robust priority", "No"},
+						{34, "Yankwashi, Jigawa", "North West", "Upgrade readiness", 132131, 51.4, 75, 24.6, 14, 145.04999999999995, "14-145", "Robust priority", "No"},
+						{33, "Ngala, Borno", "North East", "Maintain", 187903, 67.1, 50, 37.7, 20, 182.0999999999999, "20-182", "Robust priority", "Yes"},
+						{37, "Guri, Jigawa", "North West", "Upgrade readiness", 176540, 53.2, 80, 24.6, 21, 145.14999999999986, "21-145", "Robust priority", "Yes"},
+						{39, "Konduga, Borno", "North East", "Extend coverage", 351200, 70.9, 33.3, 37.7, 18, 217.0999999999999, "18-217", "Likely priority", "Yes"},
+						{38, "Kiyawa, Jigawa", "North West", "Upgrade readiness", 256983, 51.7, 61.5, 24.6, 17, 149, "17-149", "Robust priority", "Yes"},
+						{36, "Gamawa, Bauchi", "North East", "Upgrade readiness", 429106, 50.4, 81, 28.4, 14, 152, "14-152", "Robust priority", "Yes"},
+						{40, "Kazaure, Jigawa", "North West", "Extend coverage", 314263, 58.2, 36.4, 24.6, 15, 173.04999999999995, "15-173", "Robust priority", "Yes"},
+						{44, "Wasagu/Danko, Kebbi", "North West", "Upgrade readiness", 503380, 50.9, 83.3, 9.6, 8, 168.04999999999995, "8-168", "Robust priority", "Yes"},
+						{45, "Dange-Shuni, Sokoto", "North West", "Extend coverage", 402242, 56.8, 63.2, 12.4, 19, 175, "19-175", "Robust priority", "Yes"},
+						{48, "Zuru, Kebbi", "North West", "Power the PHCs", 373548, 57, 60, 9.6, 16, 171.04999999999995, "16-171", "Robust priority", "Yes"},
+						{42, "Nguru, Yobe", "North East", "Maintain", 194103, 61.8, 47.6, 35.4, 13.950000000000003, 163.04999999999995, "14-163", "Robust priority", "No"},
+						{41, "Ika, Akwa Ibom", "South South", "Power the PHCs", 106776, 60.7, 100, 51.5, 18, 168.04999999999995, "18-168", "Robust priority", "Yes"},
+						{50, "Kiri Kasamma, Jigawa", "North West", "Upgrade readiness", 183434, 53.2, 46.4, 24.6, 29, 161, "29-161", "Robust priority", "No"},
+						{47, "Birniwa, Jigawa", "North West", "Upgrade readiness", 156940, 49, 96.4, 24.6, 13, 166.04999999999995, "13-166", "Robust priority", "No"},
+						{43, "Ajingi, Kano", "North West", "Upgrade readiness", 204887, 46.2, 82.8, 36.3, 14, 164.04999999999995, "14-164", "Robust priority", "Yes"},
+						{52, "Tambuwal, Sokoto", "North West", "Upgrade readiness", 326204, 49.8, 85.7, 12.4, 13.950000000000003, 175.0999999999999, "14-175", "Robust priority", "No"},
+						{45, "Kaga, Borno", "North East", "Power the PHCs", 145010, 64.1, 61.9, 37.7, 26, 174, "26-174", "Robust priority", "No"},
+						{49, "Tsanyawa, Kano", "North West", "Upgrade readiness", 286214, 52.6, 88.2, 36.3, 25, 172, "25-172", "Robust priority", "Yes"},
+						{55, "Shanga, Kebbi", "North West", "Power the PHCs", 252187, 50.5, 100, 9.6, 10, 183, "10-183", "Robust priority", "Yes"},
+						{54, "Minjibir, Kano", "North West", "Upgrade readiness", 294168, 53.7, 69.7, 36.3, 28, 181, "28-181", "Robust priority", "No"},
+						{56, "Gagarawa, Jigawa", "North West", "Upgrade readiness", 119375, 51.3, 57.1, 24.6, 24, 176, "24-176", "Robust priority", "No"},
+						{67, "Ibesikpo Asutan, Akwa Ibom", "South South", "Extend coverage", 356297, 70.5, 37.5, 51.5, 23, 263.04999999999995, "23-263", "Likely priority", "No"},
+						{51, "Ukanafun, Akwa Ibom", "South South", "Power the PHCs", 168075, 57.3, 78.8, 51.5, 19, 171, "19-171", "Robust priority", "No"},
+						{57, "Garko, Kano", "North West", "Upgrade readiness", 251998, 54.4, 63, 36.3, 30, 183.04999999999995, "30-183", "Robust priority", "Yes"},
+						{64, "Gwoza, Borno", "North East", "Maintain", 315428, 73.9, 20.6, 37.7, 23, 254.04999999999995, "23-254", "Likely priority", "No"},
+						{53, "Mkpat Enin, Akwa Ibom", "South South", "Power the PHCs", 168000, 58.5, 84.4, 51.5, 21, 173.04999999999995, "21-173", "Robust priority", "Yes"},
+						{68, "Bama, Borno", "North East", "Maintain", 351005, 71.2, 40, 37.7, 26, 241, "26-241", "Likely priority", "No"},
+						{58, "Ningi, Bauchi", "North East", "Upgrade readiness", 677017, 52.6, 72.9, 28.4, 35, 176.04999999999995, "35-176", "Robust priority", "Yes"},
+						{63, "Bagudo, Kebbi", "North West", "Upgrade readiness", 392672, 53.3, 39.2, 9.6, 21, 186.0999999999999, "21-186", "Robust priority", "No"},
+						{59, "Gwaram, Jigawa", "North West", "Upgrade readiness", 368777, 51.3, 64.2, 24.6, 27, 185.04999999999995, "27-185", "Robust priority", "No"},
+						{60, "Nnewi South, Anambra", "South East", "Upgrade readiness", 483997, 55.9, 76.9, 91.8, 18, 245.04999999999995, "18-245", "Likely priority", "Yes"},
+						{66, "Tarmuwa, Yobe", "North East", "Power the PHCs", 205864, 54.1, 92.3, 35.4, 40, 186, "40-186", "Robust priority", "No"},
+						{61, "Gada, Sokoto", "North West", "Upgrade readiness", 319289, 49.4, 81.7, 12.4, 17.950000000000003, 189, "18-189", "Robust priority", "No"},
+						{70, "Yabo, Sokoto", "North West", "Upgrade readiness", 170311, 54, 73.1, 12.4, 36, 182.19999999999982, "36-182", "Robust priority", "No"},
+						{65, "Auyo, Jigawa", "North West", "Upgrade readiness", 160422, 52.6, 67.9, 24.6, 34, 184.0999999999999, "34-184", "Robust priority", "No"},
+						{62, "Yusufari, Yobe", "North East", "Upgrade readiness", 219505, 50.3, 82.9, 35.4, 30, 183.0999999999999, "30-183", "Robust priority", "Yes"},
+						{75, "Kano Municipal, Kano", "North West", "Maintain", 265784, 83.2, 0, 36.3, 18.950000000000003, 316.04999999999995, "19-316", "Likely priority", "No"},
+						{69, "Dikwa, Borno", "North East", "Extend coverage", 109346, 71.5, 53.3, 37.7, 24, 246.14999999999986, "24-246", "Likely priority", "No"},
+						{76, "Gombe, Gombe", "North East", "Maintain", 338806, 76.8, 0, 37.9, 26, 272, "26-272", "Likely priority", "No"},
+						{71, "Buji, Jigawa", "North West", "Upgrade readiness", 144902, 50.7, 89.3, 24.6, 28, 196.04999999999995, "28-196", "Likely priority", "No"},
+						{72, "Fune, Yobe", "North East", "Upgrade readiness", 453566, 52.3, 64.7, 35.4, 43, 193.04999999999995, "43-193", "Robust priority", "No"},
+						{78, "Etche, Rivers", "South South", "Extend coverage", 603109, 62.5, 70, 91.6, 24, 281.0999999999999, "24-281", "Likely priority", "Yes"},
+						{73, "Sule Tankarkar, Jigawa", "North West", "Upgrade readiness", 145221, 50.2, 79.3, 24.6, 26, 204.0999999999999, "26-204", "Likely priority", "No"},
+						{77, "Damboa, Borno", "North East", "Maintain", 209093, 68.6, 46.4, 37.7, 34, 233.14999999999986, "34-233", "Likely priority", "No"},
+						{79, "Giade, Bauchi", "North East", "Upgrade readiness", 302165, 53.5, 60, 28.4, 51, 201, "51-201", "Likely priority", "No"},
+						{83, "Dutse, Jigawa", "North West", "Extend coverage", 479615, 60.5, 22.7, 24.6, 32, 218.04999999999995, "32-218", "Likely priority", "No"},
+						{74, "Shagari, Sokoto", "North West", "Upgrade readiness", 210801, 50.1, 68.3, 12.4, 25, 207, "25-207", "Likely priority", "No"},
+						{81, "Alkaleri, Bauchi", "North East", "Power the PHCs", 638943, 55.2, 68.5, 28.4, 54, 205, "54-205", "Likely priority", "Yes"},
+						{80, "Gummi, Zamfara", "North West", "Upgrade readiness", 367621, 51.7, 73.9, 13.2, 37.95, 208, "38-208", "Likely priority", "No"},
+						{84, "Darazo, Bauchi", "North East", "Upgrade readiness", 485769, 53.4, 65.3, 28.4, 55, 206, "55-206", "Likely priority", "No"},
+						{86, "Doguwa, Kano", "North West", "Upgrade readiness", 229343, 54.4, 62.5, 36.3, 53, 210, "53-210", "Likely priority", "No"},
+						{82, "Ganjuwa, Bauchi", "North East", "Upgrade readiness", 550847, 51.4, 75.8, 28.4, 46, 210, "46-210", "Likely priority", "Yes"},
+						{85, "Damban, Bauchi", "North East", "Upgrade readiness", 320809, 52.4, 85.2, 28.4, 51, 210.04999999999995, "51-210", "Likely priority", "No"},
+						{103, "Toungo, Adamawa", "North East", "Power the PHCs", 86022, 53.4, 100, 24.4, 11, 386.0999999999999, "11-386", "Likely priority", "No"},
+						{94, "Jere, Borno", "North East", "Extend coverage", 928747, 81.9, 4.3, 37.7, 27, 346.04999999999995, "27-346", "Likely priority", "No"},
+						{92, "Mikang, Plateau", "North Central", "Power the PHCs", 128775, 51.9, 100, 50.1, 16.950000000000003, 300, "17-300", "Likely priority", "No"},
+						{89, "Kaugama, Jigawa", "North West", "Demand-side outreach", 154610, 56.8, 45.8, 24.6, 57.95, 210, "58-210", "Likely priority", "No"},
+						{88, "Itas/Gadau, Bauchi", "North East", "Upgrade readiness", 396025, 55.2, 54.2, 28.4, 65, 218.04999999999995, "65-218", "Likely priority", "No"},
+						{87, "Monguno, Borno", "North East", "Maintain", 190891, 74.3, 53.6, 37.7, 32, 287.2499999999998, "32-287", "Likely priority", "No"},
+						{91, "Bunza, Kebbi", "North West", "Upgrade readiness", 211859, 50, 84.6, 9.6, 22, 242, "22-242", "Likely priority", "No"},
+						{95, "Malam Madori, Jigawa", "North West", "Demand-side outreach", 334609, 61.3, 32.4, 24.6, 42.95, 240.0999999999999, "43-240", "Likely priority", "No"},
+						{90, "Tureta, Sokoto", "North West", "Upgrade readiness", 134047, 49.3, 93.1, 12.4, 33, 231, "33-231", "Likely priority", "No"},
+						{96, "Bunkure, Kano", "North West", "Power the PHCs", 251684, 55.5, 69.4, 36.3, 67, 225.0999999999999, "67-225", "Likely priority", "No"},
+						{99, "Rogo, Kano", "North West", "Power the PHCs", 341493, 57.9, 76.3, 36.3, 59, 235, "59-235", "Likely priority", "No"},
+						{100, "Karaye, Kano", "North West", "Power the PHCs", 246513, 57.2, 66.7, 36.3, 65.95, 232, "66-232", "Likely priority", "No"},
+						{97, "Shira, Bauchi", "North East", "Upgrade readiness", 380608, 52.9, 67.6, 28.4, 63, 229, "63-229", "Likely priority", "No"},
+						{98, "Maru, Zamfara", "North West", "Upgrade readiness", 535579, 51, 84.7, 13.2, 44, 234.04999999999995, "44-234", "Likely priority", "No"},
+						{93, "Jakusko, Yobe", "North East", "Upgrade readiness", 278518, 48.4, 80, 35.4, 44.95, 227, "45-227", "Likely priority", "No"},
+						{105, "Ethiope West, Delta", "South South", "Extend coverage", 332178, 70.8, 27.3, 81.4, 30, 361, "30-361", "Likely priority", "No"},
+						{102, "Rano, Kano", "North West", "Extend coverage", 328452, 60.4, 48, 36.3, 44, 251, "44-251", "Likely priority", "No"},
+						{107, "Ngaski, Kebbi", "North West", "Upgrade readiness", 237896, 50.9, 42.6, 9.6, 33, 260.04999999999995, "33-260", "Likely priority", "No"},
+						{101, "Bursari, Yobe", "North East", "Upgrade readiness", 240621, 51.5, 71.7, 35.4, 60, 232, "60-232", "Likely priority", "No"},
+						{106, "Kibiya, Kano", "North West", "Power the PHCs", 232721, 57.1, 74.2, 36.3, 76, 239.0999999999999, "76-239", "Likely priority", "No"},
+						{108, "Albasu, Kano", "North West", "Maintain", 293148, 57.6, 40.5, 36.3, 76, 244, "76-244", "Likely priority", "No"},
+						{109, "Misau, Bauchi", "North East", "Demand-side outreach", 431229, 57.7, 59.3, 28.4, 82, 239.04999999999995, "82-239", "Likely priority", "No"},
+						{103, "Kauru, Kaduna", "North West", "Upgrade readiness", 323891, 52.8, 78, 35.6, 68, 233.04999999999995, "68-233", "Likely priority", "No"},
+						{117, "Port-Harcourt, Rivers", "South South", "Extend coverage", 891513, 75.7, 24.5, 91.6, 31, 394, "31-394", "Likely priority", "No"},
+						{111, "Zango, Katsina", "North West", "Demand-side outreach", 298897, 57.3, 47.8, 19.1, 78.95, 241.04999999999995, "79-241", "Likely priority", "No"},
+						{110, "Irele, Ondo", "South West", "Upgrade readiness", 223046, 58.9, 63.2, 76.3, 39, 291, "39-291", "Likely priority", "No"},
+						{112, "Gwarzo, Kano", "North West", "Maintain", 325322, 59, 43.2, 36.3, 70.95, 249.04999999999995, "71-249", "Likely priority", "No"},
+						{115, "Ideato North, Imo", "South East", "Maintain", 374108, 59.1, 54.7, 97.2, 36.95, 331, "37-331", "Likely priority", "No"},
+						{113, "Yunusari, Yobe", "North East", "Upgrade readiness", 241349, 51.2, 82, 35.4, 65, 247, "65-247", "Likely priority", "No"},
+						{124, "Ikwerre, Rivers", "South South", "Extend coverage", 658316, 74.5, 12.1, 91.6, 36, 397.0999999999999, "36-397", "Likely priority", "No"},
+						{121, "Shelleng, Adamawa", "North East", "Power the PHCs", 416773, 61, 65.4, 24.4, 76, 263, "76-263", "Likely priority", "No"},
+						{114, "Zaki, Bauchi", "North East", "Upgrade readiness", 286810, 47.1, 98.4, 28.4, 55, 256, "55-256", "Likely priority", "No"},
+						{122, "Maiyama, Kebbi", "North West", "Upgrade readiness", 206273, 53, 62.3, 9.6, 48, 274.04999999999995, "48-274", "Likely priority", "No"},
+						{116, "Izzi, Ebonyi", "South East", "Power the PHCs", 619987, 58.6, 100, 73.6, 47, 258.04999999999995, "47-258", "Likely priority", "No"},
+						{119, "Kabo, Kano", "North West", "Maintain", 288855, 57.3, 58.5, 36.3, 91.95, 252.04999999999995, "92-252", "Likely priority", "No"},
+						{118, "Shanono, Kano", "North West", "Upgrade readiness", 171527, 53.8, 78.1, 36.3, 81, 250.04999999999995, "81-250", "Likely priority", "No"},
+						{132, "Calabar South, Cross River", "South South", "Maintain", 426219, 73.2, 0, 56.2, 45, 346.04999999999995, "45-346", "Likely priority", "No"},
+						{125, "Igbo-Eze-North, Enugu", "South East", "Power the PHCs", 405850, 60, 61.7, 96.3, 42, 356.04999999999995, "42-356", "Likely priority", "No"},
+						{120, "Kala/Balge, Borno", "North East", "Power the PHCs", 69799, 71.8, 69.2, 37.7, 38, 305.04999999999995, "38-305", "Likely priority", "No"},
+						{127, "Madagali, Adamawa", "North East", "Power the PHCs", 263121, 54.7, 83.9, 24.4, 84.95, 257.04999999999995, "85-257", "Likely priority", "No"},
+						{130, "Gusau, Zamfara", "North West", "Demand-side outreach", 1000776, 64.6, 43.3, 13.2, 60, 294.04999999999995, "60-294", "Likely priority", "No"},
+						{126, "Madobi, Kano", "North West", "Maintain", 265744, 60.9, 25.9, 36.3, 71, 275, "71-275", "Likely priority", "No"},
+						{133, "Bungudu, Zamfara", "North West", "Demand-side outreach", 574997, 56.3, 48.2, 13.2, 88, 258, "88-258", "Likely priority", "No"},
+						{130, "Gujba, Yobe", "North East", "Power the PHCs", 199188, 59.4, 63, 35.4, 101, 261.0999999999999, "101-261", "Likely priority", "No"},
+						{128, "Kirfi, Bauchi", "North East", "Upgrade readiness", 231203, 53.8, 63.8, 28.4, 87, 258.04999999999995, "87-258", "Likely priority", "No"},
+						{129, "Gwadabawa, Sokoto", "North West", "Upgrade readiness", 290419, 51.5, 84.3, 12.4, 59, 277.04999999999995, "59-277", "Likely priority", "No"},
+						{140, "Dandi, Kebbi", "North West", "Power the PHCs", 160890, 56.4, 64.9, 9.6, 69, 270, "69-270", "Likely priority", "No"},
+						{123, "Nsit Atai, Akwa Ibom", "South South", "Power the PHCs", 92307, 52.8, 92.3, 51.5, 75, 291, "75-291", "Likely priority", "No"},
+						{139, "Talata Mafara, Zamfara", "North West", "Power the PHCs", 355634, 55.9, 71.6, 13.2, 89, 265.04999999999995, "89-265", "Likely priority", "No"},
+						{138, "Bade, Yobe", "North East", "Power the PHCs", 201997, 60.3, 67.9, 35.4, 101, 269.04999999999995, "101-269", "Likely priority", "No"},
+						{136, "Goronyo, Sokoto", "North West", "Upgrade readiness", 194600, 51.4, 89.8, 12.4, 61, 283.04999999999995, "61-283", "Likely priority", "No"},
+						{141, "Bakura, Zamfara", "North West", "Power the PHCs", 213940, 57.4, 90, 13.2, 97.95, 260.04999999999995, "98-260", "Likely priority", "No"},
+						{135, "Warawa, Kano", "North West", "Maintain", 204117, 60.9, 40.9, 36.3, 80.95, 278.04999999999995, "81-278", "Likely priority", "No"},
+						{142, "Mbo, Akwa Ibom", "South South", "Power the PHCs", 60798, 56.5, 60, 51.5, 34.95, 336, "35-336", "Likely priority", "No"},
+						{134, "Nsit Ibom, Akwa Ibom", "South South", "Power the PHCs", 203900, 55.2, 84, 51.5, 82, 299.04999999999995, "82-299", "Likely priority", "No"},
+						{143, "Sandamu, Katsina", "North West", "Upgrade readiness", 238893, 54.8, 71.4, 19.1, 93, 269, "93-269", "Likely priority", "No"},
+						{137, "Etim Ekpo, Akwa Ibom", "South South", "Power the PHCs", 182281, 54.8, 100, 51.5, 84, 302, "84-302", "Borderline", "No"},
+						{149, "Birnin Kebbi, Kebbi", "North West", "Demand-side outreach", 623152, 67.6, 27.7, 9.6, 61.900000000000006, 322.04999999999995, "62-322", "Borderline", "No"},
+						{153, "Eleme, Rivers", "South South", "Extend coverage", 506289, 78.1, 5, 91.6, 41, 437.14999999999986, "41-437", "Borderline", "No"},
+						{144, "Wurno, Sokoto", "North West", "Power the PHCs", 184052, 56.8, 64.9, 12.4, 99, 271, "99-271", "Borderline", "No"},
+						{145, "Ikole, Ekiti", "South West", "Power the PHCs", 256384, 55.7, 86.8, 93.5, 52, 370.0999999999999, "52-370", "Borderline", "No"},
+						{155, "Oshimili North, Delta", "South South", "Extend coverage", 224672, 76.3, 6.3, 81.4, 45, 417.0999999999999, "45-417", "Borderline", "No"},
+						{146, "Koko/Besse, Kebbi", "North West", "Power the PHCs", 231370, 60.5, 61.4, 9.6, 79, 277, "79-277", "Borderline", "No"},
+						{147, "Maiha, Adamawa", "North East", "Upgrade readiness", 201824, 52.7, 79.6, 24.4, 81, 288.04999999999995, "81-288", "Borderline", "No"},
+						{148, "Rabah, Sokoto", "North West", "Upgrade readiness", 169723, 50.4, 82.6, 12.4, 60, 311.04999999999995, "60-311", "Borderline", "No"},
+						{151, "Igabi, Kaduna", "North West", "Extend coverage", 1178873, 66.9, 18.8, 35.6, 56, 334, "56-334", "Borderline", "No"},
+						{150, "Soba, Kaduna", "North West", "Power the PHCs", 396796, 55.5, 70.5, 35.6, 111, 271.0999999999999, "111-271", "Borderline", "No"},
+						{152, "Baure, Katsina", "North West", "Power the PHCs", 347662, 57.1, 72.3, 19.1, 115.95, 277, "116-277", "Borderline", "No"},
+						{154, "Ohaukwu, Ebonyi", "South East", "Power the PHCs", 504732, 58.3, 96.7, 73.6, 60.95, 307.04999999999995, "61-307", "Borderline", "No"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

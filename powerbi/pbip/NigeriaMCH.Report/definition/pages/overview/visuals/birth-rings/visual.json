@@ -1,0 +1,405 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "birth-rings",
+  "position": {
+    "x": 856,
+    "y": 184,
+    "z": 1500,
+    "height": 252,
+    "width": 400,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "National Trend"
+                    }
+                  },
+                  "Property": "Round"
+                }
+              },
+              "queryRef": "National Trend.Round",
+              "nativeQueryRef": "Round"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "National Trend"
+                    }
+                  },
+                  "Property": "Facility delivery %"
+                }
+              },
+              "queryRef": "National Trend.Facility delivery %",
+              "nativeQueryRef": "Facility delivery %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"rank\",\n          \"as\": \"k\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"Round\"\n        }\n      ]\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"max\",\n          \"field\": \"k\",\n          \"as\": \"n\"\n        }\n      ]\n    },\n    {\n      \"calculate\": \"0.42 + (datum.k - 1) * 0.12\",\n      \"as\": \"ri\"\n    },\n    {\n      \"calculate\": \"datum.ri + 0.085\",\n      \"as\": \"ro\"\n    },\n    {\n      \"calculate\": \"(datum.ri + datum.ro) / 2\",\n      \"as\": \"rm\"\n    },\n    {\n      \"calculate\": \"0\",\n      \"as\": \"t0\"\n    },\n    {\n      \"calculate\": \"100\",\n      \"as\": \"t100\"\n    },\n    {\n      \"calculate\": \"datum.Round == 2024 ? ''2023/24'' : '''' + datum.Round\",\n      \"as\": \"Survey\"\n    },\n    {\n      \"calculate\": \"format(datum[''Facility delivery %''], ''.0f'') + ''%''\",\n      \"as\": \"pct\"\n    }\n  ],\n  \"encoding\": {\n    \"radius\": {\n      \"field\": \"ro\",\n      \"type\": \"quantitative\",\n      \"scale\": {\n        \"type\": \"linear\",\n        \"domain\": [\n          0,\n          1\n        ],\n        \"zero\": true\n      }\n    },\n    \"radius2\": {\n      \"field\": \"ri\"\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"color\": \"#223036\"\n      },\n      \"encoding\": {\n        \"theta\": {\n          \"field\": \"t0\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              100\n            ]\n          }\n        },\n        \"theta2\": {\n          \"field\": \"t100\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"arc\",\n        \"cornerRadius\": 6\n      },\n      \"encoding\": {\n        \"theta\": {\n          \"field\": \"t0\",\n          \"type\": \"quantitative\"\n        },\n        \"theta2\": {\n          \"field\": \"Facility delivery %\"\n        },\n        \"color\": {\n          \"condition\": {\n            \"test\": \"datum.k == datum.n\",\n            \"value\": \"#3D8597\"\n          },\n          \"value\": \"#2A4F59\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"Survey\",\n            \"title\": \"NDHS\"\n          },\n          {\n            \"field\": \"Facility delivery %\",\n            \"format\": \".1f\",\n            \"title\": \"Births in a facility, %\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"right\",\n        \"dx\": -5,\n        \"fontSize\": 9,\n        \"color\": \"#8C989C\"\n      },\n      \"encoding\": {\n        \"theta\": {\n          \"datum\": 0,\n          \"type\": \"quantitative\"\n        },\n        \"radius\": {\n          \"field\": \"rm\",\n          \"type\": \"quantitative\"\n        },\n        \"radius2\": null,\n        \"text\": {\n          \"field\": \"Survey\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.k == datum.n\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"fontSize\": 26,\n            \"fontWeight\": 600,\n            \"color\": \"#E6ECEC\",\n            \"dy\": -6\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"pct\"\n            },\n            \"radius\": null,\n            \"radius2\": null\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"fontSize\": 9.5,\n            \"color\": \"#8C989C\",\n            \"dy\": 14,\n            \"text\": \"in a facility\"\n          },\n          \"encoding\": {\n            \"radius\": null,\n            \"radius2\": null\n          }\n        }\n      ]\n    }\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\"\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"background\": null,\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"padding\": 4,\n  \"axis\": {\n    \"labelColor\": \"#8C989C\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"titleFontSize\": 10,\n    \"titleFontWeight\": \"normal\",\n    \"domain\": false,\n    \"ticks\": false,\n    \"gridColor\": \"#223036\",\n    \"labelPadding\": 4\n  },\n  \"legend\": {\n    \"labelColor\": \"#C3CDCF\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"orient\": \"top\",\n    \"symbolSize\": 60,\n    \"symbolType\": \"circle\",\n    \"title\": null\n  },\n  \"text\": {\n    \"color\": \"#C3CDCF\",\n    \"fontSize\": 10\n  },\n  \"title\": {\n    \"color\": \"#E6ECEC\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "252.0D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "400.0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#192225'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#26323A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Births in a health facility'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6ECEC'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'One ring per survey, 2003 to 2023/24'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8C989C'"
+                    }
+                  }
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

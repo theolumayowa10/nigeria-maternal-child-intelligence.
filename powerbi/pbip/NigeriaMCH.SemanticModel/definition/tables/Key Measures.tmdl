@@ -1,0 +1,129 @@
+table 'Key Measures'
+	lineageTag: a9566cf1-89e5-5e6f-a8aa-3a093ff702a7
+
+	measure 'Round selected' = SELECTEDVALUE ( 'Survey Round'[Round label], "NDHS 2023/24" )
+		lineageTag: 9832d3ca-aadb-559d-840f-d939dab4feac
+
+	measure 'Under-5 mortality' = AVERAGE ( 'National Round'[U5MR] )
+		formatString: 0
+		lineageTag: 35adcc83-be63-5b5f-8a17-97dc74ae70af
+
+	measure 'Under-5 mortality vs previous' = ```
+			VAR cur = SELECTEDVALUE ( 'Survey Round'[Round] )
+			VAR prev = CALCULATE ( MAX ( 'National Trend'[Round] ), 'National Trend'[Round] < cur )
+			VAR pv = CALCULATE ( AVERAGE ( 'National Trend'[U5MR] ), 'National Trend'[Round] = prev )
+			VAR d = [Under-5 mortality] - pv
+			RETURN IF ( ISBLANK ( cur ) || ISBLANK ( pv ), BLANK (),
+			    IF ( d < 0, "↘ ", "↗ " ) & FORMAT ( d, "+0.0;-0.0;0.0" ) & " vs NDHS " & prev )
+			```
+		lineageTag: 9ed3b2ec-c18e-51aa-a41e-465527cf080f
+
+	measure 'Zero-dose children %' = AVERAGE ( 'National Round'[Zero-dose %] )
+		formatString: 0.0
+		lineageTag: 98ab3b6c-791b-56ea-878f-82e8609b5835
+
+	measure 'Zero-dose vs previous' = ```
+			VAR cur = SELECTEDVALUE ( 'Survey Round'[Round] )
+			VAR prev = CALCULATE ( MAX ( 'National Trend'[Round] ), 'National Trend'[Round] < cur )
+			VAR pv = CALCULATE ( AVERAGE ( 'National Trend'[Zero-dose %] ), 'National Trend'[Round] = prev )
+			VAR d = [Zero-dose children %] - pv
+			RETURN IF ( ISBLANK ( cur ) || ISBLANK ( pv ), BLANK (),
+			    IF ( d < 0, "↘ ", "↗ " ) & FORMAT ( d, "+0.0;-0.0;0.0" ) & " pp vs NDHS " & prev )
+			```
+		lineageTag: a5b524e5-2025-5ee4-bea3-99747d06db65
+
+	measure 'Skilled birth % (national)' = AVERAGE ( 'National Round'[Skilled birth %] )
+		formatString: 0.0
+		lineageTag: ea927755-0957-5bc5-808e-21a54d8b6e88
+
+	measure 'Skilled birth vs previous' = ```
+			VAR cur = SELECTEDVALUE ( 'Survey Round'[Round] )
+			VAR prev = CALCULATE ( MAX ( 'National Trend'[Round] ), 'National Trend'[Round] < cur )
+			VAR pv = CALCULATE ( AVERAGE ( 'National Trend'[Skilled birth %] ), 'National Trend'[Round] = prev )
+			VAR d = [Skilled birth % (national)] - pv
+			RETURN IF ( ISBLANK ( cur ) || ISBLANK ( pv ), BLANK (),
+			    IF ( d < 0, "↘ ", "↗ " ) & FORMAT ( d, "+0.0;-0.0;0.0" ) & " pp vs NDHS " & prev )
+			```
+		lineageTag: 964344d5-d7c0-5a51-811a-aac4b668a562
+
+	measure 'PHC readiness score' = MAX ( 'Facility KPI'[Avg PHC readiness] )
+		formatString: 0.0
+		lineageTag: 2151e810-e2c2-56d2-8ba7-5521c4431827
+
+	measure 'Readiness footnote' = FORMAT ( MAX ( 'Facility KPI'[PHCs] ), "#,0" ) & " PHCs scored 0-100"
+		lineageTag: c2a85c0f-f9ba-57ac-bcef-db9b92c04a2e
+
+	measure 'Readiness r' = MAX ( 'Facility KPI'[Readiness r skilled birth] )
+		formatString: 0.00
+		lineageTag: 22a810f1-e835-5463-ab1d-baa6d6fe42c7
+
+	measure 'Readiness r note' = "95% CI " & FORMAT ( MAX ( 'Facility KPI'[r CI low] ), "0.00" ) & " to " & FORMAT ( MAX ( 'Facility KPI'[r CI high] ), "0.00" )
+		lineageTag: 815edc05-f1e5-5105-ba2d-486f09fcaf1b
+
+	measure 'Gini of PHC access' = MAX ( 'Facility KPI'[Access Gini] )
+		formatString: 0.00
+		lineageTag: a15773c0-ea6d-52ce-a22b-c4373b013243
+
+	measure 'Access Gini note' = "Worst-served 20% hold " & FORMAT ( MAX ( 'Facility KPI'[PHC share worst 20%] ), "0" ) & "% of PHCs"
+		lineageTag: 62b09506-7d3e-5b89-8bd4-856160962466
+
+	measure 'Share of PHCs in dark wards' = MAX ( 'Facility KPI'[PHCs in dark wards %] ) / 100
+		formatString: 0.0%
+		lineageTag: 27063bf7-0161-5e2f-af25-8cd1b21e83ab
+
+	measure 'Zero-dose state spread' = "Highest state: " & FORMAT ( MAX ( 'State Outcome'[Zero-dose %] ), "0" ) & "%"
+		lineageTag: 15487185-e559-5da5-a02f-746b4c8ad2a2
+
+	measure 'People reached (chosen rule)' = CALCULATE ( SUM ( Strategy[People reached] ), Strategy[Rule] = "Need-ranked (chosen)" ) / 1000000
+		formatString: 0.00
+		lineageTag: 2aec02bb-d6d8-57e2-a447-3957e8f35243
+
+	measure 'People reached note' = "Need-ranked rule, " & SELECTEDVALUE ( Budget[Budget], "₦1bn" )
+		lineageTag: 16621b7d-29f7-5941-ab37-78ba20e7c5a7
+
+	measure 'Reach in robust priority %' = CALCULATE ( AVERAGE ( Strategy[Reach in robust-priority LGAs %] ), Strategy[Rule] = "Need-ranked (chosen)" ) / 100
+		formatString: 0.0%
+		lineageTag: 8a5237d2-b0c6-56e3-b33a-097f314e449e
+
+	measure 'PHCs funded (chosen rule)' = CALCULATE ( SUM ( Strategy[PHCs funded] ), Strategy[Rule] = "Need-ranked (chosen)" )
+		formatString: #,0
+		lineageTag: 458c70b7-d8a1-5572-a369-f1a7b190a47e
+
+	measure 'Reach-max extra people %' = DIVIDE ( CALCULATE ( SUM ( Strategy[People reached] ), Strategy[Rule] = "Reach-maximising" ), [People reached (chosen rule)] ) - 1
+		formatString: +0%
+		lineageTag: 85c40a69-9597-5390-bbc3-5b758266f179
+
+	measure 'Robust-priority LGA count' = MAX ( 'Facility KPI'[Robust priority LGAs] )
+		formatString: 0
+		lineageTag: dedef378-553d-53d9-a7e5-c5c42902b41c
+
+	measure 'Rank stability rho' = MAX ( 'Facility KPI'[Ranking stability rho] )
+		formatString: 0.00
+		lineageTag: 51731225-3684-5250-a9eb-195d38aebd26
+
+	measure 'Ranking stability note' = FORMAT ( MAX ( 'Facility KPI'[Same fifth %] ), "0.0" ) & "% of LGAs keep their rank group"
+		lineageTag: f5cec7d1-2618-5194-b15f-4adb5fc743c0
+
+	column 'Measure holder'
+		dataType: int64
+		isHidden
+		lineageTag: 139d3263-4b47-5f58-a6ac-970fa407d7da
+		summarizeBy: none
+		sourceColumn: Measure holder
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Measure holder" = Int64.Type],
+				        {
+						{1}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

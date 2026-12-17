@@ -1,0 +1,199 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Category",
+      "Value",
+      "Center Value Text",
+      "Center Label"
+    ],
+    "reference": "Donuts with callout labels (row 3 of Overview)"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "Value",
+          "as": "Total"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.Value/datum.Total",
+      "as": "Share"
+    },
+    {
+      "window": [
+        {
+          "op": "sum",
+          "field": "Share",
+          "as": "CumEnd"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Value",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.CumEnd - datum.Share/2) * 2 * PI - PI/2",
+      "as": "Mid"
+    },
+    {
+      "calculate": "cos(datum.Mid) >= 0",
+      "as": "Right"
+    },
+    {
+      "calculate": "datum.Category + '  ' + format(datum.Share,'.1%')",
+      "as": "Callout"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 34,
+        "outerRadius": 46,
+        "padAngle": 0.025,
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "theta": {
+          "field": "Value",
+          "type": "quantitative",
+          "stack": true
+        },
+        "order": {
+          "field": "Value",
+          "sort": "descending"
+        },
+        "color": {
+          "field": "Category",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "scheme": "pbiColorNominal"
+          },
+          "sort": {
+            "field": "Value",
+            "order": "descending"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Category"
+          },
+          {
+            "field": "Value",
+            "format": ",.0f"
+          },
+          {
+            "field": "Share",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.Share >= 0.04"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "align": {
+          "expr": "datum.Right ? 'left' : 'right'"
+        },
+        "dx": {
+          "expr": "datum.Right ? 6 : -6"
+        }
+      },
+      "encoding": {
+        "theta": {
+          "field": "Value",
+          "type": "quantitative",
+          "stack": true
+        },
+        "order": {
+          "field": "Value",
+          "sort": "descending"
+        },
+        "radius": {
+          "value": 62
+        },
+        "text": {
+          "field": "Callout"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "dy": -4
+      },
+      "encoding": {
+        "text": {
+          "field": "Center Value Text",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 9,
+        "dy": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "Center Label",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

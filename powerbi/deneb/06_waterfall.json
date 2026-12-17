@@ -1,0 +1,156 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Step",
+      "Order",
+      "WF Value",
+      "Col Series 1",
+      "Col Series 2",
+      "Col Ink 2"
+    ],
+    "reference": "'Sales-to-profit waterfall' (Campaigns page). Here: budget -> zone allocations -> unallocated."
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "params": [
+    {
+      "name": "s1",
+      "expr": "data('dataset')[0]['Col Series 1']"
+    },
+    {
+      "name": "s2",
+      "expr": "data('dataset')[0]['Col Series 2']"
+    },
+    {
+      "name": "ink2",
+      "expr": "data('dataset')[0]['Col Ink 2']"
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.Step == 'Budget' || datum.Step == 'Unallocated'",
+      "as": "IsTotal"
+    },
+    {
+      "window": [
+        {
+          "op": "sum",
+          "field": "WF Value",
+          "as": "RunEnd"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Order"
+        },
+        {
+          "field": "WF Value",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.IsTotal ? 0 : datum.RunEnd - datum['WF Value']",
+      "as": "Start"
+    },
+    {
+      "calculate": "datum.IsTotal ? abs(datum['WF Value']) : datum.RunEnd",
+      "as": "End"
+    },
+    {
+      "calculate": "'₦' + format(abs(datum['WF Value'])/1e6, ',.1f') + 'm'",
+      "as": "Lab"
+    },
+    {
+      "calculate": "max(datum.Start, datum.End)",
+      "as": "Top"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "Step",
+      "type": "nominal",
+      "sort": {
+        "field": "Order"
+      },
+      "title": null,
+      "axis": {
+        "labelAngle": 0
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadius": 2,
+        "width": {
+          "band": 0.62
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "Start",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "tickCount": 3,
+            "labelExpr": "'₦' + format(datum.value/1e9, '.1~f') + 'bn'"
+          }
+        },
+        "y2": {
+          "field": "End"
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.Step=='Budget'",
+              "value": {
+                "expr": "s1"
+              }
+            },
+            {
+              "test": "datum.Step=='Unallocated'",
+              "value": {
+                "expr": "ink2"
+              }
+            }
+          ],
+          "value": {
+            "expr": "s2"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Step"
+          },
+          {
+            "field": "Lab",
+            "title": "Amount"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": -6,
+        "fontSize": 10
+      },
+      "encoding": {
+        "y": {
+          "field": "Top",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Lab"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "lo"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Skilled birth change"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "hi"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Skilled birth change",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "filter": "datum.lo <= 6 || datum.hi <= 5"
+    },
+    {
+      "calculate": "datum['Skilled birth change'] <= -10 ? 'fall' : datum['Skilled birth change'] >= 10 ? 'gain' : 'flat'",
+      "as": "Call"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "Skilled birth change",
+        "order": "ascending"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "grid": false
+      }
+    },
+    "tooltip": [
+      {
+        "field": "State"
+      },
+      {
+        "field": "Skilled birth 2013",
+        "format": ".1f",
+        "title": "2013"
+      },
+      {
+        "field": "Skilled birth 2023/24",
+        "format": ".1f",
+        "title": "2023/24"
+      },
+      {
+        "field": "Skilled birth change",
+        "format": "+.1f",
+        "title": "Change, points"
+      },
+      {
+        "field": "Trend"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "Skilled birth 2013",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "title": null,
+          "axis": {
+            "tickCount": 5,
+            "labelExpr": "datum.value + '%'"
+          }
+        },
+        "x2": {
+          "field": "Skilled birth 2023/24"
+        },
+        "color": {
+          "field": "Call",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "fall",
+              "flat",
+              "gain"
+            ],
+            "range": [
+              "#E0858A",
+              "#55636A",
+              "#7CC3C5"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 40,
+        "color": "#8C989C",
+        "filled": false,
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "Skilled birth 2013",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 60,
+        "filled": true,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "Skilled birth 2023/24",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Call",
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "x": "width",
+        "dx": 6,
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "Skilled birth change",
+          "format": "+.0f"
+        },
+        "color": {
+          "field": "Call",
+          "legend": null
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

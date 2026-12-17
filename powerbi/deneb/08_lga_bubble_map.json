@@ -1,0 +1,100 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works. No basemap: Nigeria's outline is drawn by the facility points themselves. If you prefer a basemap, use the native Azure Map visual (see BUILD_GUIDE).",
+    "fields": [
+      "lga_label",
+      "centroid_lat",
+      "centroid_lon",
+      "Map Bubble Size",
+      "gap_quintile",
+      "Gap Index",
+      "People per PHC"
+    ],
+    "reference": "'Discounts by city' bubble map (Pricing page)"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "projection": {
+    "type": "mercator"
+  },
+  "mark": {
+    "type": "circle",
+    "stroke": "white",
+    "strokeWidth": 0.8
+  },
+  "encoding": {
+    "longitude": {
+      "field": "centroid_lon",
+      "type": "quantitative"
+    },
+    "latitude": {
+      "field": "centroid_lat",
+      "type": "quantitative"
+    },
+    "size": {
+      "field": "Map Bubble Size",
+      "type": "quantitative",
+      "legend": null,
+      "scale": {
+        "range": [
+          4,
+          160
+        ]
+      }
+    },
+    "color": {
+      "field": "gap_quintile",
+      "type": "ordinal",
+      "scale": {
+        "domain": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "range": [
+          "#E0858A",
+          "#C49D4E",
+          "#C49D4E",
+          "#7CC3C5",
+          "#3D8597"
+        ]
+      },
+      "legend": {
+        "orient": "bottom",
+        "title": null,
+        "labelExpr": "['','Worst fifth','2nd','3rd','4th','Best fifth'][datum.value]"
+      }
+    },
+    "opacity": {
+      "condition": {
+        "test": "datum.gap_quintile==1",
+        "value": 0.9
+      },
+      "value": 0.55
+    },
+    "order": {
+      "field": "Map Bubble Size",
+      "sort": "descending"
+    },
+    "tooltip": [
+      {
+        "field": "lga_label",
+        "title": "LGA"
+      },
+      {
+        "field": "Gap Index",
+        "format": ".1f"
+      },
+      {
+        "field": "People per PHC",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

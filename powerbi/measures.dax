@@ -1,0 +1,275 @@
+// =====================================================================
+// Nigeria PHC Readiness Intelligence: DAX measures
+// Create a table named _Measures (Enter data, one blank column, then hide
+// the column) and paste these in. Display folders are in the comments.
+// Model: see docs/BUILD_GUIDE.md section 2 for tables and relationships.
+// =====================================================================
+
+// ---------- 0. Colours (dark-only report) -----------------------------
+// The report ships in one dark theme (powerbi/theme.json). Deneb specs and
+// conditional formatting read these measures so every colour lives in one place.
+Col Surface   = "#192225"
+Col Page      = "#11181A"
+Col Ink       = "#E6ECEC"
+Col Ink 2     = "#8C989C"
+Col Grid      = "#26323A"
+Col Series 1  = "#3D8597"
+Col Series 2  = "#C49D4E"
+Col Series 3  = "#7CC3C5"
+Col Series 4  = "#8A93B8"
+Col Negative  = "#E0858A"
+Col Bad Cell  = "#4A2A2D"
+Col Good Cell = "#1F3A3C"
+Theme Is Dark = TRUE ()
+
+// ---------- 1. Facilities (folder: Facilities) -----------------------
+Facilities = COUNTROWS ( fact_facility )
+Primary Facilities =
+    CALCULATE ( [Facilities], fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Primary Public % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], dim_ownership[ownership] = "Public" ), [Primary Facilities] )
+Primary Functional % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], fact_facility[functional_status] = "Functional" ), [Primary Facilities] )
+Primary Status Unknown % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], fact_facility[functional_status] = "Not reported" ), [Primary Facilities] )
+Verified Location % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], fact_facility[is_locatable] = TRUE () ), [Primary Facilities] )
+Share of Primary Facilities =                       // donut / bar shares
+    DIVIDE ( [Primary Facilities], CALCULATE ( [Primary Facilities], REMOVEFILTERS ( dim_ownership ), REMOVEFILTERS ( dim_facility_type ), REMOVEFILTERS ( dim_power_band ), REMOVEFILTERS ( fact_facility[functional_status] ) ) )
+
+// ---------- 2. Population and access (folder: Access) ----------------
+Population = SUM ( fact_ward_coverage[population_2025] )
+Wards = COUNTROWS ( fact_ward_coverage )
+Wards Without PHC = CALCULATE ( [Wards], fact_ward_coverage[primary_facilities] = 0 )
+Wards Without PHC % = DIVIDE ( [Wards Without PHC], [Wards] )
+Population Without PHC = CALCULATE ( [Population], fact_ward_coverage[primary_facilities] = 0 )
+Population Without PHC % = DIVIDE ( [Population Without PHC], [Population] )
+Ward PHCs = SUM ( fact_ward_coverage[primary_facilities] )
+People per PHC = DIVIDE ( [Population], [Ward PHCs] )
+PHCs per 10k = DIVIDE ( [Ward PHCs], [Population] ) * 10000
+People per PHC (National) =
+    CALCULATE ( [People per PHC], REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_lga ), REMOVEFILTERS ( dim_ward ) )
+LGAs Above 10k per PHC =
+    COUNTROWS ( FILTER ( VALUES ( dim_lga[lga_key] ), [People per PHC] > 10000 ) )
+
+// ---------- 3. Power (folder: Power) ---------------------------------
+PHCs in Dark Wards % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], dim_power_band[power_band_key] IN { 0, 1 } ), [Primary Facilities] )
+PHCs in Lit Wards % =
+    DIVIDE ( CALCULATE ( [Primary Facilities], dim_power_band[power_band_key] = 5 ), [Primary Facilities] )
+
+// ---------- 4. Readiness (folder: Readiness) -------------------------
+Avg Readiness =
+    CALCULATE ( AVERAGE ( fact_facility[readiness_score] ), fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Avg Readiness (National) =
+    CALCULATE ( [Avg Readiness], REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_lga ), REMOVEFILTERS ( dim_ward ) )
+Readiness vs National = [Avg Readiness] - [Avg Readiness (National)]          // diverging bar
+Critical PHCs = CALCULATE ( [Primary Facilities], fact_facility[readiness_score] < 40 )
+Low PHCs      = CALCULATE ( [Primary Facilities], fact_facility[readiness_score] >= 40, fact_facility[readiness_score] < 60 )
+Avg Points Status   = CALCULATE ( AVERAGE ( fact_facility[pts_status] ),   fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Avg Points Power    = CALCULATE ( AVERAGE ( fact_facility[pts_power] ),    fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Avg Points Scope    = CALCULATE ( AVERAGE ( fact_facility[pts_scope] ),    fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Avg Points Location = CALCULATE ( AVERAGE ( fact_facility[pts_location] ), fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+Avg Points Public   = CALCULATE ( AVERAGE ( fact_facility[pts_public] ),   fact_facility[is_primary] = TRUE (), fact_facility[is_operational] = TRUE () )
+
+// Component bar with "maximum" tick (Deneb bar-and-marker): unpivot via a small table
+// ReadinessComponent = DATATABLE("Component",STRING,"Max",INTEGER,"Order",INTEGER,{{"Operating status",35,1},{"Power",25,2},{"Service scope",20,3},{"Verified location",10,4},{"Public / BHCPF-eligible",10,5}})
+Component Points =
+    SWITCH ( SELECTEDVALUE ( ReadinessComponent[Component] ),
+        "Operating status", [Avg Points Status],
+        "Power", [Avg Points Power],
+        "Service scope", [Avg Points Scope],
+        "Verified location", [Avg Points Location],
+        "Public / BHCPF-eligible", [Avg Points Public] )
+Component Max = SELECTEDVALUE ( ReadinessComponent[Max] )
+
+// ---------- 5. LGA gap (folder: Gap) ---------------------------------
+Gap Index = AVERAGE ( lga_gap[gap_index] )
+Gap Rank = MIN ( lga_gap[national_rank] )
+Worst Fifth LGAs = CALCULATE ( COUNTROWS ( lga_gap ), lga_gap[gap_quintile] = 1 )
+Worst Fifth Population = CALCULATE ( SUM ( lga_gap[population] ), lga_gap[gap_quintile] = 1 )
+Map Bubble Size = SUM ( lga_gap[population] )
+Map Bubble Colour =                                      // conditional formatting > field value
+    SWITCH ( MIN ( lga_gap[gap_quintile] ), 1, [Col Negative], 2, [Col Series 2], 3, "#C49D4E", 4, "#7CC3C5", [Col Series 1] )
+
+// ---------- 6. NDHS outcomes (folder: Outcomes) -----------------------
+// State values are weighted by population when a visual shows more than one state.
+// Pattern: population-weighted state outcome
+ANC4 % =
+    DIVIDE ( SUMX ( dim_state, CALCULATE ( [Population] ) * CALCULATE ( MAX ( fact_state_outcome[anc4_pct] ) ) ),
+             SUMX ( dim_state, CALCULATE ( [Population] ) ) )
+Skilled Birth % =
+    DIVIDE ( SUMX ( dim_state, CALCULATE ( [Population] ) * CALCULATE ( MAX ( fact_state_outcome[skilled_birth_pct] ) ) ),
+             SUMX ( dim_state, CALCULATE ( [Population] ) ) )
+Facility Delivery % =
+    DIVIDE ( SUMX ( dim_state, CALCULATE ( [Population] ) * CALCULATE ( MAX ( fact_state_outcome[facility_delivery_pct] ) ) ),
+             SUMX ( dim_state, CALCULATE ( [Population] ) ) )
+Basic Vaccination % =
+    DIVIDE ( SUMX ( FILTER ( dim_state, NOT ISBLANK ( CALCULATE ( MAX ( fact_state_outcome[basic_vacc_pct] ) ) ) ),
+                    CALCULATE ( [Population] ) * CALCULATE ( MAX ( fact_state_outcome[basic_vacc_pct] ) ) ),
+             SUMX ( FILTER ( dim_state, NOT ISBLANK ( CALCULATE ( MAX ( fact_state_outcome[basic_vacc_pct] ) ) ) ), CALCULATE ( [Population] ) ) )
+U5MR =
+    DIVIDE ( SUMX ( dim_state, CALCULATE ( [Population] ) * CALCULATE ( MAX ( fact_state_outcome[u5mr] ) ) ),
+             SUMX ( dim_state, CALCULATE ( [Population] ) ) )
+// Pattern: national benchmark lookup
+National ANC4 %          = LOOKUPVALUE ( national_benchmark[value], national_benchmark[indicator], "anc4_pct" )
+National Skilled Birth % = LOOKUPVALUE ( national_benchmark[value], national_benchmark[indicator], "skilled_birth_pct" )
+National Basic Vacc %    = LOOKUPVALUE ( national_benchmark[value], national_benchmark[indicator], "basic_vacc_pct" )
+National U5MR            = LOOKUPVALUE ( national_benchmark[value], national_benchmark[indicator], "u5mr_5yr" )
+
+// Matrix cell colour (conditional formatting > background > field value)
+Cell Colour People per PHC = IF ( [People per PHC] > [People per PHC (National)], [Col Bad Cell] )
+Cell Colour Readiness      = IF ( [Avg Readiness] < [Avg Readiness (National)], [Col Bad Cell] )
+Cell Colour ANC4           = IF ( [ANC4 %] < [National ANC4 %], [Col Bad Cell] )
+Cell Colour Skilled Birth  = IF ( [Skilled Birth %] < [National Skilled Birth %], [Col Bad Cell] )
+Cell Colour Basic Vacc     = IF ( NOT ISBLANK ( [Basic Vaccination %] ) && [Basic Vaccination %] < [National Basic Vacc %], [Col Bad Cell] )
+Cell Colour U5MR           = IF ( [U5MR] > [National U5MR], [Col Bad Cell] )
+
+// ---------- 7. Investment (folder: Investment) -----------------------
+// budget_scenario is the toggle at the top of every page (single-select slicer, styled as buttons).
+Selected Budget = SELECTEDVALUE ( budget_scenario[budget_naira], 1e9 )
+Selected Budget Label = SELECTEDVALUE ( budget_scenario[scenario], "₦1bn" )
+Funded PHCs = CALCULATE ( COUNTROWS ( allocation ), allocation[is_funded] = TRUE () )
+Candidate PHCs = COUNTROWS ( allocation )
+Allocated ₦ = CALCULATE ( SUM ( allocation[unit_cost] ), allocation[is_funded] = TRUE () )
+Unallocated ₦ = [Selected Budget] - CALCULATE ( [Allocated ₦], REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_lga ) )
+People Reached = CALCULATE ( SUM ( allocation[catchment_pop] ), allocation[is_funded] = TRUE () )
+₦ per Person Reached = DIVIDE ( [Allocated ₦], [People Reached] )
+LGAs Reached = CALCULATE ( DISTINCTCOUNT ( allocation[lga_key] ), allocation[is_funded] = TRUE () )
+States Reached = CALCULATE ( DISTINCTCOUNT ( allocation[state_key] ), allocation[is_funded] = TRUE () )
+Allocation Share = DIVIDE ( [Allocated ₦], CALCULATE ( [Allocated ₦], REMOVEFILTERS ( dim_state ) ) )
+Population Share = DIVIDE ( [Population], CALCULATE ( [Population], REMOVEFILTERS ( dim_state ) ) )
+Allocation vs Population (pp) = ( [Allocation Share] - [Population Share] ) * 100
+
+// What-if: custom unit cost (Modeling > New parameter > Numeric range, 1m-10m, step 0.1m, default 3.2m)
+// Unit Cost[Unit Cost Value] is created by the parameter.
+PHCs Fundable at Custom Cost = INT ( DIVIDE ( [Selected Budget], 'Unit Cost'[Unit Cost Value] ) )
+People Reached at Custom Cost =
+    VAR n = [PHCs Fundable at Custom Cost]
+    RETURN SUMX ( TOPN ( n, allocation, allocation[priority_rank], ASC ), allocation[catchment_pop] )
+
+// ---------- 8. KPI card subtitles (folder: Labels) -------------------
+Sub Primary = FORMAT ( [Primary Public %], "0.0%" ) & " public · " & FORMAT ( [Primary Functional %], "0%" ) & " confirmed functional"
+Sub People per PHC = FORMAT ( [LGAs Above 10k per PHC], "#,0" ) & " LGAs above 10,000 per PHC"
+Sub Wards Without PHC = FORMAT ( [Population Without PHC] / 1e6, "0.0" ) & "m people · " & FORMAT ( [Wards Without PHC %], "0.0%" ) & " of wards"
+Sub Budget = FORMAT ( [Funded PHCs], "#,0" ) & " PHCs × ₦3.2m grant"
+Sub Funded = "of " & FORMAT ( [Candidate PHCs], "#,0" ) & " public PHCs scoring below 60"
+Page Question Investment = "Where would the next " & [Selected Budget Label] & " of PHC funding reach the most people?"
+
+// ---------- 9. Waterfall (folder: Investment) ------------------------
+// Waterfall table: WF = UNION(ROW("Step","Budget","Order",0), SELECTCOLUMNS(VALUES(dim_state[zone]),"Step",[zone],"Order",1), ROW("Step","Unallocated","Order",9))
+WF Value =
+    VAR s = SELECTEDVALUE ( WF[Step] )
+    RETURN SWITCH ( TRUE (),
+        s = "Budget", [Selected Budget],
+        s = "Unallocated", [Unallocated ₦],
+        - CALCULATE ( [Allocated ₦], dim_state[zone] = s ) )
+
+// ---------- 10. Data quality (folder: DQ) ----------------------------
+DQ Tests = COUNTROWS ( dq_test_result )
+DQ Errors = CALCULATE ( [DQ Tests], dq_test_result[status] = "FAIL" )
+DQ Warnings = CALCULATE ( [DQ Tests], dq_test_result[status] = "WARN" )
+
+// ---------- 11. Survey rounds (folder: Rounds) -----------------------
+// The NDHS round pills at the top of Overview and Readiness are a single-select
+// slicer on dim_round (filtered to has_state_data = TRUE), styled as buttons.
+// Relationships: dim_round 1-* fact_national_outcome, fact_zone_outcome, fact_state_outcome_round.
+// fact_annual_indicator is NOT related; the area charts filter it by year <= selected round.
+Selected Round     = SELECTEDVALUE ( dim_round[ndhs_round], 2024 )
+Previous Round     = LOOKUPVALUE ( dim_round[previous_round], dim_round[ndhs_round], [Selected Round] )
+Round Label        = "NDHS " & LOOKUPVALUE ( dim_round[round_label], dim_round[ndhs_round], [Selected Round] )
+
+// national values for the selected and previous round
+Nat U5MR           = CALCULATE ( MAX ( fact_national_outcome[u5mr] ) )
+Nat U5MR PR        = CALCULATE ( MAX ( fact_national_outcome[u5mr] ), REMOVEFILTERS ( dim_round ), fact_national_outcome[ndhs_round] = [Previous Round] )
+Nat U5MR Delta     = [Nat U5MR] - [Nat U5MR PR]
+Nat Basic Vacc %   = CALCULATE ( MAX ( fact_national_outcome[basic_vacc_pct] ) )
+Nat Basic Vacc PR  = CALCULATE ( MAX ( fact_national_outcome[basic_vacc_pct] ), REMOVEFILTERS ( dim_round ), fact_national_outcome[ndhs_round] = [Previous Round] )
+Nat Skilled Birth %  = CALCULATE ( MAX ( fact_national_outcome[skilled_birth_pct] ) )
+Nat Skilled Birth PR = CALCULATE ( MAX ( fact_national_outcome[skilled_birth_pct] ), REMOVEFILTERS ( dim_round ), fact_national_outcome[ndhs_round] = [Previous Round] )
+Nat Zero Dose %    = CALCULATE ( MAX ( fact_national_outcome[zero_dose_pct] ) )
+Nat Zero Dose PR   = CALCULATE ( MAX ( fact_national_outcome[zero_dose_pct] ), REMOVEFILTERS ( dim_round ), fact_national_outcome[ndhs_round] = [Previous Round] )
+
+// KPI delta lines, e.g. "↘ −22 vs NDHS 2018" (lower U5MR is good, so the arrow points down)
+U5MR Delta Label =
+    VAR d = [Nat U5MR Delta]
+    RETURN IF ( d < 0, "↘ ", "↗ " ) & FORMAT ( d, "+0;−0" ) & " vs NDHS " & [Previous Round]
+Basic Vacc Delta Label =
+    VAR d = [Nat Basic Vacc %] - [Nat Basic Vacc PR]
+    RETURN IF ( d >= 0, "↗ ", "↘ " ) & FORMAT ( d, "+0.0;−0.0" ) & " pp vs NDHS " & [Previous Round]
+Skilled Birth Delta Label =
+    VAR d = [Nat Skilled Birth %] - [Nat Skilled Birth PR]
+    RETURN IF ( d >= 0, "↗ ", "↘ " ) & FORMAT ( d, "+0.0;−0.0" ) & " pp vs NDHS " & [Previous Round]
+Delta Colour U5MR  = IF ( [Nat U5MR Delta] < 0, "#3F9A8F", [Col Negative] )
+
+// donuts (one row per segment via small disconnected tables)
+// DeathAge = DATATABLE("Segment",STRING,"Order",INTEGER,{{"Neonatal",1},{"Post-neonatal",2},{"Age 1–4",3}})
+Deaths by Age =
+    SWITCH ( SELECTEDVALUE ( DeathAge[Segment] ),
+        "Neonatal",      MAX ( fact_national_outcome[deaths_neonatal] ),
+        "Post-neonatal", MAX ( fact_national_outcome[deaths_postneonatal] ),
+        "Age 1–4",       MAX ( fact_national_outcome[deaths_age_1_4] ) )
+// VaccStatus = DATATABLE("Segment",STRING,"Order",INTEGER,{{"All basic",1},{"Partial",2},{"Zero-dose",3}})
+Vaccination Status % =
+    SWITCH ( SELECTEDVALUE ( VaccStatus[Segment] ),
+        "All basic", MAX ( fact_national_outcome[basic_vacc_pct] ),
+        "Partial",   MAX ( fact_national_outcome[partial_vacc_pct] ),
+        "Zero-dose", MAX ( fact_national_outcome[zero_dose_pct] ) )
+
+// zone bars (top 3 via the visual's Top N filter on these measures)
+Zone U5MR          = MAX ( fact_zone_outcome[u5mr_10yr] )
+Zone Zero Dose %   = MAX ( fact_zone_outcome[zero_dose_pct] )
+Zone Skilled Birth % = MAX ( fact_zone_outcome[skilled_birth_pct] )
+Zone Facility Delivery % = MAX ( fact_zone_outcome[facility_delivery_pct] )
+
+// area charts: annual value up to the selected round (Deneb spec 09)
+Annual U5MR  = CALCULATE ( MAX ( fact_annual_indicator[u5mr] ),     KEEPFILTERS ( fact_annual_indicator[year] <= [Selected Round] ) )
+Annual NMR   = CALCULATE ( MAX ( fact_annual_indicator[nmr] ),      KEEPFILTERS ( fact_annual_indicator[year] <= [Selected Round] ) )
+Annual DTP3  = CALCULATE ( MAX ( fact_annual_indicator[dtp3_pct] ), KEEPFILTERS ( fact_annual_indicator[year] <= [Selected Round] ) )
+
+// population-weighted state outcome for the selected round (people-per-PHC band diverging bar)
+Skilled Birth % (Round) =
+    VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_state[state_key] ),
+                "p", CALCULATE ( [Population] ),
+                "v", CALCULATE ( MAX ( fact_state_outcome_round[skilled_birth_pct] ) ) ), NOT ISBLANK ( [v] ) )
+    RETURN DIVIDE ( SUMX ( t, [p] * [v] ), SUMX ( t, [p] ) )
+Skilled Birth Gap vs All States (pp) =
+    [Skilled Birth % (Round)] - CALCULATE ( [Skilled Birth % (Round)], REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( PpPhcBand ) )
+
+// matrix: state x ownership, red when below the zone average (mart.state_ownership_readiness)
+Matrix Readiness   = MAX ( state_ownership_readiness[avg_readiness] )
+Matrix Cell Colour =
+    IF ( MAX ( state_ownership_readiness[below_zone_avg] ), [Col Bad Cell], IF ( [Theme Is Dark], "#1F3A3C", "#DDEEEE" ) )
+
+
+// ---------- 12. Analytics (folder: Evidence) — mart views from sql/10 -------
+// association, state_panel, access_lorenz, access_inequality, mc_summary,
+// lga_rank_uncertainty, strategy_comparison, lga_action, priority_action_list
+Corr r            = MAX ( association[r] )
+Corr CI Low       = MAX ( association[r_ci_low] )
+Corr CI High      = MAX ( association[r_ci_high] )
+Corr Partial r    = MAX ( association[r_partial_north] )
+Corr p Label      = VAR p = MAX ( association[p_value] ) RETURN IF ( p < 0.001, "p<0.001", "p=" & FORMAT ( p, "0.000" ) )
+Corr Colour       =
+    VAR r = [Corr r] VAR good = IF ( SELECTEDVALUE ( association[outcome] ) = "Skilled birth %", 1, -1 )
+    RETURN IF ( MAX ( association[p_value] ) >= 0.05, "#55636A", IF ( r * good > 0, [Col Series 3], [Col Negative] ) )
+Access Gini       = MAX ( access_inequality[gini_phc_access] )
+PHC Share Worst 20% = MAX ( access_inequality[phc_share_worst20_pop] )
+Ranking Stability rho = MAX ( mc_summary[median_spearman] )
+Pct LGAs Same Fifth = MAX ( mc_summary[pct_lgas_same_fifth] )
+Robust Priority LGAs = CALCULATE ( COUNTROWS ( lga_rank_uncertainty ), lga_rank_uncertainty[robustness] = "Robust priority" )
+Strategy People Reached = SUM ( strategy_comparison[people_reached] )
+Strategy Reach vs Chosen % =
+    DIVIDE ( [Strategy People Reached],
+             CALCULATE ( [Strategy People Reached], strategy_comparison[strategy] = "Need-ranked (chosen)" ) ) - 1
+Strategy Reach in Robust LGAs % = MAX ( strategy_comparison[pct_reach_robust_priority] )
+SBA Change pp     = MAX ( state_panel[sba_change] )
+SBA Change Colour = SWITCH ( MAX ( state_panel[sba_trend] ), "Clear decline", [Col Bad Cell], "Clear gain", [Col Good Cell] )
+Regression Fitted SBA =   // trend line for the state scatter (Deneb layer)
+    VAR a = CALCULATE ( MAX ( association[intercept] ), association[outcome] = "Skilled birth %", association[driver] = "Avg PHC readiness" )
+    VAR b = CALCULATE ( MAX ( association[slope] ),     association[outcome] = "Skilled birth %", association[driver] = "Avg PHC readiness" )
+    RETURN a + b * MAX ( state_panel[avg_readiness] )
+Action Colour =
+    SWITCH ( SELECTEDVALUE ( lga_action[primary_action] ),
+        "Upgrade readiness", [Col Series 3], "Extend coverage", [Col Series 2], "Power the PHCs", [Col Series 1],
+        "Demand-side outreach", [Col Series 4], "#55636A" )

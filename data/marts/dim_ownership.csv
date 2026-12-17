@@ -1,0 +1,15 @@
+ownership_key,ownership,ownership_type,bhcpf_eligible
+1,Not recorded,Not recorded,f
+2,Private,Local Government,f
+3,Private,Military & Paramilitary Formations,f
+4,Private,Not recorded,f
+5,Private,Private for profit,f
+6,Private,Private not for profit,f
+7,Private,State Government,f
+8,Public,Federal Government,t
+9,Public,Local Government,t
+10,Public,Military & Paramilitary Formations,t
+11,Public,Not recorded,t
+12,Public,Private for profit,t
+13,Public,Private not for profit,t
+14,Public,State Government,t

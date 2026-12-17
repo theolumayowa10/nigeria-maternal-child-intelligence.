@@ -1,0 +1,156 @@
+national_rank,lga,state,zone,primary_action,population,pop_per_phc,avg_readiness,pct_phc_dark,pop_without_phc,skilled_birth_pct,zero_dose_pct,gap_index,rank_p05,median_rank,rank_p95,pct_draws_worst_fifth,robustness,funded_at_1bn
+1,"Gumel, Jigawa",Jigawa,North West,Extend coverage,218049,12114,58.1,38.9,22626,24.6,26.9,86.2,1,1,3,100.0,Robust priority,t
+2,"Rimin Gado, Kano",Kano,North West,Extend coverage,196210,6766,54.1,69.0,20352,36.3,35.5,81.8,1,3,17,100.0,Robust priority,t
+3,"Magumeri, Borno",Borno,North East,Extend coverage,311617,18330,58.2,70.6,105714,37.7,21.2,80.5,2,3,39,100.0,Robust priority,t
+4,"Kukawa, Borno",Borno,North East,Extend coverage,219213,21921,59.8,30.0,23922,37.7,21.2,78.6,3,5,57,100.0,Robust priority,t
+5,"Nganzai, Borno",Borno,North East,Extend coverage,179470,14956,61.3,50.0,83477,37.7,21.2,76.7,5,7,80.09999999999991,99.4,Robust priority,t
+6,"Gubio, Borno",Borno,North East,Extend coverage,306465,34052,62.8,55.6,83004,37.7,21.2,76.3,4.950000000000003,7,92.09999999999991,99.3,Robust priority,t
+8,"Hadejia, Jigawa",Jigawa,North West,Extend coverage,186344,20705,76.4,0.0,27793,24.6,26.9,75.3,2,9,145.04999999999995,95.3,Robust priority,f
+9,"Abadam, Borno",Borno,North East,Power the PHCs,152633,19079,64.3,100.0,40477,37.7,21.2,74.7,8,11,114,98.6,Robust priority,t
+7,"Abak, Akwa Ibom",Akwa Ibom,South South,Extend coverage,294123,22625,60.6,53.8,22498,51.5,6.9,75.5,6,11,96.09999999999991,98.7,Robust priority,t
+12,"Kafin Hausa, Jigawa",Jigawa,North West,Extend coverage,527928,12277,52.1,58.1,0,24.6,26.9,73.1,2,13,102.04999999999995,98.1,Robust priority,t
+13,"Maigatari, Jigawa",Jigawa,North West,Extend coverage,254049,12098,52.0,81.0,0,24.6,26.9,73.1,3,13.5,103.04999999999995,98.2,Robust priority,t
+11,"Essien Udim, Akwa Ibom",Akwa Ibom,South South,Extend coverage,350371,11302,59.7,74.2,22512,51.5,6.9,74.3,9,15,96,98.7,Robust priority,t
+10,"Oruk Anam, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,269503,9293,58.3,93.1,16289,51.5,6.9,74.4,6,16,84.09999999999991,99.3,Robust priority,t
+15,"Garki, Jigawa",Jigawa,North West,Upgrade readiness,227225,8115,48.4,85.7,0,24.6,26.9,71.9,3,18,112,97.6,Robust priority,t
+17,"Guzamala, Borno",Borno,North East,Power the PHCs,198036,28291,70.7,100.0,59540,37.7,21.2,71.2,11,19.5,179.29999999999973,92.2,Robust priority,f
+18,"Nassarawa, Kano",Kano,North West,Extend coverage,858652,61332,78.3,0.0,255501,36.3,35.5,71.2,5,20,204.04999999999995,89.5,Likely priority,f
+14,"Etinan, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,145041,6907,57.5,100.0,10469,51.5,6.9,72.4,9,21,106.04999999999995,99.1,Robust priority,t
+16,"Bodinga, Sokoto",Sokoto,North West,Upgrade readiness,302388,8640,49.7,62.9,0,12.4,84.2,71.4,3,21,118.04999999999995,97.2,Robust priority,t
+19,"Mobbar, Borno",Borno,North East,Extend coverage,315719,63144,72.4,40.0,233709,37.7,21.2,70.8,10,22,195,90.4,Robust priority,f
+22,"Roni, Jigawa",Jigawa,North West,Upgrade readiness,189608,8619,52.6,50.0,0,24.6,26.9,70.5,8,24,122,96.9,Robust priority,t
+21,"Daura, Katsina",Katsina,North West,Extend coverage,388757,10507,72.4,10.8,14188,19.1,34.1,70.7,8.950000000000003,24,171.04999999999995,93.8,Robust priority,f
+23,"Babura, Jigawa",Jigawa,North West,Extend coverage,321366,11082,54.6,58.6,0,24.6,26.9,70.4,8,25,126.04999999999995,96.9,Robust priority,t
+26,"Marte, Borno",Borno,North East,Extend coverage,114791,11479,69.4,70.0,37204,37.7,21.2,69.9,15,26,184.14999999999986,91.3,Robust priority,f
+25,"Jahun, Jigawa",Jigawa,North West,Upgrade readiness,306310,6962,49.5,81.8,0,24.6,26.9,69.9,6,28,126.09999999999991,96.9,Robust priority,t
+27,"Sokoto South, Sokoto",Sokoto,North West,Extend coverage,455719,11993,78.4,0.0,11593,12.4,84.2,69.3,8,29,220.04999999999995,89.2,Likely priority,f
+20,"Ikono, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,168433,6015,57.3,92.9,12111,51.5,6.9,70.8,11,30,123,98.4,Robust priority,t
+24,"Makoda, Kano",Kano,North West,Upgrade readiness,361197,10945,50.5,72.7,0,36.3,35.5,69.9,7,31,138.04999999999995,96.4,Robust priority,t
+28,"Birnin Kudu, Jigawa",Jigawa,North West,Extend coverage,433108,10564,55.6,24.4,0,24.6,26.9,69.1,12,35,139,96.3,Robust priority,t
+30,"Gwiwa, Jigawa",Jigawa,North West,Upgrade readiness,185700,6632,50.8,67.9,0,24.6,26.9,68.5,11,36,140,96.2,Robust priority,t
+29,"Ringim, Jigawa",Jigawa,North West,Upgrade readiness,268665,8141,54.0,36.4,0,24.6,26.9,68.5,16,37,139.04999999999995,96.3,Robust priority,t
+31,"Bukkuyum, Zamfara",Zamfara,North West,Upgrade readiness,324280,6618,48.1,85.7,0,13.2,73.4,68.5,8,39,147.04999999999995,95.4,Robust priority,t
+32,"Taura, Jigawa",Jigawa,North West,Upgrade readiness,193184,7430,53.6,53.8,0,24.6,26.9,68.0,19,40,143,96.0,Robust priority,f
+35,"Miga, Jigawa",Jigawa,North West,Upgrade readiness,150279,6831,52.5,77.3,0,24.6,26.9,67.9,18,40.5,145.04999999999995,95.8,Robust priority,f
+34,"Yankwashi, Jigawa",Jigawa,North West,Upgrade readiness,132131,6607,51.4,75.0,0,24.6,26.9,67.9,14,41,145.04999999999995,95.6,Robust priority,f
+33,"Ngala, Borno",Borno,North East,Maintain,187903,8541,67.1,50.0,11523,37.7,21.2,68.0,20,41,182.0999999999999,90.1,Robust priority,t
+37,"Guri, Jigawa",Jigawa,North West,Upgrade readiness,176540,7062,53.2,80.0,0,24.6,26.9,67.8,21,42,145.14999999999986,95.7,Robust priority,t
+39,"Konduga, Borno",Borno,North East,Extend coverage,351200,9756,70.9,33.3,37825,37.7,21.2,67.5,18,43,217.0999999999999,86.0,Likely priority,t
+38,"Kiyawa, Jigawa",Jigawa,North West,Upgrade readiness,256983,6589,51.7,61.5,0,24.6,26.9,67.7,17,44,149,95.5,Robust priority,t
+36,"Gamawa, Bauchi",Bauchi,North East,Upgrade readiness,429106,7398,50.4,81.0,0,28.4,32.3,67.8,14,45,152,95.3,Robust priority,t
+40,"Kazaure, Jigawa",Jigawa,North West,Extend coverage,314263,14285,58.2,36.4,0,24.6,26.9,67.4,15,48,173.04999999999995,93.1,Robust priority,t
+44,"Wasagu/Danko, Kebbi",Kebbi,North West,Upgrade readiness,503380,5244,50.9,83.3,0,9.6,78.1,66.9,8,50,168.04999999999995,93.2,Robust priority,t
+45,"Dange-Shuni, Sokoto",Sokoto,North West,Extend coverage,402242,10585,56.8,63.2,0,12.4,84.2,66.8,19,53,175,92.7,Robust priority,t
+48,"Zuru, Kebbi",Kebbi,North West,Power the PHCs,373548,7623,57.0,60.0,0,9.6,78.1,66.7,16,53,171.04999999999995,93.7,Robust priority,t
+42,"Nguru, Yobe",Yobe,North East,Maintain,194103,4621,61.8,47.6,17588,35.4,17.5,67.3,13.950000000000003,53,163.04999999999995,92.4,Robust priority,f
+41,"Ika, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,106776,5932,60.7,100.0,14530,51.5,6.9,67.4,18,54,168.04999999999995,92.6,Robust priority,t
+50,"Kiri Kasamma, Jigawa",Jigawa,North West,Upgrade readiness,183434,6551,53.2,46.4,0,24.6,26.9,66.4,29,54,161,94.6,Robust priority,f
+47,"Birniwa, Jigawa",Jigawa,North West,Upgrade readiness,156940,5605,49.0,96.4,0,24.6,26.9,66.8,13,54,166.04999999999995,93.5,Robust priority,f
+43,"Ajingi, Kano",Kano,North West,Upgrade readiness,204887,7065,46.2,82.8,0,36.3,35.5,67.0,14,55,164.04999999999995,93.6,Robust priority,t
+52,"Tambuwal, Sokoto",Sokoto,North West,Upgrade readiness,326204,5825,49.8,85.7,0,12.4,84.2,66.4,13.950000000000003,56,175.0999999999999,92.8,Robust priority,f
+45,"Kaga, Borno",Borno,North East,Power the PHCs,145010,6905,64.1,61.9,5081,37.7,21.2,66.8,26,57,174,91.3,Robust priority,f
+49,"Tsanyawa, Kano",Kano,North West,Upgrade readiness,286214,8418,52.6,88.2,0,36.3,35.5,66.5,25,58,172,93.3,Robust priority,t
+55,"Shanga, Kebbi",Kebbi,North West,Power the PHCs,252187,4945,50.5,100.0,0,9.6,78.1,65.9,10,59,183,90.8,Robust priority,t
+54,"Minjibir, Kano",Kano,North West,Upgrade readiness,294168,8914,53.7,69.7,0,36.3,35.5,66.0,28,60,181,92.3,Robust priority,f
+56,"Gagarawa, Jigawa",Jigawa,North West,Upgrade readiness,119375,5685,51.3,57.1,0,24.6,26.9,65.9,24,60.5,176,92.8,Robust priority,f
+67,"Ibesikpo Asutan, Akwa Ibom",Akwa Ibom,South South,Extend coverage,356297,14846,70.5,37.5,4576,51.5,6.9,65.1,23,62,263.04999999999995,80.3,Likely priority,f
+51,"Ukanafun, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,168075,5093,57.3,78.8,5507,51.5,6.9,66.4,19,63,171,92.2,Robust priority,f
+57,"Garko, Kano",Kano,North West,Upgrade readiness,251998,9333,54.4,63.0,0,36.3,35.5,65.8,30,63.5,183.04999999999995,91.7,Robust priority,t
+64,"Gwoza, Borno",Borno,North East,Maintain,315428,9277,73.9,20.6,19435,37.7,21.2,65.2,23,64,254.04999999999995,79.7,Likely priority,f
+53,"Mkpat Enin, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,168000,5250,58.5,84.4,6750,51.5,6.9,66.4,21,65,173.04999999999995,91.4,Robust priority,t
+68,"Bama, Borno",Borno,North East,Maintain,351005,8775,71.2,40.0,12670,37.7,21.2,65.1,26,65,241,81.2,Likely priority,f
+58,"Ningi, Bauchi",Bauchi,North East,Upgrade readiness,677017,7052,52.6,72.9,0,28.4,32.3,65.6,35,65,176.04999999999995,92.8,Robust priority,t
+63,"Bagudo, Kebbi",Kebbi,North West,Upgrade readiness,392672,5306,53.3,39.2,0,9.6,78.1,65.2,21,65,186.0999999999999,90.9,Robust priority,f
+59,"Gwaram, Jigawa",Jigawa,North West,Upgrade readiness,368777,5504,51.3,64.2,0,24.6,26.9,65.4,27,66,185.04999999999995,91.9,Robust priority,f
+60,"Nnewi South, Anambra",Anambra,South East,Upgrade readiness,483997,6205,55.9,76.9,17758,91.8,8.7,65.4,18,68,245.04999999999995,82.8,Likely priority,t
+66,"Tarmuwa, Yobe",Yobe,North East,Power the PHCs,205864,7918,54.1,92.3,0,35.4,17.5,65.1,40,69,186,91.8,Robust priority,f
+61,"Gada, Sokoto",Sokoto,North West,Upgrade readiness,319289,5412,49.4,81.7,0,12.4,84.2,65.3,17.950000000000003,69,189,90.5,Robust priority,f
+70,"Yabo, Sokoto",Sokoto,North West,Upgrade readiness,170311,6550,54.0,73.1,0,12.4,84.2,64.9,36,69,182.19999999999982,91.6,Robust priority,f
+65,"Auyo, Jigawa",Jigawa,North West,Upgrade readiness,160422,5729,52.6,67.9,0,24.6,26.9,65.2,34,69,184.0999999999999,91.7,Robust priority,f
+62,"Yusufari, Yobe",Yobe,North East,Upgrade readiness,219505,6272,50.3,82.9,0,35.4,17.5,65.2,30,70,183.0999999999999,91.6,Robust priority,t
+75,"Kano Municipal, Kano",Kano,North West,Maintain,265784,8574,83.2,0.0,23537,36.3,35.5,64.0,18.950000000000003,71.5,316.04999999999995,75.1,Likely priority,f
+69,"Dikwa, Borno",Borno,North East,Extend coverage,109346,7290,71.5,53.3,24764,37.7,21.2,64.9,24,73,246.14999999999986,79.4,Likely priority,f
+76,"Gombe, Gombe",Gombe,North East,Maintain,338806,8687,76.8,0.0,4866,37.9,25.5,64.0,26,74,272,77.9,Likely priority,f
+71,"Buji, Jigawa",Jigawa,North West,Upgrade readiness,144902,5175,50.7,89.3,0,24.6,26.9,64.7,28,75,196.04999999999995,89.3,Likely priority,f
+72,"Fune, Yobe",Yobe,North East,Upgrade readiness,453566,6670,52.3,64.7,0,35.4,17.5,64.4,43,77,193.04999999999995,90.5,Robust priority,f
+78,"Etche, Rivers",Rivers,South South,Extend coverage,603109,14360,62.5,70.0,17933,91.6,21.2,64.0,24,77.5,281.0999999999999,76.1,Likely priority,t
+73,"Sule Tankarkar, Jigawa",Jigawa,North West,Upgrade readiness,145221,5008,50.2,79.3,0,24.6,26.9,64.4,26,79,204.0999999999999,86.8,Likely priority,f
+77,"Damboa, Borno",Borno,North East,Maintain,209093,7468,68.6,46.4,3799,37.7,21.2,64.0,34,81,233.14999999999986,80.3,Likely priority,f
+79,"Giade, Bauchi",Bauchi,North East,Upgrade readiness,302165,6715,53.5,60.0,0,28.4,32.3,63.9,51,81,201,89.4,Likely priority,f
+83,"Dutse, Jigawa",Jigawa,North West,Extend coverage,479615,10900,60.5,22.7,0,24.6,26.9,63.5,32,81,218.04999999999995,83.6,Likely priority,f
+74,"Shagari, Sokoto",Sokoto,North West,Upgrade readiness,210801,5141,50.1,68.3,0,12.4,84.2,64.1,25,82.5,207,85.8,Likely priority,f
+81,"Alkaleri, Bauchi",Bauchi,North East,Power the PHCs,638943,7179,55.2,68.5,0,28.4,32.3,63.6,54,84,205,88.9,Likely priority,t
+80,"Gummi, Zamfara",Zamfara,North West,Upgrade readiness,367621,5328,51.7,73.9,0,13.2,73.4,63.8,37.95,85,208,86.5,Likely priority,f
+84,"Darazo, Bauchi",Bauchi,North East,Upgrade readiness,485769,6477,53.4,65.3,0,28.4,32.3,63.5,55,87,206,88.7,Likely priority,f
+86,"Doguwa, Kano",Kano,North West,Upgrade readiness,229343,7167,54.4,62.5,0,36.3,35.5,63.3,53,89,210,87.2,Likely priority,f
+82,"Ganjuwa, Bauchi",Bauchi,North East,Upgrade readiness,550847,5798,51.4,75.8,0,28.4,32.3,63.5,46,90,210,87.6,Likely priority,t
+85,"Damban, Bauchi",Bauchi,North East,Upgrade readiness,320809,5941,52.4,85.2,0,28.4,32.3,63.3,51,91,210.04999999999995,87.9,Likely priority,f
+103,"Toungo, Adamawa",Adamawa,North East,Power the PHCs,86022,1870,53.4,100.0,1071,24.4,25.1,61.0,11,95,386.0999999999999,66.3,Likely priority,f
+94,"Jere, Borno",Borno,North East,Extend coverage,928747,20190,81.9,4.3,8491,37.7,21.2,61.9,27,95,346.04999999999995,68.2,Likely priority,f
+92,"Mikang, Plateau",Plateau,North Central,Power the PHCs,128775,2995,51.9,100.0,1560,50.1,26.7,62.1,16.950000000000003,95,300,71.1,Likely priority,f
+89,"Kaugama, Jigawa",Jigawa,North West,Demand-side outreach,154610,6442,56.8,45.8,0,24.6,26.9,62.4,57.95,96,210,86.3,Likely priority,f
+88,"Itas/Gadau, Bauchi",Bauchi,North East,Upgrade readiness,396025,6712,55.2,54.2,0,28.4,32.3,62.4,65,97,218.04999999999995,85.2,Likely priority,f
+87,"Monguno, Borno",Borno,North East,Maintain,190891,7342,74.3,53.6,9903,37.7,21.2,62.6,32,98,287.2499999999998,72.4,Likely priority,f
+91,"Bunza, Kebbi",Kebbi,North West,Upgrade readiness,211859,4074,50.0,84.6,0,9.6,78.1,62.2,22,99.5,242,73.1,Likely priority,f
+95,"Malam Madori, Jigawa",Jigawa,North West,Demand-side outreach,334609,9841,61.3,32.4,0,24.6,26.9,61.9,42.95,99.5,240.0999999999999,77.1,Likely priority,f
+90,"Tureta, Sokoto",Sokoto,North West,Upgrade readiness,134047,4622,49.3,93.1,0,12.4,84.2,62.3,33,102.5,231,76.1,Likely priority,f
+96,"Bunkure, Kano",Kano,North West,Power the PHCs,251684,6991,55.5,69.4,0,36.3,35.5,61.8,67,105,225.0999999999999,82.6,Likely priority,f
+99,"Rogo, Kano",Kano,North West,Power the PHCs,341493,8987,57.9,76.3,0,36.3,35.5,61.4,59,107,235,77.1,Likely priority,f
+100,"Karaye, Kano",Kano,North West,Power the PHCs,246513,8217,57.2,66.7,0,36.3,35.5,61.4,65.95,107,232,78.9,Likely priority,f
+97,"Shira, Bauchi",Bauchi,North East,Upgrade readiness,380608,5597,52.9,67.6,0,28.4,32.3,61.8,63,108,229,80.6,Likely priority,f
+98,"Maru, Zamfara",Zamfara,North West,Upgrade readiness,535579,4657,51.0,84.7,0,13.2,73.4,61.7,44,109,234.04999999999995,74.0,Likely priority,f
+93,"Jakusko, Yobe",Yobe,North East,Upgrade readiness,278518,5064,48.4,80.0,0,35.4,17.5,62.0,44.95,109,227,77.2,Likely priority,f
+105,"Ethiope West, Delta",Delta,South South,Extend coverage,332178,15099,70.8,27.3,32341,81.4,6.2,60.9,30,110,361,63.6,Likely priority,f
+102,"Rano, Kano",Kano,North West,Extend coverage,328452,13138,60.4,48.0,0,36.3,35.5,61.1,44,114,251,70.7,Likely priority,f
+107,"Ngaski, Kebbi",Kebbi,North West,Upgrade readiness,237896,3900,50.9,42.6,0,9.6,78.1,60.7,33,115,260.04999999999995,67.4,Likely priority,f
+101,"Bursari, Yobe",Yobe,North East,Upgrade readiness,240621,5231,51.5,71.7,0,35.4,17.5,61.3,60,115,232,75.9,Likely priority,f
+106,"Kibiya, Kano",Kano,North West,Power the PHCs,232721,7507,57.1,74.2,0,36.3,35.5,60.7,76,116,239.0999999999999,75.5,Likely priority,f
+108,"Albasu, Kano",Kano,North West,Maintain,293148,7923,57.6,40.5,0,36.3,35.5,60.5,76,118,244,73.1,Likely priority,f
+109,"Misau, Bauchi",Bauchi,North East,Demand-side outreach,431229,7309,57.7,59.3,0,28.4,32.3,60.5,82,118,239.04999999999995,76.8,Likely priority,f
+103,"Kauru, Kaduna",Kaduna,North West,Upgrade readiness,323891,5490,52.8,78.0,0,35.6,34.0,61.0,68,119,233.04999999999995,75.2,Likely priority,f
+117,"Port-Harcourt, Rivers",Rivers,South South,Extend coverage,891513,24095,75.7,24.5,128589,91.6,21.2,59.5,31,122,394,59.0,Likely priority,f
+111,"Zango, Katsina",Katsina,North West,Demand-side outreach,298897,6793,57.3,47.8,0,19.1,34.1,60.2,78.95,122,241.04999999999995,74.3,Likely priority,f
+110,"Irele, Ondo",Ondo,South West,Upgrade readiness,223046,5870,58.9,63.2,8757,76.3,23.5,60.4,39,122.5,291,63.3,Likely priority,f
+112,"Gwarzo, Kano",Kano,North West,Maintain,325322,8792,59.0,43.2,0,36.3,35.5,60.1,70.95,124.5,249.04999999999995,69.2,Likely priority,f
+115,"Ideato North, Imo",Imo,South East,Maintain,374108,5845,59.1,54.7,15130,97.2,5.0,59.9,36.95,128,331,61.3,Likely priority,f
+113,"Yunusari, Yobe",Yobe,North East,Upgrade readiness,241349,4827,51.2,82.0,0,35.4,17.5,60.0,65,130,247,63.5,Likely priority,f
+124,"Ikwerre, Rivers",Rivers,South South,Extend coverage,658316,19949,74.5,12.1,42569,91.6,21.2,59.0,36,131,397.0999999999999,57.1,Likely priority,f
+121,"Shelleng, Adamawa",Adamawa,North East,Power the PHCs,416773,8015,61.0,65.4,0,24.4,25.1,59.2,76,132,263,64.5,Likely priority,f
+114,"Zaki, Bauchi",Bauchi,North East,Upgrade readiness,286810,4481,47.1,98.4,0,28.4,32.3,60.0,55,132,256,61.3,Likely priority,f
+122,"Maiyama, Kebbi",Kebbi,North West,Upgrade readiness,206273,3892,53.0,62.3,0,9.6,78.1,59.1,48,132.5,274.04999999999995,59.3,Likely priority,f
+116,"Izzi, Ebonyi",Ebonyi,South East,Power the PHCs,619987,4921,58.6,100.0,6433,73.6,1.8,59.8,47,134,258.04999999999995,60.5,Likely priority,f
+119,"Kabo, Kano",Kano,North West,Maintain,288855,7045,57.3,58.5,0,36.3,35.5,59.4,91.95,135,252.04999999999995,67.2,Likely priority,f
+118,"Shanono, Kano",Kano,North West,Upgrade readiness,171527,5360,53.8,78.1,0,36.3,35.5,59.4,81,139,250.04999999999995,59.9,Likely priority,f
+132,"Calabar South, Cross River",Cross River,South South,Maintain,426219,7478,73.2,0.0,14171,56.2,2.0,58.4,45,139.5,346.04999999999995,55.1,Likely priority,f
+125,"Igbo-Eze-North, Enugu",Enugu,South East,Power the PHCs,405850,6879,60.0,61.7,21477,96.3,12.8,58.8,42,139.5,356.04999999999995,55.7,Likely priority,f
+120,"Kala/Balge, Borno",Borno,North East,Power the PHCs,69799,5369,71.8,69.2,4355,37.7,21.2,59.3,38,140,305.04999999999995,55.2,Likely priority,f
+127,"Madagali, Adamawa",Adamawa,North East,Power the PHCs,263121,4784,54.7,83.9,0,24.4,25.1,58.7,84.95,141,257.04999999999995,59.5,Likely priority,f
+130,"Gusau, Zamfara",Zamfara,North West,Demand-side outreach,1000776,9623,64.6,43.3,0,13.2,73.4,58.5,60,141,294.04999999999995,56.9,Likely priority,f
+126,"Madobi, Kano",Kano,North West,Maintain,265744,9842,60.9,25.9,0,36.3,35.5,58.8,71,143,275,57.2,Likely priority,f
+133,"Bungudu, Zamfara",Zamfara,North West,Demand-side outreach,574997,5044,56.3,48.2,0,13.2,73.4,58.4,88,144,258,57.6,Likely priority,f
+130,"Gujba, Yobe",Yobe,North East,Power the PHCs,199188,7377,59.4,63.0,0,35.4,17.5,58.5,101,144,261.0999999999999,58.3,Likely priority,f
+128,"Kirfi, Bauchi",Bauchi,North East,Upgrade readiness,231203,4919,53.8,63.8,0,28.4,32.3,58.6,87,145,258.04999999999995,55.9,Likely priority,f
+129,"Gwadabawa, Sokoto",Sokoto,North West,Upgrade readiness,290419,4149,51.5,84.3,0,12.4,84.2,58.5,59,145.5,277.04999999999995,53.9,Likely priority,f
+140,"Dandi, Kebbi",Kebbi,North West,Power the PHCs,160890,4348,56.4,64.9,0,9.6,78.1,58.0,69,148.5,270,54.1,Likely priority,f
+123,"Nsit Atai, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,92307,7101,52.8,92.3,0,51.5,6.9,59.0,75,149,291,53.6,Likely priority,f
+139,"Talata Mafara, Zamfara",Zamfara,North West,Power the PHCs,355634,4806,55.9,71.6,0,13.2,73.4,58.0,89,149,265.04999999999995,53.0,Likely priority,f
+138,"Bade, Yobe",Yobe,North East,Power the PHCs,201997,7481,60.3,67.9,0,35.4,17.5,58.1,101,149.5,269.04999999999995,54.4,Likely priority,f
+136,"Goronyo, Sokoto",Sokoto,North West,Upgrade readiness,194600,4054,51.4,89.8,0,12.4,84.2,58.3,61,150,283.04999999999995,51.9,Likely priority,f
+141,"Bakura, Zamfara",Zamfara,North West,Power the PHCs,213940,5349,57.4,90.0,0,13.2,73.4,58.0,97.95,150,260.04999999999995,53.4,Likely priority,f
+135,"Warawa, Kano",Kano,North West,Maintain,204117,9278,60.9,40.9,0,36.3,35.5,58.3,80.95,151,278.04999999999995,53.5,Likely priority,f
+142,"Mbo, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,60798,3040,56.5,60.0,2273,51.5,6.9,58.0,34.95,152,336,51.6,Likely priority,f
+134,"Nsit Ibom, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,203900,8156,55.2,84.0,0,51.5,6.9,58.3,82,154,299.04999999999995,50.9,Likely priority,f
+143,"Sandamu, Katsina",Katsina,North West,Upgrade readiness,238893,4875,54.8,71.4,0,19.1,34.1,57.9,93,155,269,50.6,Likely priority,f
+137,"Etim Ekpo, Akwa Ibom",Akwa Ibom,South South,Power the PHCs,182281,7595,54.8,100.0,0,51.5,6.9,58.2,84,157,302,49.0,Borderline,f
+149,"Birnin Kebbi, Kebbi",Kebbi,North West,Demand-side outreach,623152,7508,67.6,27.7,0,9.6,78.1,57.2,61.900000000000006,160,322.04999999999995,47.5,Borderline,f
+153,"Eleme, Rivers",Rivers,South South,Extend coverage,506289,26647,78.1,5.0,23554,91.6,21.2,56.8,41,160,437.14999999999986,48.4,Borderline,f
+144,"Wurno, Sokoto",Sokoto,North West,Power the PHCs,184052,4974,56.8,64.9,0,12.4,84.2,57.4,99,161,271,46.2,Borderline,f
+145,"Ikole, Ekiti",Ekiti,South West,Power the PHCs,256384,5027,55.7,86.8,4328,93.5,6.0,57.3,52,161,370.0999999999999,47.5,Borderline,f
+155,"Oshimili North, Delta",Delta,South South,Extend coverage,224672,14042,76.3,6.3,7860,81.4,6.2,56.8,45,163.5,417.0999999999999,48.0,Borderline,f
+146,"Koko/Besse, Kebbi",Kebbi,North West,Power the PHCs,231370,5258,60.5,61.4,0,9.6,78.1,57.3,79,163.5,277,45.3,Borderline,f
+147,"Maiha, Adamawa",Adamawa,North East,Upgrade readiness,201824,4119,52.7,79.6,0,24.4,25.1,57.2,81,164,288.04999999999995,45.9,Borderline,f
+148,"Rabah, Sokoto",Sokoto,North West,Upgrade readiness,169723,3690,50.4,82.6,0,12.4,84.2,57.2,60,165,311.04999999999995,45.7,Borderline,f
+151,"Igabi, Kaduna",Kaduna,North West,Extend coverage,1178873,18420,66.9,18.8,0,35.6,34.0,57.1,56,167,334,45.6,Borderline,f
+150,"Soba, Kaduna",Kaduna,North West,Power the PHCs,396796,5087,55.5,70.5,0,35.6,34.0,57.1,111,167,271.0999999999999,41.9,Borderline,f
+152,"Baure, Katsina",Katsina,North West,Power the PHCs,347662,5349,57.1,72.3,0,19.1,34.1,56.9,115.95,169,277,39.4,Borderline,f
+154,"Ohaukwu, Ebonyi",Ebonyi,South East,Power the PHCs,504732,4171,58.3,96.7,5248,73.6,1.8,56.8,60.95,171,307.04999999999995,42.5,Borderline,f

@@ -1,0 +1,119 @@
+table Association
+	lineageTag: e4fbdb00-dbb6-5368-87b3-a18a49699954
+
+	column Outcome
+		dataType: string
+		lineageTag: 93c60ca7-a859-52d7-9e6e-d4f45255106a
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = User
+
+	column Driver
+		dataType: string
+		lineageTag: c32416f0-2eb5-5a93-a866-1e7c9323ace9
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = User
+
+	column States
+		dataType: int64
+		formatString: 0
+		lineageTag: 704a9221-e49b-502e-98f7-dd8eb6b08ba3
+		summarizeBy: none
+		sourceColumn: States
+
+		annotation SummarizationSetBy = User
+
+	column r
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0e77d4ce-cbc2-5468-a17b-392e0ae3000a
+		summarizeBy: none
+		sourceColumn: r
+
+		annotation SummarizationSetBy = User
+
+	column 'CI low'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3e143872-b980-5169-aa17-2740c98d7045
+		summarizeBy: none
+		sourceColumn: CI low
+
+		annotation SummarizationSetBy = User
+
+	column 'CI high'
+		dataType: double
+		formatString: 0.00
+		lineageTag: fc85ef3f-3acc-5baa-8f1a-186c8d9517ba
+		summarizeBy: none
+		sourceColumn: CI high
+
+		annotation SummarizationSetBy = User
+
+	column 'p value'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c634cfd3-5d86-535b-a4d1-7149347fcf38
+		summarizeBy: none
+		sourceColumn: p value
+
+		annotation SummarizationSetBy = User
+
+	column 'Partial r'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1603783a-fac7-5e19-972f-86757e8e1b59
+		summarizeBy: none
+		sourceColumn: Partial r
+
+		annotation SummarizationSetBy = User
+
+	column 'Partial p'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1c3d2a19-14aa-510f-ab45-a757a90d02a6
+		summarizeBy: none
+		sourceColumn: Partial p
+
+		annotation SummarizationSetBy = User
+
+	column Verdict
+		dataType: string
+		lineageTag: 9e0deab3-5083-5bdf-8f21-aec06c5be3a5
+		summarizeBy: none
+		sourceColumn: Verdict
+
+		annotation SummarizationSetBy = User
+
+	partition Association = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Outcome = text, Driver = text, States = Int64.Type, r = number, #"CI low" = number, #"CI high" = number, #"p value" = number, #"Partial r" = number, #"Partial p" = number, Verdict = text],
+				        {
+						{"Under-5 mortality", "People per PHC (000s)", 37, 0.007, -0.318, 0.33, 0.9694, 0.12, 0.4902, "Not significant"},
+						{"Under-5 mortality", "People without a PHC %", 37, -0.085, -0.398, 0.246, 0.6207, 0.008, 0.9618, "Not significant"},
+						{"Basic vaccination %", "Avg PHC readiness", 37, 0.46, 0.159, 0.682, 0.0038, 0.09, 0.6034, "Significant (p<0.05)"},
+						{"Zero-dose %", "People without a PHC %", 37, -0.201, -0.493, 0.131, 0.2337, -0.146, 0.3989, "Not significant"},
+						{"Under-5 mortality", "Avg PHC readiness", 37, -0.605, -0.777, -0.349, 0, -0.359, 0.0307, "Significant (p<0.05)"},
+						{"Basic vaccination %", "People without a PHC %", 37, 0.094, -0.237, 0.406, 0.5827, -0.003, 0.9845, "Not significant"},
+						{"Skilled birth %", "Avg PHC readiness", 37, 0.698, 0.484, 0.834, 0, 0.465, 0.0038, "Significant (p<0.05)"},
+						{"Under-5 mortality", "PHCs in dark wards %", 37, 0.368, 0.05, 0.618, 0.0245, 0.106, 0.5395, "Significant (p<0.05)"},
+						{"Zero-dose %", "Avg PHC readiness", 37, -0.498, -0.708, -0.207, 0.0014, -0.178, 0.3027, "Significant (p<0.05)"},
+						{"Skilled birth %", "People without a PHC %", 37, 0.134, -0.198, 0.439, 0.4301, 0.039, 0.8221, "Not significant"},
+						{"Basic vaccination %", "People per PHC (000s)", 37, 0.254, -0.077, 0.534, 0.1306, 0.227, 0.1835, "Not significant"},
+						{"Zero-dose %", "PHCs in dark wards %", 37, 0.39, 0.075, 0.634, 0.0165, 0.133, 0.4422, "Significant (p<0.05)"},
+						{"Skilled birth %", "PHCs in dark wards %", 37, -0.514, -0.718, -0.227, 0.0009, -0.28, 0.0982, "Significant (p<0.05)"},
+						{"Zero-dose %", "People per PHC (000s)", 37, -0.156, -0.457, 0.177, 0.3582, -0.095, 0.5851, "Not significant"},
+						{"Skilled birth %", "People per PHC (000s)", 37, 0.081, -0.249, 0.395, 0.6351, -0.034, 0.847, "Not significant"},
+						{"Basic vaccination %", "PHCs in dark wards %", 37, -0.465, -0.686, -0.166, 0.0033, -0.234, 0.1706, "Significant (p<0.05)"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,125 @@
+table 'Facility KPI'
+	lineageTag: c92c4e66-1cea-51c7-8187-5a958a98dd4c
+
+	column PHCs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 73fc74b0-cf86-5b61-9da7-8cbae6ebb549
+		summarizeBy: none
+		sourceColumn: PHCs
+
+		annotation SummarizationSetBy = User
+
+	column 'Avg PHC readiness'
+		dataType: double
+		formatString: 0.0
+		lineageTag: d44c45a1-9c06-57bd-bef5-0e033948cb04
+		summarizeBy: none
+		sourceColumn: Avg PHC readiness
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs in dark wards %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 55aec7fd-d8e4-5eb3-8c98-73c2f576f71a
+		summarizeBy: none
+		sourceColumn: PHCs in dark wards %
+
+		annotation SummarizationSetBy = User
+
+	column 'Readiness r skilled birth'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 61b8ef66-86cb-5c8e-adf7-5aea98bd0792
+		summarizeBy: none
+		sourceColumn: Readiness r skilled birth
+
+		annotation SummarizationSetBy = User
+
+	column 'r CI low'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e27f45e2-ce77-52a0-8c85-5d38f9df5734
+		summarizeBy: none
+		sourceColumn: r CI low
+
+		annotation SummarizationSetBy = User
+
+	column 'r CI high'
+		dataType: double
+		formatString: 0.00
+		lineageTag: a9724407-4454-57c0-8054-27c8d03e7af9
+		summarizeBy: none
+		sourceColumn: r CI high
+
+		annotation SummarizationSetBy = User
+
+	column 'Partial r'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6364d7e0-5442-5037-bff2-d27c68abee01
+		summarizeBy: none
+		sourceColumn: Partial r
+
+		annotation SummarizationSetBy = User
+
+	column 'Access Gini'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 57f017cd-f323-5814-b42d-755726956bd2
+		summarizeBy: none
+		sourceColumn: Access Gini
+
+		annotation SummarizationSetBy = User
+
+	column 'PHC share worst 20%'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 795a50d9-35a5-5272-b1d4-77737f49da79
+		summarizeBy: none
+		sourceColumn: PHC share worst 20%
+
+		annotation SummarizationSetBy = User
+
+	column 'Robust priority LGAs'
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d844ab-4343-5329-8e00-99ee63bce2f4
+		summarizeBy: none
+		sourceColumn: Robust priority LGAs
+
+		annotation SummarizationSetBy = User
+
+	column 'Ranking stability rho'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0cce0aa7-80ad-5033-8941-341499d07ed4
+		summarizeBy: none
+		sourceColumn: Ranking stability rho
+
+		annotation SummarizationSetBy = User
+
+	column 'Same fifth %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cbec1a62-6b8d-5e5b-afb6-ecb5026afb65
+		summarizeBy: none
+		sourceColumn: Same fifth %
+
+		annotation SummarizationSetBy = User
+
+	partition 'Facility KPI' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [PHCs = Int64.Type, #"Avg PHC readiness" = number, #"PHCs in dark wards %" = number, #"Readiness r skilled birth" = number, #"r CI low" = number, #"r CI high" = number, #"Partial r" = number, #"Access Gini" = number, #"PHC share worst 20%" = number, #"Robust priority LGAs" = Int64.Type, #"Ranking stability rho" = number, #"Same fifth %" = number],
+				        {
+						{49552, 64.5, 49.2, 0.698, 0.484, 0.834, 0.465, 0.35, 6, 63, 0.935, 91.3}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

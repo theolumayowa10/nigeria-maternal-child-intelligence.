@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+powerbi/preview/*.html
+powerbi/pbip/**/.pbi/localSettings.json
+powerbi/pbip/**/.pbi/cache.abf
+*.zip

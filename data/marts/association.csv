@@ -1,0 +1,17 @@
+outcome,driver,n,r,r_ci_low,r_ci_high,p_value,r2,slope,intercept,r_partial_north,p_partial,verdict
+Under-5 mortality,People per PHC (000s),37,0.007,-0.318,0.330,0.9694,0.000,0.117,83.43,0.120,0.4902,Not significant
+Under-5 mortality,People without a PHC %,37,-0.085,-0.398,0.246,0.6207,0.007,-1.917,86.03,0.008,0.9618,Not significant
+Basic vaccination %,Avg PHC readiness,37,0.460,0.159,0.682,0.0038,0.211,1.035,-24.31,0.090,0.6034,Significant (p<0.05)
+Zero-dose %,People without a PHC %,37,-0.201,-0.493,0.131,0.2337,0.041,-2.200,26.91,-0.146,0.3989,Not significant
+Under-5 mortality,Avg PHC readiness,37,-0.605,-0.777,-0.349,0.0000,0.366,-3.637,319.16,-0.359,0.0307,Significant (p<0.05)
+Basic vaccination %,People without a PHC %,37,0.094,-0.237,0.406,0.5827,0.009,0.796,41.77,-0.003,0.9845,Not significant
+Skilled birth %,Avg PHC readiness,37,0.698,0.484,0.834,0.0000,0.488,2.666,-113.78,0.465,0.0038,Significant (p<0.05)
+Under-5 mortality,PHCs in dark wards %,37,0.368,0.050,0.618,0.0245,0.135,0.813,45.46,0.106,0.5395,Significant (p<0.05)
+Zero-dose %,Avg PHC readiness,37,-0.498,-0.708,-0.207,0.0014,0.248,-1.444,117.96,-0.178,0.3027,Significant (p<0.05)
+Skilled birth %,People without a PHC %,37,0.134,-0.198,0.439,0.4301,0.018,1.933,56.52,0.039,0.8221,Not significant
+Basic vaccination %,People per PHC (000s),37,0.254,-0.077,0.534,0.1306,0.064,1.693,33.54,0.227,0.1835,Not significant
+Zero-dose %,PHCs in dark wards %,37,0.390,0.075,0.634,0.0165,0.152,0.415,4.94,0.133,0.4422,Significant (p<0.05)
+Skilled birth %,PHCs in dark wards %,37,-0.514,-0.718,-0.227,0.0009,0.264,-0.720,92.71,-0.280,0.0982,Significant (p<0.05)
+Zero-dose %,People per PHC (000s),37,-0.156,-0.457,0.177,0.3582,0.024,-1.344,31.84,-0.095,0.5851,Not significant
+Skilled birth %,People per PHC (000s),37,0.081,-0.249,0.395,0.6351,0.007,0.919,53.60,-0.034,0.8470,Not significant
+Basic vaccination %,PHCs in dark wards %,37,-0.465,-0.686,-0.166,0.0033,0.216,-0.385,60.86,-0.234,0.1706,Significant (p<0.05)

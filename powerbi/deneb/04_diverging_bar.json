@@ -1,0 +1,113 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Category",
+      "Delta (e.g. Readiness vs National, Allocation vs Population (pp))",
+      "Col Negative",
+      "Col Series 3"
+    ],
+    "reference": "'Unit contribution by discount band' (Pricing page) and 'Daily contribution by event' (Campaigns page)"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "params": [
+    {
+      "name": "neg",
+      "expr": "data('dataset')[0]['Col Negative']"
+    },
+    {
+      "name": "pos",
+      "expr": "data('dataset')[0]['Col Series 3']"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Category",
+      "type": "nominal",
+      "sort": {
+        "field": "Delta",
+        "order": "ascending"
+      },
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 8
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 11,
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "Delta",
+          "type": "quantitative",
+          "title": null,
+          "axis": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.Delta < 0",
+            "value": {
+              "expr": "neg"
+            }
+          },
+          "value": {
+            "expr": "pos"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Category"
+          },
+          {
+            "field": "Delta",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "x": {
+          "expr": "width+40"
+        },
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "Delta",
+          "format": "+.1f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

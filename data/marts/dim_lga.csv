@@ -1,0 +1,775 @@
+lga_key,state_key,lga,lga_label,ward_count,population_2025,centroid_lat,centroid_lon
+1,20,Zurmi,"Zurmi, Zamfara",11,323134.0,12.863676,6.657527
+2,16,Garum Mallam,"Garum Mallam, Kano",10,164089.6,11.689430,8.411442
+3,29,Ika North East,"Ika North East, Delta",14,312757.1,6.245513,6.274067
+4,24,Awgu,"Awgu, Enugu",11,224976.3,6.130332,7.462745
+5,16,Tsanyawa,"Tsanyawa, Kano",10,286214.4,12.283367,8.022343
+6,13,Yunusari,"Yunusari, Yobe",10,241349.1,13.060197,11.850794
+7,25,Mbatoli,"Mbatoli, Imo",14,394356.8,5.591309,7.037430
+8,19,Wamakko,"Wamakko, Sokoto",11,746059.7,13.042930,5.190598
+9,15,Kauru,"Kauru, Kaduna",11,323890.7,10.422758,8.260673
+10,7,Jos South,"Jos South, Plateau",20,529706.2,9.789752,8.859420
+11,3,Bassa,"Bassa, Kogi",10,177530.3,7.787561,7.033624
+12,25,Owerri North,"Owerri North, Imo",12,429371.6,5.501709,7.073500
+13,35,Odigbo,"Odigbo, Ondo",11,347159.0,6.746640,4.872543
+14,28,Odukpani,"Odukpani, Cross River",13,336975.0,5.156418,8.176460
+15,11,Funakaye,"Funakaye, Gombe",10,425786.4,10.846350,11.411568
+16,15,Kachia,"Kachia, Kaduna",12,319886.0,9.728209,7.806754
+17,18,Ngaski,"Ngaski, Kebbi",10,237895.6,10.533751,4.697138
+18,36,Olorunda,"Olorunda, Osun",11,309642.8,7.810144,4.565068
+19,21,Umuahia North,"Umuahia North, Abia",19,469991.5,5.529290,7.495665
+20,21,Osisioma Ngwa,"Osisioma Ngwa, Abia",17,395785.0,5.167947,7.326790
+21,29,Oshimili North,"Oshimili North, Delta",10,224672.1,6.308040,6.642568
+22,35,Ondo West,"Ondo West, Ondo",12,383452.2,7.075610,4.824041
+23,25,Oru West,"Oru West, Imo",11,272328.8,5.743103,6.906494
+24,6,Edati,"Edati, Niger",10,65001.2,9.069519,5.664490
+25,23,Ezza South,"Ezza South, Ebonyi",15,202525.4,6.134525,8.024243
+26,26,Itu,"Itu, Akwa Ibom",10,305517.9,5.138504,7.975606
+27,36,Ola Oluwa,"Ola Oluwa, Osun",10,73377.5,7.747315,4.242090
+28,18,Dandi,"Dandi, Kebbi",11,160889.7,11.778224,3.791486
+29,31,Tai,"Tai, Rivers",10,139635.2,4.729139,7.279382
+30,10,Mobbar,"Mobbar, Borno",10,315718.6,13.105237,12.513736
+31,18,Augie,"Augie, Kebbi",10,102657.1,12.860845,4.628565
+32,37,Ibarapa Central,"Ibarapa Central, Oyo",10,121719.9,7.437546,3.285376
+33,26,Ika,"Ika, Akwa Ibom",10,106775.5,5.016394,7.540851
+34,7,Jos East,"Jos East, Plateau",19,103414.7,9.855040,9.064697
+35,29,Aniocha South,"Aniocha South, Delta",11,186633.0,6.166249,6.490298
+36,11,Nafada,"Nafada, Gombe",10,116481.0,11.004507,11.274319
+37,24,Udenu,"Udenu, Enugu",10,345231.7,6.870038,7.523044
+38,31,Ogu Bolo,"Ogu Bolo, Rivers",12,82162.3,4.694092,7.196128
+39,1,Katsina-Ala,"Katsina-Ala, Benue",12,504639.0,7.261835,9.515290
+40,5,Keana,"Keana, Nasarawa",10,66341.5,8.207682,8.680852
+41,26,Mkpat Enin,"Mkpat Enin, Akwa Ibom",14,168000.4,4.717897,7.767185
+42,25,Ezinihitte,"Ezinihitte, Imo",16,216210.4,5.485481,7.321289
+43,33,Lagos Mainland,"Lagos Mainland, Lagos",18,284051.8,6.499901,3.380310
+44,23,Izzi,"Izzi, Ebonyi",21,619987.2,6.418876,8.241320
+45,36,Ila,"Ila, Osun",11,108087.0,8.014201,4.902385
+46,26,Nsit Ubium,"Nsit Ubium, Akwa Ibom",10,155814.4,4.769104,7.964330
+47,15,Kagarko,"Kagarko, Kaduna",10,260498.0,9.471707,7.754704
+48,15,Zaria,"Zaria, Kaduna",13,649147.7,11.058951,7.705394
+49,19,Tureta,"Tureta, Sokoto",10,134046.8,12.582735,5.523470
+50,1,Logo,"Logo, Benue",10,237777.1,7.687515,9.322816
+51,6,Lavun,"Lavun, Niger",12,211170.0,9.144725,5.816502
+52,36,Osogbo,"Osogbo, Osun",15,427113.2,7.762324,4.557582
+53,22,Ogbaru,"Ogbaru, Anambra",16,214016.9,6.111084,6.777130
+54,22,Anaocha,"Anaocha, Anambra",19,445593.2,6.081360,7.015440
+55,36,Atakunmosa East,"Atakunmosa East, Osun",10,76488.7,7.413339,4.780118
+56,15,Chikun,"Chikun, Kaduna",12,1345711.2,10.465541,7.437830
+57,29,Isoko South,"Isoko South, Delta",11,261991.7,5.425729,6.207703
+58,16,Kunchi,"Kunchi, Kano",10,154982.4,12.435836,8.257970
+59,9,Bauchi,"Bauchi, Bauchi",20,642298.2,10.287038,9.842366
+60,16,Dawakin Tofa,"Dawakin Tofa, Kano",11,350955.3,12.132670,8.388940
+61,25,Ahiazu-Mbaise,"Ahiazu-Mbaise, Imo",16,248600.4,5.541581,7.273795
+62,14,Gwiwa,"Gwiwa, Jigawa",11,185700.1,12.748749,8.279437
+63,30,Owan West,"Owan West, Edo",11,149878.1,6.918520,5.924537
+64,7,Mikang,"Mikang, Plateau",17,128775.1,9.017702,9.617918
+65,15,Soba,"Soba, Kaduna",11,396795.9,11.007644,7.939668
+66,35,Ile Oluji/Okeigbo,"Ile Oluji/Okeigbo, Ondo",10,426594.4,7.206116,4.853970
+67,19,Rabah,"Rabah, Sokoto",11,169723.2,13.006330,5.642826
+68,33,Kosofe,"Kosofe, Lagos",22,754018.0,6.594440,3.389588
+69,37,Akinyele,"Akinyele, Oyo",12,627350.2,7.523198,3.914525
+70,8,Guyuk,"Guyuk, Adamawa",10,280550.5,9.833112,11.900345
+71,10,Damboa,"Damboa, Borno",10,209093.1,11.105922,12.753538
+72,11,Balanga,"Balanga, Gombe",10,333548.1,9.842193,11.668294
+73,23,Abakaliki,"Abakaliki, Ebonyi",18,375945.6,6.305650,8.118103
+74,37,Saki West,"Saki West, Oyo",11,360867.7,8.670150,3.392711
+75,23,Afikpo North,"Afikpo North, Ebonyi",14,155211.6,5.889335,7.937347
+76,11,Kwami,"Kwami, Gombe",10,184136.0,10.472964,11.276031
+77,20,Maradun,"Maradun, Zamfara",10,261780.1,12.667534,6.271564
+78,22,Onitsha North,"Onitsha North, Anambra",15,312435.2,6.150330,6.797913
+79,17,Kafur,"Kafur, Katsina",10,295176.2,11.644984,7.672474
+80,18,Zuru,"Zuru, Kebbi",10,373547.5,11.448058,5.239180
+81,34,Ifo,"Ifo, Ogun",11,2278179.4,6.700928,3.305960
+82,9,Giade,"Giade, Bauchi",13,302164.7,11.452826,10.244817
+83,12,Gashaka,"Gashaka, Taraba",10,159309.6,7.606283,11.327035
+84,5,Kokona,"Kokona, Nasarawa",11,173739.4,8.844640,8.063909
+85,25,Ehime-Mbano,"Ehime-Mbano, Imo",13,256860.9,5.643984,7.289700
+86,10,Gubio,"Gubio, Borno",10,306465.4,12.518890,12.784133
+87,10,Chibok,"Chibok, Borno",11,138603.4,10.849582,12.853943
+88,10,Jere,"Jere, Borno",12,928746.7,11.834043,13.185330
+89,17,Mani,"Mani, Katsina",11,244177.3,12.866333,7.891155
+90,16,Bunkure,"Bunkure, Kano",10,251684.2,11.676915,8.586165
+91,1,Ohimini,"Ohimini, Benue",10,77649.8,7.249932,7.942317
+92,23,Ikwo,"Ikwo, Ebonyi",26,355451.4,6.095280,8.164124
+93,2,Gwagwalada,"Gwagwalada, FCT",10,455500.3,9.019222,7.083021
+94,19,Binji,"Binji, Sokoto",10,112537.6,13.161569,4.900146
+95,29,Uvwie,"Uvwie, Delta",10,491798.1,5.558472,5.780273
+96,27,Southern Ijaw,"Southern Ijaw, Bayelsa",17,232943.4,4.752617,6.038350
+97,28,Boki,"Boki, Cross River",11,211019.7,6.403836,8.918256
+98,18,Koko/Besse,"Koko/Besse, Kebbi",12,231369.7,11.427937,4.421380
+99,8,Ganye,"Ganye, Adamawa",10,269299.8,8.455668,12.034729
+100,13,Damaturu,"Damaturu, Yobe",11,444795.1,11.749019,11.960831
+101,29,Warri South-West,"Warri South-West, Delta",10,66368.3,5.574463,5.286550
+102,7,Qua'An Pan,"Qua'An Pan, Plateau",19,308202.8,8.800760,9.244446
+103,25,Okigwe,"Okigwe, Imo",11,202169.8,5.825612,7.342838
+104,36,Ede North,"Ede North, Osun",11,217697.0,7.737909,4.438562
+105,32,Ikole,"Ikole, Ekiti",12,256384.4,7.805380,5.530141
+106,1,Guma,"Guma, Benue",10,232576.5,7.909630,8.743161
+107,31,Abua/Odual,"Abua/Odual, Rivers",13,111554.6,4.833690,6.586671
+108,20,Gummi,"Gummi, Zamfara",11,367620.6,12.138830,5.101039
+109,26,Mbo,"Mbo, Akwa Ibom",10,60797.5,4.651275,8.291860
+110,5,Nasarawa,"Nasarawa, Nasarawa",15,361549.8,8.496520,7.706672
+111,7,Bassa,"Bassa, Plateau",19,295650.9,10.021567,8.761848
+112,33,Shomolu,"Shomolu, Lagos",16,222227.5,6.538479,3.383695
+113,36,Ilesha East,"Ilesha East, Osun",11,271801.5,7.620064,4.748570
+114,18,Argungu,"Argungu, Kebbi",11,264106.2,12.703276,4.470853
+115,26,Okobo,"Okobo, Akwa Ibom",10,88755.7,4.826960,8.124189
+116,14,Kaugama,"Kaugama, Jigawa",11,154610.2,12.401758,9.731738
+117,7,Jos North,"Jos North, Plateau",20,449926.0,9.926173,8.887145
+118,16,Warawa,"Warawa, Kano",15,204116.5,11.902649,8.768593
+119,25,Ideato South,"Ideato South, Imo",13,105324.4,5.788178,7.152954
+120,14,Taura,"Taura, Jigawa",10,193183.6,12.274533,9.395779
+121,6,Magama,"Magama, Niger",11,295899.2,10.323911,4.961146
+122,8,Mubi South,"Mubi South, Adamawa",10,236433.1,10.204735,13.267874
+123,7,Barkin Ladi,"Barkin Ladi, Plateau",20,413311.9,9.573020,8.934707
+124,19,Illela,"Illela, Sokoto",11,262396.4,13.635986,5.368111
+125,25,Nwangele,"Nwangele, Imo",12,150958.8,5.712721,7.132046
+126,10,Magumeri,"Magumeri, Borno",13,311616.5,12.246456,12.768521
+127,24,Nkanu East,"Nkanu East, Enugu",14,180245.9,6.425163,7.657354
+128,26,Ibiono Ibom,"Ibiono Ibom, Akwa Ibom",11,243212.5,5.180930,7.882380
+129,3,Adavi,"Adavi, Kogi",11,363922.8,7.579505,6.229865
+130,19,Silame,"Silame, Sokoto",10,93626.5,13.016949,4.829751
+131,7,Langtang South,"Langtang South, Plateau",15,211259.0,8.636240,9.795853
+132,36,Ayedade,"Ayedade, Osun",11,180496.5,7.477240,4.359080
+133,3,Lokoja,"Lokoja, Kogi",10,589692.8,7.845710,6.706909
+134,30,Orhionmwon,"Orhionmwon, Edo",12,213834.2,6.152990,6.031252
+135,15,Kaduna North,"Kaduna North, Kaduna",12,691961.4,10.533420,7.443390
+136,9,Jama'Are,"Jama'Are, Bauchi",13,152345.9,11.668863,9.927093
+137,28,Abi,"Abi, Cross River",10,96692.6,5.883037,8.019880
+138,7,Mangu,"Mangu, Plateau",20,487931.6,9.458588,9.158966
+139,31,Okrika,"Okrika, Rivers",11,225647.3,4.747960,7.086598
+140,18,Kalgo,"Kalgo, Kebbi",10,113781.1,12.356059,4.030333
+141,13,Machina,"Machina, Yobe",10,88672.9,12.957296,9.933663
+142,35,Ifedore,"Ifedore, Ondo",10,537363.1,7.335453,5.164335
+143,37,Lagelu,"Lagelu, Oyo",14,458810.4,7.466800,4.008831
+144,30,Etsako Central,"Etsako Central, Edo",10,126905.0,7.035050,6.499512
+145,1,Buruku,"Buruku, Benue",13,430875.0,7.369103,9.199075
+146,4,Ilorin West,"Ilorin West, Kwara",12,644760.4,8.487367,4.529714
+147,13,Gujba,"Gujba, Yobe",10,199188.3,11.344456,12.035290
+148,22,Oyi,"Oyi, Anambra",15,327459.9,6.216480,6.914124
+149,5,Awe,"Awe, Nasarawa",10,179055.1,8.258170,9.102180
+150,18,Maiyama,"Maiyama, Kebbi",11,206272.7,12.039338,4.301956
+151,31,Oyigbo,"Oyigbo, Rivers",10,554188.9,4.862397,7.153198
+152,18,Suru,"Suru, Kebbi",11,230179.8,11.716515,4.068141
+153,3,Dekina,"Dekina, Kogi",12,416997.6,7.551523,7.164580
+154,35,Akoko South West,"Akoko South West, Ondo",15,197897.9,7.448362,5.762681
+155,21,Bende,"Bende, Abia",19,264536.0,5.682355,7.618614
+156,10,Bayo,"Bayo, Borno",10,125669.0,10.373702,11.674900
+157,29,Ughelli South,"Ughelli South, Delta",11,501723.8,5.389086,5.875683
+158,32,Ido-Osi,"Ido-Osi, Ekiti",11,266664.1,7.843079,5.185739
+159,37,Irepo,"Irepo, Oyo",10,145772.6,9.081583,3.851889
+160,22,Onitsha South,"Onitsha South, Anambra",17,86514.7,6.139729,6.780621
+161,14,Jahun,"Jahun, Jigawa",11,306310.4,12.042057,9.534659
+162,19,Sabon Birni,"Sabon Birni, Sokoto",11,288020.8,13.517894,6.294543
+163,35,Irele,"Irele, Ondo",10,223045.7,6.497540,4.971497
+164,1,Ado,"Ado, Benue",10,124252.7,6.804450,8.042480
+165,5,Karu,"Karu, Nasarawa",11,1145922.5,9.029724,7.694981
+166,1,Kwande,"Kwande, Benue",15,492379.0,6.848590,9.296823
+167,13,Geidam,"Geidam, Yobe",11,300187.1,12.845332,11.921509
+168,36,Ifedayo,"Ifedayo, Osun",10,48345.4,7.999140,4.978077
+169,37,Oluyole,"Oluyole, Oyo",10,956850.8,7.322280,3.895670
+170,1,Okpokwu,"Okpokwu, Benue",12,127038.2,7.064099,7.816580
+171,25,Ikeduru,"Ikeduru, Imo",14,272474.3,5.561493,7.148954
+172,10,Biu,"Biu, Borno",11,262498.6,10.678013,12.162730
+173,34,Remo North,"Remo North, Ogun",10,103938.7,6.984924,3.683495
+174,25,Ideato North,"Ideato North, Imo",18,374107.5,5.875395,7.111328
+175,10,Abadam,"Abadam, Borno",10,152633.2,13.567175,13.333020
+176,36,Egbedore,"Egbedore, Osun",10,283603.4,7.795050,4.501249
+177,6,Rijau,"Rijau, Niger",11,351641.6,11.128086,5.212788
+178,19,Sokoto South,"Sokoto South, Sokoto",11,455718.9,13.046960,5.249035
+179,25,Owerri West,"Owerri West, Imo",14,345065.7,5.421908,6.995791
+180,17,Daura,"Daura, Katsina",11,388756.7,13.019880,8.315707
+181,26,Obot Akara,"Obot Akara, Akwa Ibom",10,206048.5,5.280965,7.618977
+182,31,Gokana,"Gokana, Rivers",17,191507.3,4.662720,7.292799
+183,17,Ingawa,"Ingawa, Katsina",11,255949.6,12.646726,8.071699
+184,18,Sakaba,"Sakaba, Kebbi",10,169511.6,11.200175,5.465811
+185,28,Obudu,"Obudu, Cross River",10,293773.3,6.616271,9.123829
+186,9,Misau,"Misau, Bauchi",16,431228.6,11.402999,10.495956
+187,32,Irepodun/Ifelodun,"Irepodun/Ifelodun, Ekiti",11,302396.8,7.682847,5.181207
+188,37,Ona Ara,"Ona Ara, Oyo",11,504052.0,7.346558,3.965537
+189,33,Lagos Island,"Lagos Island, Lagos",20,64908.7,6.453624,3.395821
+190,26,Ikono,"Ikono, Akwa Ibom",11,168432.7,5.169170,7.802253
+191,9,Katagum,"Katagum, Bauchi",20,381795.5,11.668390,10.224694
+192,37,Orelope,"Orelope, Oyo",10,130458.0,8.841598,3.755651
+193,6,Borgu,"Borgu, Niger",10,427797.1,10.169214,4.436785
+194,17,Charanchi,"Charanchi, Katsina",10,229948.9,12.631595,7.687350
+195,32,Ekiti South-West,"Ekiti South-West, Ekiti",9,170020.0,7.512518,5.059610
+196,31,Port-Harcourt,"Port-Harcourt, Rivers",20,891513.4,4.794110,7.016296
+197,23,Afikpo South,"Afikpo South, Ebonyi",10,74981.4,5.810768,7.844973
+198,12,Sardauna,"Sardauna, Taraba",11,317932.2,6.736749,11.248973
+199,19,Goronyo,"Goronyo, Sokoto",11,194600.0,13.451214,5.651260
+200,18,Jega,"Jega, Kebbi",11,268392.8,12.223029,4.371940
+201,3,Ajaokuta,"Ajaokuta, Kogi",14,436619.2,7.560245,6.634705
+202,1,Gboko,"Gboko, Benue",17,753795.2,7.339110,8.995590
+203,37,Ibadan North West,"Ibadan North West, Oyo",11,197778.6,7.394806,3.879062
+204,10,Kaga,"Kaga, Borno",15,145010.3,11.663120,12.502371
+205,8,Jada,"Jada, Adamawa",11,306883.1,8.683187,12.173470
+206,33,Alimosho,"Alimosho, Lagos",36,2678598.7,6.590309,3.266185
+207,12,Wukari,"Wukari, Taraba",10,415920.4,7.892225,9.788778
+208,6,Lapai,"Lapai, Niger",10,196393.9,8.644957,6.623291
+209,9,Ningi,"Ningi, Bauchi",18,677016.7,11.075201,9.519455
+210,11,Kaltungo,"Kaltungo, Gombe",10,371690.0,9.849561,11.358095
+211,9,Warji,"Warji, Bauchi",13,186272.2,11.163591,9.749501
+212,33,Mushin,"Mushin, Lagos",19,321319.1,6.528980,3.350160
+213,4,Irepodun,"Irepodun, Kwara",11,207546.0,8.160059,4.897646
+214,36,Ife North,"Ife North, Osun",10,142191.9,7.519250,4.449352
+215,21,Ugwunagbo,"Ugwunagbo, Abia",12,96084.4,5.029877,7.327217
+216,4,Ilorin South,"Ilorin South, Kwara",11,610065.2,8.492278,4.588415
+217,35,Ose,"Ose, Ondo",12,154648.8,6.938110,5.762235
+218,12,Bali,"Bali, Taraba",11,265957.4,8.074982,10.992963
+219,25,Orlu,"Orlu, Imo",16,379519.1,5.790899,7.032192
+220,29,Warri North,"Warri North, Delta",10,59299.3,5.993752,5.443842
+221,35,Idanre,"Idanre, Ondo",10,231274.9,7.094077,5.123474
+222,13,Nguru,"Nguru, Yobe",10,194102.8,12.887470,10.434373
+223,9,Zaki,"Zaki, Bauchi",18,286809.7,12.245878,10.323805
+224,37,Egbeda,"Egbeda, Oyo",11,844264.7,7.403929,3.978555
+225,22,Njikoka,"Njikoka, Anambra",18,194975.9,6.176707,6.999276
+226,10,Maiduguri,"Maiduguri, Borno",15,1619139.9,11.839970,13.147280
+227,16,Dambatta,"Dambatta, Kano",10,451057.3,12.431600,8.591884
+228,26,Abak,"Abak, Akwa Ibom",11,294122.6,4.999211,7.786073
+229,13,Fune,"Fune, Yobe",13,453565.7,11.760600,11.374100
+230,25,Isiala Mbano,"Isiala Mbano, Imo",15,260807.3,5.662670,7.188428
+231,30,Ikpoba-Okha,"Ikpoba-Okha, Edo",10,606277.2,6.314911,5.653234
+232,12,Takum,"Takum, Taraba",11,286534.9,7.252220,9.951250
+233,28,Obubra,"Obubra, Cross River",11,179510.4,5.997353,8.334688
+234,33,Epe,"Epe, Lagos",18,293213.5,6.618297,3.969336
+235,17,Danja,"Danja, Katsina",10,171554.9,11.380538,7.555507
+236,35,Akoko North East,"Akoko North East, Ondo",13,176578.5,7.526390,5.760054
+237,16,Kibiya,"Kibiya, Kano",10,232720.8,11.531230,8.670337
+238,36,Iwo,"Iwo, Osun",15,288339.9,7.637280,4.178130
+239,15,Lere,"Lere, Kaduna",11,520595.8,10.417990,8.605238
+240,34,Ijebu East,"Ijebu East, Ogun",11,185921.0,6.788466,4.056813
+241,6,Agaie,"Agaie, Niger",11,187056.2,9.007267,6.372221
+242,16,Tofa,"Tofa, Kano",15,173149.1,12.026556,8.313956
+243,37,Ibadan South East,"Ibadan South East, Oyo",12,226343.8,7.355501,3.900418
+244,6,Tafa,"Tafa, Niger",10,245955.4,9.263330,7.240320
+245,17,Bindawa,"Bindawa, Katsina",11,204884.3,12.721518,7.895071
+246,25,Oguta,"Oguta, Imo",11,207674.1,5.628906,6.866699
+247,14,Garki,"Garki, Jigawa",11,227224.7,12.376899,9.021455
+248,36,Orolu,"Orolu, Osun",10,84770.0,7.865975,4.472389
+249,31,Ahoada East,"Ahoada East, Rivers",13,374980.6,5.094151,6.642304
+250,26,Etinan,"Etinan, Akwa Ibom",11,145040.9,4.795299,7.837673
+251,10,Ngala,"Ngala, Borno",10,187903.3,12.372590,14.198440
+252,14,Yankwashi,"Yankwashi, Jigawa",10,132130.8,12.740119,8.530329
+253,14,Gumel,"Gumel, Jigawa",11,218048.7,12.629258,9.384941
+254,29,Ukwuani,"Ukwuani, Delta",10,190587.7,5.844113,6.196020
+255,17,Matazu,"Matazu, Katsina",10,186639.8,12.229863,7.648603
+256,5,Akwanga,"Akwanga, Nasarawa",11,234791.4,8.938930,8.387766
+257,8,Mayo-Belwa,"Mayo-Belwa, Adamawa",12,188766.7,9.056630,11.920435
+258,36,Ife Central,"Ife Central, Osun",11,231978.1,7.495742,4.553863
+259,4,Baruten,"Baruten, Kwara",11,348913.3,9.202162,3.237740
+260,37,Ibadan North East,"Ibadan North East, Oyo",12,190643.8,7.388266,3.925122
+261,21,Ikwuano,"Ikwuano, Abia",16,166185.4,5.404506,7.566685
+262,25,Ngor-Okpala,"Ngor-Okpala, Imo",15,227141.7,5.303956,7.182750
+263,17,Bakori,"Bakori, Katsina",11,230014.4,11.611323,7.417427
+264,23,Ebonyi,"Ebonyi, Ebonyi",16,410425.4,6.341702,8.106845
+265,31,Andoni,"Andoni, Rivers",11,78810.9,4.481091,7.414597
+266,6,Bida,"Bida, Niger",14,241063.2,9.086263,6.004750
+267,17,Malumfashi,"Malumfashi, Katsina",12,301490.5,11.804384,7.619729
+268,14,Ringim,"Ringim, Jigawa",10,268664.7,12.152054,9.062225
+269,24,Aninri,"Aninri, Enugu",10,238977.4,6.092579,7.610412
+270,17,Dan Musa,"Dan Musa, Katsina",11,170868.5,12.229870,7.335979
+271,25,Nkwerre,"Nkwerre, Imo",10,98396.1,5.758484,7.103323
+272,14,Hadejia,"Hadejia, Jigawa",11,186343.7,12.448973,10.047026
+273,5,Nasarawa Egon,"Nasarawa Egon, Nasarawa",14,153631.6,8.714016,8.414390
+274,16,Makoda,"Makoda, Kano",11,361196.9,12.353161,8.496250
+275,11,Dukku,"Dukku, Gombe",11,252918.4,10.827467,10.775812
+276,24,Isi-Uzo,"Isi-Uzo, Enugu",11,214441.0,6.706321,7.742431
+277,23,Ezza North,"Ezza North, Ebonyi",12,203703.1,6.290690,8.000867
+278,2,Abaji,"Abaji, FCT",10,111455.0,8.504622,6.895724
+279,18,Arewa Dandi,"Arewa Dandi, Kebbi",11,203506.5,12.651406,4.019996
+280,26,Oron,"Oron, Akwa Ibom",10,167752.0,4.806580,8.233731
+281,6,Paikoro,"Paikoro, Niger",11,272187.4,9.443850,6.778415
+282,25,Ohaji/Egbema,"Ohaji/Egbema, Imo",12,205024.7,5.427986,6.880097
+283,28,Etung,"Etung, Cross River",10,67959.0,5.897061,8.828594
+284,13,Tarmuwa,"Tarmuwa, Yobe",10,205864.1,12.284302,11.663302
+285,21,Umu-Nneochi,"Umu-Nneochi, Abia",18,264559.9,5.973590,7.392955
+286,6,Shiroro,"Shiroro, Niger",15,425248.8,9.873980,6.727231
+287,14,Gagarawa,"Gagarawa, Jigawa",10,119375.3,12.495545,9.529595
+288,18,Bunza,"Bunza, Kebbi",10,211859.3,12.182077,3.987160
+289,37,Oyo East,"Oyo East, Oyo",10,172793.0,7.829963,3.940871
+290,23,Ohaukwu,"Ohaukwu, Ebonyi",19,504731.9,6.481245,7.974402
+291,22,Nnewi South,"Nnewi South, Anambra",20,483997.1,5.956102,6.965443
+292,37,Ibadan North,"Ibadan North, Oyo",12,392244.0,7.413760,3.907221
+293,24,Nsukka,"Nsukka, Enugu",19,442388.5,6.843080,7.387480
+294,22,Dunukofia,"Dunukofia, Anambra",14,225332.3,6.189441,6.952030
+295,26,Nsit Atai,"Nsit Atai, Akwa Ibom",10,92307.2,4.824759,8.029540
+296,16,Fagge,"Fagge, Kano",10,367136.2,12.027160,8.531507
+297,11,Gombe,"Gombe, Gombe",11,338805.7,10.292489,11.167626
+298,6,Mokwa,"Mokwa, Niger",11,232403.7,9.166370,5.267616
+299,1,Ukum,"Ukum, Benue",13,436502.0,7.565870,9.616470
+300,36,Ejigbo,"Ejigbo, Osun",11,192267.6,7.896832,4.308532
+301,29,Ughelli North,"Ughelli North, Delta",11,635087.9,5.527527,6.013306
+302,12,Lau,"Lau, Taraba",10,114759.8,9.182678,11.474736
+303,16,Albasu,"Albasu, Kano",10,293148.3,11.654084,9.050274
+304,1,Agatu,"Agatu, Benue",10,70072.4,7.883360,7.842530
+305,1,Ushongo,"Ushongo, Benue",11,339982.0,7.070129,9.022324
+306,29,Okpe,"Okpe, Delta",10,264159.7,5.634871,5.819178
+307,15,Kubau,"Kubau, Kaduna",11,442238.1,10.901664,8.328535
+308,29,Bomadi,"Bomadi, Delta",10,86603.3,5.213649,5.800986
+309,24,Enugu North,"Enugu North, Enugu",13,349765.2,6.446428,7.501265
+310,25,Oru East,"Oru East, Imo",12,236857.5,5.750930,6.948700
+311,17,Faskari,"Faskari, Katsina",10,342188.5,11.669125,7.149673
+312,37,Atisbo,"Atisbo, Oyo",10,143474.1,8.499086,3.417147
+313,26,Ikot Abasi,"Ikot Abasi, Akwa Ibom",10,156240.3,4.581750,7.606370
+314,15,Birnin Gwari,"Birnin Gwari, Kaduna",11,358112.8,10.708539,6.546686
+315,1,Vandeikya,"Vandeikya, Benue",12,283355.7,6.796720,9.070740
+630,13,Jakusko,"Jakusko, Yobe",10,278518.0,12.589251,10.855538
+316,27,Nembe,"Nembe, Bayelsa",13,91681.6,4.572720,6.409172
+317,2,Kwali,"Kwali, FCT",10,198275.0,8.744856,6.960764
+318,21,Isiala-Ngwa South,"Isiala-Ngwa South, Abia",14,196166.3,5.293800,7.407935
+319,37,Iwajowa,"Iwajowa, Oyo",10,117628.6,7.974322,3.212810
+320,26,Ikot Ekpene,"Ikot Ekpene, Akwa Ibom",11,436002.4,5.177739,7.717712
+321,37,Ori Ire,"Ori Ire, Oyo",10,161267.3,8.245340,4.175270
+322,14,Auyo,"Auyo, Jigawa",10,160421.8,12.367749,9.983630
+323,14,Guri,"Guri, Jigawa",10,176539.5,12.633314,10.443345
+324,34,Ewekoro,"Ewekoro, Ogun",10,207357.6,6.939514,3.212432
+325,36,Boluwaduro,"Boluwaduro, Osun",10,59025.8,7.937960,4.808018
+326,30,Esan Central,"Esan Central, Edo",10,185742.2,6.744570,6.239496
+327,32,Emure,"Emure, Ekiti",10,90816.0,7.433048,5.465276
+328,35,Akure North,"Akure North, Ondo",12,403370.9,7.294128,5.257210
+329,36,Irewole,"Irewole, Osun",11,164396.3,7.370250,4.213032
+330,13,Potiskum,"Potiskum, Yobe",10,474179.6,11.709552,11.097870
+331,16,Bichi,"Bichi, Kano",11,429785.9,12.265175,8.290229
+332,37,Olorunsogo,"Olorunsogo, Oyo",10,84737.7,8.753337,4.137230
+333,16,Garko,"Garko, Kano",10,251997.9,11.580084,8.830426
+334,7,Shendam,"Shendam, Plateau",20,317657.3,8.869408,9.536355
+335,31,Opobo/Nkoro,"Opobo/Nkoro, Rivers",11,25439.2,4.512302,7.521554
+336,37,Ogbomosho North,"Ogbomosho North, Oyo",10,365014.8,8.137973,4.249888
+337,23,Ohaozara,"Ohaozara, Ebonyi",17,144006.2,6.032630,7.778007
+338,12,Yorro,"Yorro, Taraba",11,124437.1,8.945977,11.541802
+339,22,Orumba North,"Orumba North, Anambra",19,305465.8,6.069963,7.140522
+340,1,Apa,"Apa, Benue",11,76398.9,7.620300,7.873637
+341,13,Yusufari,"Yusufari, Yobe",10,219504.7,13.152643,10.852693
+342,28,Biase,"Biase, Cross River",11,118378.2,5.589981,8.050455
+343,33,Agege,"Agege, Lagos",13,260640.4,6.620636,3.313275
+344,19,Gudu,"Gudu, Sokoto",10,80934.7,13.445482,4.408730
+345,32,Ekiti West,"Ekiti West, Ekiti",11,168886.6,7.710433,5.013095
+346,16,Dawakin Kudu,"Dawakin Kudu, Kano",15,477851.0,11.843177,8.638648
+347,13,Fika,"Fika, Yobe",10,265388.8,11.325968,11.235788
+348,36,Atakunmosa West,"Atakunmosa West, Osun",11,92154.6,7.595538,4.640683
+349,16,Gezawa,"Gezawa, Kano",11,475252.2,12.039830,8.712987
+350,1,Obi,"Obi, Benue",12,83946.4,7.019955,8.319275
+351,15,Jema'A,"Jema'A, Kaduna",12,314752.6,9.483785,8.294766
+352,28,Ikom,"Ikom, Cross River",11,307625.9,6.054904,8.645472
+353,29,Aniocha North,"Aniocha North, Delta",10,167128.5,6.356779,6.476283
+354,15,Giwa,"Giwa, Kaduna",11,385133.1,11.198993,7.458628
+355,21,Arochukwu,"Arochukwu, Abia",16,284957.9,5.472044,7.880115
+356,6,Bosso,"Bosso, Niger",10,394995.0,9.634410,6.476685
+357,4,Isin,"Isin, Kwara",11,43939.0,8.257758,5.017460
+358,19,Sokoto North,"Sokoto North, Sokoto",11,278059.4,13.067265,5.239271
+359,34,Yewa North,"Yewa North, Ogun",11,186433.7,7.086463,2.905031
+360,36,Ife South,"Ife South, Osun",11,104284.6,7.211855,4.611544
+361,31,Emuoha,"Emuoha, Rivers",14,302184.5,4.951203,6.785004
+362,1,Tarka,"Tarka, Benue",10,158058.6,7.589478,8.878983
+363,8,Hong,"Hong, Adamawa",12,159278.0,10.280875,12.988386
+364,10,Askira/Uba,"Askira/Uba, Borno",13,126742.3,10.627032,13.130483
+365,37,Itesiwaju,"Itesiwaju, Oyo",10,140501.6,8.220096,3.459140
+366,19,Dange-Shuni,"Dange-Shuni, Sokoto",11,402241.6,12.931422,5.328698
+367,9,Bogoro,"Bogoro, Bauchi",13,170701.6,9.606503,9.565412
+368,19,Gada,"Gada, Sokoto",11,319289.4,13.704160,5.646279
+369,22,Ekwusigo,"Ekwusigo, Anambra",12,289989.1,5.973877,6.846761
+370,26,Urue Offong/Oruko,"Urue Offong/Oruko, Akwa Ibom",10,52685.9,4.750714,8.166660
+371,16,Kabo,"Kabo, Kano",10,288855.2,11.895292,8.160198
+372,29,Sapele,"Sapele, Delta",11,387731.1,5.874949,5.678407
+373,18,Birnin Kebbi,"Birnin Kebbi, Kebbi",15,623151.8,12.459650,4.198675
+374,13,Nangere,"Nangere, Yobe",11,198289.9,11.813665,10.983326
+375,9,Shira,"Shira, Bauchi",18,380608.4,11.457150,10.001098
+376,1,Oturkpo,"Oturkpo, Benue",13,290977.9,7.238519,8.071065
+377,6,Rafi,"Rafi, Niger",11,329871.5,10.187096,6.247558
+378,22,Ayamelum,"Ayamelum, Anambra",11,74692.7,6.518639,6.959608
+379,14,Buji,"Buji, Jigawa",10,144901.5,11.567810,9.721711
+380,20,Anka,"Anka, Zamfara",10,195942.5,12.089910,5.929380
+381,34,Ijebu North East,"Ijebu North East, Ogun",10,184302.6,6.851434,3.973265
+382,37,Ido,"Ido, Oyo",10,940887.3,7.407990,3.800997
+383,6,Suleja,"Suleja, Niger",10,428343.2,9.185853,7.182027
+384,9,Itas/Gadau,"Itas/Gadau, Bauchi",16,396025.1,11.848312,9.965575
+385,4,Ifelodun,"Ifelodun, Kwara",18,258228.1,8.409581,4.934589
+386,5,Doma,"Doma, Nasarawa",10,185954.0,8.379478,8.340323
+387,37,Ogbomosho South,"Ogbomosho South, Oyo",10,161625.3,8.119135,4.229677
+388,33,Apapa,"Apapa, Lagos",12,173864.0,6.463090,3.363145
+389,9,Dass,"Dass, Bauchi",13,179585.5,10.009803,9.514711
+390,16,Minjibir,"Minjibir, Kano",11,294168.0,12.196227,8.592126
+391,30,Esan South-East,"Esan South-East, Edo",10,209450.0,6.609590,6.402679
+392,1,Makurdi,"Makurdi, Benue",11,717610.7,7.718528,8.539555
+393,6,Kontagora,"Kontagora, Niger",13,260856.3,10.394718,5.470181
+394,22,Idemili South,"Idemili South, Anambra",12,394231.9,6.064087,6.931983
+395,12,Donga,"Donga, Taraba",10,244266.8,7.627949,10.235129
+396,8,Fufore,"Fufore, Adamawa",11,312246.9,9.109511,12.636889
+397,36,Oriade,"Oriade, Osun",12,188363.7,7.513242,4.860905
+398,33,Ikeja,"Ikeja, Lagos",18,556627.7,6.601092,3.350702
+399,36,Obokun,"Obokun, Osun",10,145579.1,7.758863,4.735930
+400,18,Fakai,"Fakai, Kebbi",10,193881.7,11.527428,4.936178
+401,37,Oyo West,"Oyo West, Oyo",10,164046.4,7.849090,3.917438
+402,5,Lafia,"Lafia, Nasarawa",13,622810.7,8.552731,8.557249
+403,36,Irepodun,"Irepodun, Osun",11,118136.9,7.838928,4.485218
+404,10,Konduga,"Konduga, Borno",11,351199.5,11.836520,13.065909
+405,32,Oye,"Oye, Ekiti",12,233616.7,7.803410,5.347109
+406,34,Ijebu North,"Ijebu North, Ogun",11,304599.0,6.970257,3.992048
+407,16,Madobi,"Madobi, Kano",12,265743.5,11.823016,8.367314
+408,22,Awka South,"Awka South, Anambra",20,532323.4,6.204169,7.065152
+409,31,Ogba/Egbema/Ndoni,"Ogba/Egbema/Ndoni, Rivers",17,641880.2,5.358276,6.656677
+410,17,Batsari,"Batsari, Katsina",11,297090.7,12.823683,7.276112
+411,26,Onna,"Onna, Akwa Ibom",12,118520.3,4.638160,7.853730
+412,30,Uhunmwonde,"Uhunmwonde, Edo",10,275348.9,6.410884,5.887488
+413,1,Gwer East,"Gwer East, Benue",14,284571.2,7.361301,8.449651
+414,3,Idah,"Idah, Kogi",10,142476.4,7.109371,6.739770
+415,10,Gwoza,"Gwoza, Borno",13,315427.6,11.114627,13.718330
+416,17,Mashi,"Mashi, Katsina",11,295562.3,13.137610,7.990627
+417,14,Dutse,"Dutse, Jigawa",11,479615.2,11.735133,9.334695
+418,36,Isokan,"Isokan, Osun",11,145206.7,7.343256,4.186101
+419,26,Ukanafun,"Ukanafun, Akwa Ibom",11,168074.7,4.878326,7.574871
+420,10,Kukawa,"Kukawa, Borno",10,219212.5,13.094985,13.804030
+421,23,Onicha,"Onicha, Ebonyi",16,227154.2,6.103047,7.832520
+422,31,Asari-Toru,"Asari-Toru, Rivers",12,40481.5,4.755150,6.831471
+423,33,Badagry,"Badagry, Lagos",20,1109064.1,6.441160,2.980668
+424,24,Igbo-Eze-North,"Igbo-Eze-North, Enugu",19,405850.0,6.985000,7.459718
+425,30,Akoko-Edo,"Akoko-Edo, Edo",10,296896.0,7.343271,6.109979
+426,34,Obafemi Owode,"Obafemi Owode, Ogun",12,601268.4,6.856685,3.429780
+427,31,Obio/Akpor,"Obio/Akpor, Rivers",17,2861175.9,4.849947,6.993103
+428,17,Kankia,"Kankia, Katsina",10,204328.7,12.499680,7.803877
+429,27,Sagbama,"Sagbama, Bayelsa",14,176189.8,5.126288,6.119683
+430,8,Numan,"Numan, Adamawa",10,103453.0,9.462095,12.022898
+431,12,Karim Lamido,"Karim Lamido, Taraba",11,218948.2,9.360529,11.054425
+432,30,Esan West,"Esan West, Edo",10,374377.6,6.742259,6.136580
+433,18,Bagudo,"Bagudo, Kebbi",11,392672.0,11.462788,4.077559
+434,3,Kabba/Bunu,"Kabba/Bunu, Kogi",15,222196.8,7.842862,6.083810
+435,25,Owerri Municipal,"Owerri Municipal, Imo",12,375783.5,5.484890,7.030273
+436,6,Katcha,"Katcha, Niger",10,172203.5,9.020590,6.216194
+437,24,Ezeagu,"Ezeagu, Enugu",20,265101.8,6.382803,7.273620
+438,17,Batagarawa,"Batagarawa, Katsina",10,289239.6,12.917288,7.574377
+439,26,Ibeno,"Ibeno, Akwa Ibom",10,104709.1,4.550269,7.975767
+440,17,Dutsi,"Dutsi, Katsina",10,225169.4,12.897928,8.139578
+441,18,Gwandu,"Gwandu, Kebbi",10,181393.6,12.487452,4.585222
+442,17,Kankara,"Kankara, Katsina",11,362019.2,11.910740,7.450575
+443,4,Moro,"Moro, Kwara",17,249227.1,8.745117,4.673360
+444,26,Eastern Obolo,"Eastern Obolo, Akwa Ibom",10,27733.7,4.532442,7.736215
+445,32,Moba,"Moba, Ekiti",11,154859.1,7.987372,5.122092
+446,33,Ajeromi/Ifelodun,"Ajeromi/Ifelodun, Lagos",16,283979.2,6.455330,3.340515
+447,17,Musawa,"Musawa, Katsina",11,279429.8,12.113402,7.774383
+448,4,Kaiama,"Kaiama, Kwara",10,353656.9,9.488980,3.948900
+449,32,Ilejemeje,"Ilejemeje, Ekiti",10,46436.3,7.949590,5.242933
+450,24,Enugu East,"Enugu East, Enugu",12,461499.2,6.482636,7.519284
+451,37,Afijio,"Afijio, Oyo",10,267651.1,7.784418,3.910620
+452,30,Ovia North-East,"Ovia North-East, Edo",13,229853.8,6.525696,5.557761
+453,8,Shelleng,"Shelleng, Adamawa",10,416772.8,9.839771,12.062424
+454,25,Onuimo,"Onuimo, Imo",9,66474.7,5.764282,7.233939
+455,32,Ado-Ekiti,"Ado-Ekiti, Ekiti",13,1278491.9,7.630193,5.224050
+456,19,Yabo,"Yabo, Sokoto",10,170310.9,12.730613,5.000197
+457,12,Ussa,"Ussa, Taraba",11,86631.0,7.173781,10.053689
+458,16,Doguwa,"Doguwa, Kano",10,229343.2,10.745333,8.647418
+459,30,Etsako West,"Etsako West, Edo",12,509501.4,7.069519,6.279760
+460,15,Makarfi,"Makarfi, Kaduna",10,227801.3,11.331570,7.922311
+461,12,Zing,"Zing, Taraba",10,190715.0,8.874796,11.749332
+462,29,Ethiope West,"Ethiope West, Delta",11,332177.9,5.935913,5.725959
+463,29,Ndokwa East,"Ndokwa East, Delta",10,132099.9,5.640930,6.490390
+464,37,Iseyin,"Iseyin, Oyo",11,349997.0,7.966144,3.594768
+465,3,Ofu,"Ofu, Kogi",11,325826.5,7.322855,6.975714
+466,16,Kura,"Kura, Kano",10,216040.7,11.777666,8.453900
+467,15,Igabi,"Igabi, Kaduna",12,1178872.5,10.726644,7.535788
+468,15,Jaba,"Jaba, Kaduna",10,113904.2,9.492926,8.010133
+469,2,Municipal Area Council,"Municipal Area Council, FCT",12,2983347.8,9.029580,7.463190
+470,10,Bama,"Bama, Borno",14,351005.0,11.498389,13.948669
+471,15,Sanga,"Sanga, Kaduna",11,218732.4,9.220560,8.499106
+472,35,Ilaje,"Ilaje, Ondo",12,431853.4,6.207638,4.790687
+473,25,Ihitte/Uboma,"Ihitte/Uboma, Imo",12,111262.6,5.616550,7.368127
+474,26,Essien Udim,"Essien Udim, Akwa Ibom",11,350371.0,5.119231,7.696980
+475,37,Saki East,"Saki East, Oyo",11,109187.1,8.626134,3.614047
+476,19,Tangaza,"Tangaza, Sokoto",10,173334.9,13.471542,4.980932
+477,29,Warri South,"Warri South, Delta",10,346456.3,5.525446,5.749512
+478,36,Ayedire,"Ayedire, Osun",10,91129.3,7.605168,4.240309
+479,24,Igbo-Eze-South,"Igbo-Eze-South, Enugu",17,354355.3,6.914474,7.402124
+480,34,Abeokuta North,"Abeokuta North, Ogun",16,229979.4,7.165258,3.314995
+481,27,Ekeremor,"Ekeremor, Bayelsa",12,143692.1,5.019109,5.773299
+482,2,Bwari,"Bwari, FCT",10,900860.3,9.167315,7.379236
+483,11,Yamaltu/Deba,"Yamaltu/Deba, Gombe",11,320765.8,10.237994,11.456445
+484,6,Mariga,"Mariga, Niger",11,459949.8,10.678711,5.826350
+485,6,Mashegu,"Mashegu, Niger",10,367271.4,9.882450,5.211386
+486,8,Gombi,"Gombi, Adamawa",10,463425.7,10.157079,12.585830
+487,8,Michika,"Michika, Adamawa",16,206267.7,10.577515,13.402158
+488,10,Nganzai,"Nganzai, Borno",12,179470.3,12.485420,13.213765
+489,2,Kuje,"Kuje, FCT",10,324804.2,8.768820,7.243010
+490,24,Enugu South,"Enugu South, Enugu",12,262549.9,6.411575,7.496111
+491,36,Ife East,"Ife East, Osun",10,490927.5,7.469482,4.558537
+492,11,Billiri,"Billiri, Gombe",10,435759.1,9.871606,11.175234
+493,28,Obanliku,"Obanliku, Cross River",10,183355.2,6.548857,9.247143
+494,36,Odo Otin,"Odo Otin, Osun",15,147165.5,8.019436,4.656310
+495,17,Kurfi,"Kurfi, Katsina",10,193205.4,12.657891,7.473790
+496,17,Baure,"Baure, Katsina",12,347662.4,12.796517,8.777387
+497,16,Karaye,"Karaye, Kano",10,246512.6,11.781907,8.001761
+498,17,Kusada,"Kusada, Katsina",10,145951.9,12.467133,7.945740
+499,37,Ibarapa East,"Ibarapa East, Oyo",10,145228.9,7.549152,3.444335
+500,7,Langtang North,"Langtang North, Plateau",18,225827.6,9.143650,9.812683
+501,37,Ibarapa North,"Ibarapa North, Oyo",10,89983.4,7.673449,3.186966
+502,29,Isoko North,"Isoko North, Delta",13,288155.1,5.548279,6.230010
+503,13,Bursari,"Bursari, Yobe",10,240621.1,12.812798,11.379494
+504,27,Ogbia,"Ogbia, Bayelsa",13,273663.1,4.789837,6.331367
+505,24,Udi,"Udi, Enugu",20,350184.0,6.431115,7.403076
+506,31,Etche,"Etche, Rivers",19,603109.3,5.095093,7.114319
+507,1,Gwer West,"Gwer West, Benue",15,82223.5,7.597540,8.200853
+508,21,Isiala-Ngwa North,"Isiala-Ngwa North, Abia",14,279677.3,5.384709,7.391323
+509,8,Song,"Song, Adamawa",11,347551.1,9.794532,12.540087
+510,26,Uyo,"Uyo, Akwa Ibom",11,970996.6,5.024405,7.931273
+511,10,Dikwa,"Dikwa, Borno",10,109345.9,11.982688,13.991641
+512,12,Ibi,"Ibi, Taraba",10,114712.5,8.322162,9.757071
+513,29,Oshimili South,"Oshimili South, Delta",11,369375.0,6.196094,6.730713
+514,21,Obi Nwga,"Obi Nwga, Abia",13,343217.5,5.143978,7.431983
+515,9,Kirfi,"Kirfi, Bauchi",13,231202.7,10.424983,10.437450
+516,25,Isu,"Isu, Imo",10,136086.1,5.688293,7.054688
+517,22,Anambra East,"Anambra East, Anambra",15,197086.3,6.328504,6.881176
+518,9,Darazo,"Darazo, Bauchi",17,485769.0,11.143228,10.542726
+519,28,Bakassi,"Bakassi, Cross River",10,43416.6,4.820516,8.510221
+520,17,Dandume,"Dandume, Katsina",11,247271.1,11.432443,7.210355
+521,19,Wurno,"Wurno, Sokoto",11,184052.2,13.235974,5.422669
+522,34,Imeko Afon,"Imeko Afon, Ogun",10,134466.1,7.444322,2.847422
+523,35,Akure South,"Akure South, Ondo",11,704419.9,7.240960,5.189087
+524,33,Eti Osa,"Eti Osa, Lagos",20,777008.4,6.445210,3.511070
+525,17,Sandamu,"Sandamu, Katsina",11,238892.6,12.880981,8.370630
+526,3,Igalamela-Odolu,"Igalamela-Odolu, Kogi",10,251744.0,7.141479,6.855946
+527,34,Ado Odo/Ota,"Ado Odo/Ota, Ogun",16,3413514.8,6.681340,3.208960
+528,36,Ede South,"Ede South, Osun",10,188334.4,7.685915,4.450379
+529,4,Ilorin East,"Ilorin East, Kwara",12,268198.9,8.518494,4.589111
+530,28,Yakurr,"Yakurr, Cross River",9,224921.6,5.834550,8.121887
+531,4,Edu,"Edu, Kwara",10,157617.4,8.909867,5.122733
+532,34,Abeokuta South,"Abeokuta South, Ogun",15,246242.1,7.155090,3.353226
+533,31,Omumma,"Omumma, Rivers",10,93563.7,5.095248,7.238320
+534,3,Ankpa,"Ankpa, Kogi",13,366293.5,7.445179,7.634727
+535,7,Wase,"Wase, Plateau",20,181851.6,9.099701,10.012786
+536,17,Sabuwa,"Sabuwa, Katsina",10,258724.4,11.321172,7.093887
+537,24,Nkanu West,"Nkanu West, Enugu",14,232347.2,6.325036,7.530013
+538,26,Nsit Ibom,"Nsit Ibom, Akwa Ibom",10,203900.3,4.883779,7.889282
+539,26,Oruk Anam,"Oruk Anam, Akwa Ibom",12,269502.7,4.810183,7.663579
+540,3,Ogori/Magongo,"Ogori/Magongo, Kogi",10,32022.8,7.460358,6.155475
+541,35,Akoko North West,"Akoko North West, Ondo",10,162528.8,7.602140,5.757985
+542,5,Toto,"Toto, Nasarawa",12,142531.6,8.346349,7.226457
+543,16,Nassarawa,"Nassarawa, Kano",11,858651.8,12.006960,8.565424
+544,30,Egor,"Egor, Edo",10,304119.0,6.367595,5.602695
+545,19,Tambuwal,"Tambuwal, Sokoto",11,326203.6,12.382962,4.789732
+546,16,Gwarzo,"Gwarzo, Kano",10,325322.2,11.882513,7.943695
+547,20,Bakura,"Bakura, Zamfara",10,213940.1,12.656276,5.916052
+548,1,Konshisha,"Konshisha, Benue",11,442258.2,7.002229,8.768844
+549,37,Atiba,"Atiba, Oyo",10,259632.1,7.873564,3.933610
+550,6,Munya,"Munya, Niger",11,183524.8,9.781636,6.980103
+551,28,Yala,"Yala, Cross River",14,393860.2,6.690316,8.617477
+552,25,Obowo,"Obowo, Imo",13,157400.3,5.567292,7.361920
+553,30,Etsako East,"Etsako East, Edo",10,260913.1,7.165859,6.576060
+554,31,Ahoada West,"Ahoada West, Rivers",12,146855.1,5.065197,6.525498
+555,31,Bonny,"Bonny, Rivers",12,217748.4,4.438690,7.202966
+556,7,Kanke,"Kanke, Plateau",18,121750.9,9.355899,9.601087
+557,6,Wushishi,"Wushishi, Niger",11,116615.3,9.686377,6.071289
+558,4,Oyun,"Oyun, Kwara",11,85334.9,8.157485,4.662815
+559,10,Kala/Balge,"Kala/Balge, Borno",10,69798.9,12.105860,14.465983
+560,32,Efon,"Efon, Ekiti",9,91045.6,7.658584,4.924130
+561,10,Mafa,"Mafa, Borno",12,153873.2,11.882570,13.342895
+562,5,Obi,"Obi, Nasarawa",10,121446.3,8.406287,8.669959
+563,14,Maigatari,"Maigatari, Jigawa",11,254049.1,12.746528,9.519174
+564,1,Oju,"Oju, Benue",11,202845.4,6.844535,8.413273
+565,16,Rogo,"Rogo, Kano",10,341493.4,11.515809,7.825898
+566,26,Uruan,"Uruan, Akwa Ibom",11,184105.8,5.022477,8.019152
+567,16,Rimin Gado,"Rimin Gado, Kano",12,196209.6,11.953081,8.278457
+568,30,Owan East,"Owan East, Edo",11,188295.3,7.049293,6.043210
+569,20,Maru,"Maru, Zamfara",10,535579.4,11.646632,6.322433
+570,3,Ibaji,"Ibaji, Kogi",10,188750.5,6.851069,6.736522
+571,24,Oji-River,"Oji-River, Enugu",20,210451.1,6.144812,7.294355
+572,14,Malam Madori,"Malam Madori, Jigawa",11,334608.5,12.487372,10.010539
+573,22,Anambra West,"Anambra West, Anambra",10,82641.2,6.407700,6.749645
+574,1,Ogbadibo,"Ogbadibo, Benue",13,168824.3,7.032833,7.661628
+575,11,Shomgom,"Shomgom, Gombe",10,156869.0,9.636313,11.176128
+576,14,Birnin Kudu,"Birnin Kudu, Jigawa",11,433107.5,11.455813,9.538911
+577,18,Aleiro,"Aleiro, Kebbi",10,118231.1,12.285939,4.449274
+578,3,Yagba East,"Yagba East, Kogi",10,291608.8,8.115667,5.788350
+579,9,Toro,"Toro, Bauchi",17,542810.2,10.224815,9.181285
+580,16,Tudun Wada,"Tudun Wada, Kano",11,305190.3,11.282291,8.427751
+581,22,Aguata,"Aguata, Anambra",20,681136.1,5.982219,7.081983
+582,34,Ijebu Ode,"Ijebu Ode, Ogun",11,256126.5,6.819910,3.922856
+583,14,Roni,"Roni, Jigawa",11,189607.7,12.577235,8.328807
+584,4,Pategi,"Pategi, Kwara",10,102451.8,8.723260,5.753260
+585,33,Surulere,"Surulere, Lagos",23,404634.5,6.497681,3.347107
+586,14,Sule Tankarkar,"Sule Tankarkar, Jigawa",10,145221.2,12.634548,9.230231
+587,14,Birniwa,"Birniwa, Jigawa",11,156940.1,12.795803,10.071190
+588,19,Kware,"Kware, Sokoto",11,287448.6,13.135996,5.305992
+589,18,Shanga,"Shanga, Kebbi",10,252187.0,11.128167,4.598437
+590,28,Akpabuyo,"Akpabuyo, Cross River",10,208650.9,4.908016,8.481821
+591,16,Rano,"Rano, Kano",10,328452.2,11.523291,8.563940
+592,33,Ikorodu,"Ikorodu, Lagos",30,1294775.2,6.622460,3.515920
+593,37,Ibadan South West,"Ibadan South West, Oyo",12,399232.0,7.367640,3.875397
+594,10,Marte,"Marte, Borno",13,114790.7,12.313855,13.823505
+595,14,Kiyawa,"Kiyawa, Jigawa",11,256982.9,11.860697,9.562982
+596,11,Akko,"Akko, Gombe",11,645479.0,10.070690,11.156955
+597,35,Akoko South East,"Akoko South East, Ondo",11,67896.4,7.440220,5.895300
+598,32,Ijero,"Ijero, Ekiti",12,219768.6,7.836717,5.071358
+599,34,Ogun Waterside,"Ogun Waterside, Ogun",10,95426.4,6.528032,4.379802
+600,24,Igbo-Etiti,"Igbo-Etiti, Enugu",20,287020.6,6.679472,7.403271
+601,8,Girei,"Girei, Adamawa",10,204736.2,9.368363,12.481294
+602,22,Awka North,"Awka North, Anambra",14,153711.9,6.304823,7.052673
+603,16,Wudil,"Wudil, Kano",10,265555.4,11.788840,8.852145
+604,12,Kurmi,"Kurmi, Taraba",10,126815.0,7.177614,10.654480
+605,14,Kazaure,"Kazaure, Jigawa",11,314262.7,12.644888,8.458428
+606,17,Kaita,"Kaita, Katsina",10,272463.1,13.161607,7.759571
+607,26,Ini,"Ini, Akwa Ibom",10,129397.3,5.355577,7.727710
+608,28,Ogoja,"Ogoja, Cross River",10,350218.6,6.570052,8.792891
+609,35,Owo,"Owo, Ondo",11,385999.8,7.201290,5.587167
+610,33,Ifako/Ijaye,"Ifako/Ijaye, Lagos",14,645470.8,6.660830,3.323193
+611,36,Boripe,"Boripe, Osun",11,178848.6,7.904350,4.691937
+612,33,Ibeju Lekki,"Ibeju Lekki, Lagos",12,283004.5,6.469470,3.773612
+613,15,Ikara,"Ikara, Kaduna",10,361742.3,11.343092,8.123578
+614,15,Zangon Kataf,"Zangon Kataf, Kaduna",11,372008.8,9.783232,8.281696
+615,15,Kaduna South,"Kaduna South, Kaduna",13,534498.3,10.488047,7.413517
+616,20,Shinkafi,"Shinkafi, Zamfara",10,171863.5,13.055741,6.504693
+617,31,Eleme,"Eleme, Rivers",10,506289.2,4.791420,7.122780
+618,7,Bokkos,"Bokkos, Plateau",19,350040.8,9.235495,8.979895
+619,24,Uzo-Uwani,"Uzo-Uwani, Enugu",16,191070.7,6.738510,7.169490
+620,16,Tarauni,"Tarauni, Kano",10,407326.2,11.960137,8.556071
+621,21,Umuahia South,"Umuahia South, Abia",11,311048.9,5.482992,7.440948
+622,4,Ekiti,"Ekiti, Kwara",10,60693.4,8.078552,5.246325
+623,8,Maiha,"Maiha, Adamawa",10,201824.3,10.025120,13.184875
+624,12,Gassol,"Gassol, Taraba",12,241250.1,8.536693,10.683398
+625,6,Gurara,"Gurara, Niger",11,187757.9,9.294638,7.007062
+626,29,Udu,"Udu, Delta",10,392699.8,5.499490,5.805820
+627,20,Bukkuyum,"Bukkuyum, Zamfara",10,324280.0,12.006671,5.609464
+628,30,Ovia South-West,"Ovia South-West, Edo",10,331173.1,6.562763,5.293168
+629,16,Kiru,"Kiru, Kano",15,482238.3,11.620530,8.182052
+631,9,Tafawa-Balewa,"Tafawa-Balewa, Bauchi",16,394585.7,9.769880,9.546680
+632,16,Kano Municipal,"Kano Municipal, Kano",13,265783.7,11.988442,8.519187
+633,17,Funtua,"Funtua, Katsina",11,291066.3,11.509090,7.310157
+634,27,Yenegoa,"Yenegoa, Bayelsa",15,1687779.5,4.949474,6.321782
+635,16,Bagwai,"Bagwai, Kano",10,286224.3,12.085608,8.188241
+636,16,Gaya,"Gaya, Kano",10,292290.6,11.819148,8.996297
+637,13,Karasuwa,"Karasuwa, Yobe",10,121331.5,12.971388,10.854587
+638,8,Toungo,"Toungo, Adamawa",10,86021.8,8.122959,12.000865
+639,34,Ipokia,"Ipokia, Ogun",12,476268.5,6.625117,2.776468
+640,16,Ajingi,"Ajingi, Kano",10,204886.9,11.974956,9.034711
+641,18,Yauri,"Yauri, Kebbi",10,102222.8,10.828872,4.739340
+642,19,Isa,"Isa, Sokoto",10,155793.1,13.201057,6.402042
+643,16,Gabasawa,"Gabasawa, Kano",11,251135.6,12.147040,8.842437
+644,12,Ardo-Kola,"Ardo-Kola, Taraba",10,173660.0,8.842867,11.256531
+645,35,Okitipupa,"Okitipupa, Ondo",13,312940.6,6.513183,4.742747
+646,14,Kafin Hausa,"Kafin Hausa, Jigawa",11,527928.1,12.182010,10.017235
+647,3,Omala,"Omala, Kogi",11,152708.7,7.759350,7.510304
+648,5,Keffi,"Keffi, Nasarawa",10,239869.3,8.844756,7.876839
+649,8,Madagali,"Madagali, Adamawa",10,263121.1,10.789944,13.509685
+650,8,Yola North,"Yola North, Adamawa",12,349962.8,9.267924,12.446283
+651,35,Ondo East,"Ondo East, Ondo",10,57144.9,7.137749,4.957520
+652,25,Njaba,"Njaba, Imo",9,143166.5,5.697495,7.000505
+653,27,Brass,"Brass, Bayelsa",10,54563.9,4.316275,6.243175
+654,3,Mopa-Muro,"Mopa-Muro, Kogi",10,67040.1,8.113090,5.893680
+655,10,Monguno,"Monguno, Borno",12,190890.6,12.540765,13.691000
+656,37,Ogo Oluwa,"Ogo Oluwa, Oyo",10,89173.0,7.978043,4.159696
+657,10,Kwaya Kusar,"Kwaya Kusar, Borno",10,120253.5,10.424832,11.941445
+658,6,Chanchaga,"Chanchaga, Niger",11,446138.0,9.610718,6.546990
+659,10,Hawul,"Hawul, Borno",12,191621.5,10.499974,12.255582
+660,21,Isuikwuato,"Isuikwuato, Abia",17,229256.5,5.776227,7.477411
+661,12,Jalingo,"Jalingo, Taraba",10,348508.8,8.904937,11.361949
+662,21,Ukwa East,"Ukwa East, Abia",12,131112.0,4.946595,7.406475
+663,34,Shagamu,"Shagamu, Ogun",15,588850.9,6.836960,3.641024
+664,19,Bodinga,"Bodinga, Sokoto",11,302387.5,12.886170,5.152633
+665,31,Degema,"Degema, Rivers",17,30666.9,4.646510,6.907599
+666,26,Esit Eket,"Esit Eket, Akwa Ibom",10,79793.9,4.657751,8.094191
+667,13,Gulani,"Gulani, Yobe",12,183564.5,10.957607,11.680817
+668,27,Kolokuma/Opokuma,"Kolokuma/Opokuma, Bayelsa",11,132807.7,5.109437,6.297976
+669,31,Khana,"Khana, Rivers",19,349098.5,4.677855,7.409882
+670,34,Ikenne,"Ikenne, Ogun",10,188970.7,6.899649,3.704735
+671,22,Idemili North,"Idemili North, Anambra",14,589198.4,6.133744,6.849545
+672,16,Ungogo,"Ungogo, Kano",11,901863.6,12.058135,8.488811
+673,22,Orumba South,"Orumba South, Anambra",18,191207.5,5.989924,7.237833
+674,32,Ikere,"Ikere, Ekiti",11,310616.9,7.495234,5.228702
+675,3,Ijumu,"Ijumu, Kogi",15,266691.9,7.842998,5.988895
+676,16,Shanono,"Shanono, Kano",10,171526.9,12.043208,7.948062
+677,37,Surulere,"Surulere, Oyo",10,213003.5,8.055028,4.361984
+678,29,Burutu,"Burutu, Delta",11,151363.6,5.294217,5.740277
+679,28,Akamkpa,"Akamkpa, Cross River",10,165674.3,5.348908,8.364079
+680,16,Kumbotso,"Kumbotso, Kano",11,1197525.2,11.937080,8.521654
+681,28,Bekwarra,"Bekwarra, Cross River",10,217932.7,6.692729,8.903842
+682,6,Gbako,"Gbako, Niger",10,128081.8,9.265750,6.004017
+683,31,Akuku Toru,"Akuku Toru, Rivers",16,66519.5,4.730679,6.767822
+684,13,Bade,"Bade, Yobe",10,201996.8,12.859960,11.027891
+685,15,Sabon Gari,"Sabon Gari, Kaduna",11,462840.9,11.134471,7.708446
+686,4,Asa,"Asa, Kwara",17,219413.4,8.394750,4.443792
+687,10,Shani,"Shani, Borno",11,188620.0,10.178672,11.956789
+688,26,Ibesikpo Asutan,"Ibesikpo Asutan, Akwa Ibom",10,356296.8,4.924223,7.940525
+689,20,Talata Mafara,"Talata Mafara, Zamfara",11,355634.3,12.435987,6.090069
+690,16,Bebeji,"Bebeji, Kano",14,307598.2,11.553561,8.314452
+691,20,Kaura Namoda,"Kaura Namoda, Zamfara",11,398155.9,12.538159,6.604663
+692,9,Gamawa,"Gamawa, Bauchi",18,429106.0,12.047914,10.632543
+693,30,Iguegben,"Iguegben, Edo",10,116567.2,6.513295,6.240864
+694,31,Ikwerre,"Ikwerre, Rivers",13,658315.7,4.988495,6.913225
+695,36,Ifelodun,"Ifelodun, Osun",12,210603.7,7.913520,4.660889
+696,34,Yewa South,"Yewa South, Ogun",10,502084.4,6.761702,2.994576
+697,7,Riyom,"Riyom, Plateau",17,242292.2,9.581482,8.698486
+698,26,Udung Uko,"Udung Uko, Akwa Ibom",10,24760.3,4.756630,8.233049
+699,17,Zango,"Zango, Katsina",10,298897.2,12.927882,8.549780
+700,32,Gbonyin,"Gbonyin, Ekiti",10,161860.5,7.618797,5.480054
+701,17,Rimi,"Rimi, Katsina",10,234082.9,12.852770,7.739100
+702,30,Oredo,"Oredo, Edo",12,405331.0,6.331135,5.619019
+703,4,Offa,"Offa, Kwara",12,162425.8,8.149700,4.716275
+704,5,Wamba,"Wamba, Nasarawa",10,95182.6,8.979780,8.646183
+705,17,Jibia,"Jibia, Katsina",11,223906.7,13.052477,7.357710
+706,29,Ndokwa West,"Ndokwa West, Delta",10,212052.7,5.687902,6.359740
+707,36,Ilesha West,"Ilesha West, Osun",10,210483.2,7.638952,4.739474
+708,21,Ukwa West,"Ukwa West, Abia",11,152763.8,4.935537,7.269109
+709,8,Mubi North,"Mubi North, Adamawa",11,195145.0,10.322090,13.305913
+710,19,Shagari,"Shagari, Sokoto",10,210801.4,12.614229,5.070679
+711,9,Damban,"Damban, Bauchi",16,320808.8,11.658507,10.724961
+712,29,Ika South,"Ika South, Delta",12,186423.5,6.251769,6.176691
+713,16,Dala,"Dala, Kano",12,321839.9,12.014930,8.502363
+714,16,Takai,"Takai, Kano",10,304663.1,11.470109,9.177664
+715,17,Katsina,"Katsina, Katsina",12,611268.0,12.852836,7.621228
+716,26,Eket,"Eket, Akwa Ibom",11,451969.6,4.649365,7.939422
+717,22,Ihiala,"Ihiala, Anambra",20,603158.1,5.857675,6.865782
+718,25,Orsu,"Orsu, Imo",13,179367.3,5.825542,6.973349
+719,33,Oshodi/Isolo,"Oshodi/Isolo, Lagos",20,769453.7,6.542140,3.322095
+720,17,Dutsin Ma,"Dutsin Ma, Katsina",11,288726.6,12.440569,7.500191
+721,8,Demsa,"Demsa, Adamawa",10,177457.1,9.403793,11.998456
+722,32,Ekiti East,"Ekiti East, Ekiti",12,177079.5,7.752938,5.720818
+723,19,Kebbe,"Kebbe, Sokoto",10,113673.8,12.018019,4.679934
+724,18,Wasagu/Danko,"Wasagu/Danko, Kebbi",11,503379.8,11.419553,5.597068
+725,14,Babura,"Babura, Jigawa",11,321365.8,12.578238,8.829948
+726,9,Alkaleri,"Alkaleri, Bauchi",19,638942.7,9.962449,10.273788
+727,21,Ohafia,"Ohafia, Abia",14,364298.4,5.649782,7.822924
+728,28,Calabar Municipal,"Calabar Municipal, Cross River",10,521927.9,4.980342,8.335223
+729,37,Kajola,"Kajola, Oyo",11,150441.7,8.035004,3.355438
+730,15,Kajuru,"Kajuru, Kaduna",10,199642.4,10.248130,7.782325
+731,25,Aboh-Mbaise,"Aboh-Mbaise, Imo",15,318591.2,5.469700,7.247415
+732,7,Pankshin,"Pankshin, Plateau",20,335985.6,9.298568,9.396912
+733,7,Kanam,"Kanam, Plateau",20,201149.8,9.430908,10.028130
+734,20,Bungudu,"Bungudu, Zamfara",11,574996.6,12.206415,6.583280
+735,14,Kiri Kasamma,"Kiri Kasamma, Jigawa",10,183433.9,12.538334,10.200310
+736,23,Ishielu,"Ishielu, Ebonyi",16,249389.6,6.410614,7.801016
+737,4,Oke Ero,"Oke Ero, Kwara",10,57873.4,8.088982,5.141820
+738,28,Calabar South,"Calabar South, Cross River",12,426219.1,4.940915,8.329374
+739,21,Aba South,"Aba South, Abia",14,265142.7,5.093716,7.363806
+740,17,Mai'Adua,"Mai'Adua, Katsina",10,389535.3,13.152503,8.227126
+741,21,Aba North,"Aba North, Abia",13,206358.0,5.117165,7.357060
+742,26,Etim Ekpo,"Etim Ekpo, Akwa Ibom",10,182280.6,4.959872,7.589540
+743,32,Ise/Orun,"Ise/Orun, Ekiti",10,156875.8,7.463568,5.420240
+744,9,Ganjuwa,"Ganjuwa, Bauchi",16,550846.5,10.741170,9.926462
+745,20,Tsafe,"Tsafe, Zamfara",11,380609.8,11.952450,6.921240
+746,34,Odogbolu,"Odogbolu, Ogun",15,300262.1,6.787541,3.867819
+747,3,Okehi,"Okehi, Kogi",11,280475.8,7.598963,6.185020
+748,16,Gwale,"Gwale, Kano",10,593921.0,11.979990,8.485200
+749,20,Birnin Magaji/Kiyaw,"Birnin Magaji/Kiyaw, Zamfara",10,194077.5,12.529341,6.822014
+750,34,Odeda,"Odeda, Ogun",10,216162.1,7.238823,3.454999
+751,3,Kogi,"Kogi, Kogi",11,153982.6,8.094631,6.826888
+752,20,Gusau,"Gusau, Zamfara",11,1000775.5,12.163071,6.678606
+753,3,Okene,"Okene, Kogi",11,258288.4,7.545480,6.235310
+754,3,Olamaboro,"Olamaboro, Kogi",10,226115.6,7.209620,7.563393
+755,29,Ethiope East,"Ethiope East, Delta",11,374115.9,5.740295,5.997980
+756,19,Gwadabawa,"Gwadabawa, Sokoto",11,290418.6,13.423098,5.307420
+757,10,Guzamala,"Guzamala, Borno",10,198035.8,12.688447,13.334018
+758,23,Ivo,"Ivo, Ebonyi",12,106552.7,5.918884,7.569832
+759,22,Nnewi North,"Nnewi North, Anambra",10,422042.5,6.019290,6.915292
+760,17,Safana,"Safana, Katsina",10,275557.6,12.594972,7.270367
+761,35,Ese Odo,"Ese Odo, Ondo",10,125808.5,6.309415,4.923821
+762,29,Patani,"Patani, Delta",10,96460.4,5.183535,6.155575
+763,14,Miga,"Miga, Jigawa",11,150279.2,12.205900,9.699516
+764,3,Yagba West,"Yagba West, Kogi",14,263219.6,8.244832,5.553532
+765,14,Gwaram,"Gwaram, Jigawa",11,368776.5,11.195535,9.964772
+766,30,Esan North-East,"Esan North-East, Edo",11,325955.0,6.716878,6.326221
+767,8,Yola South,"Yola South, Adamawa",11,475959.8,9.214294,12.403470
+768,15,Kudan,"Kudan, Kaduna",10,151323.6,11.268229,7.767852
+769,8,Lamurde,"Lamurde, Adamawa",10,113354.7,9.546290,11.771090
+770,16,Sumaila,"Sumaila, Kano",11,450058.7,11.360267,8.922270
+771,6,Agwara,"Agwara, Niger",10,99173.0,10.692358,4.514129
+772,15,Kaura,"Kaura, Kaduna",10,173056.6,9.634652,8.408122
+773,33,Amuwo Odofin,"Amuwo Odofin, Lagos",14,700772.3,6.459187,3.285839
+774,33,Ojo,"Ojo, Lagos",15,1161757.4,6.469613,3.177924

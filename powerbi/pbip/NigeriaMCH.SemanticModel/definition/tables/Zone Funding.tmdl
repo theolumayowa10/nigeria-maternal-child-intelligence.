@@ -1,0 +1,52 @@
+table 'Zone Funding'
+	lineageTag: 96bebf09-7487-5eae-ae26-de7aa808a7d2
+
+	column Budget
+		dataType: string
+		lineageTag: 41bc892f-a51e-5cff-9fb2-06662a434214
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = User
+
+	column Zone
+		dataType: string
+		lineageTag: e9ebb531-c26d-569d-bc38-9498181dc465
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column 'Naira millions'
+		dataType: double
+		formatString: #,0
+		lineageTag: bcbf5155-f88d-5e24-b06a-ff17c9076ff4
+		summarizeBy: none
+		sourceColumn: Naira millions
+
+		annotation SummarizationSetBy = User
+
+	partition 'Zone Funding' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Budget = text, Zone = text, #"Naira millions" = number],
+				        {
+						{"₦0.5bn", "North East", 70.4},
+						{"₦0.5bn", "North West", 304},
+						{"₦0.5bn", "South South", 124.8},
+						{"₦1bn", "North East", 140.8},
+						{"₦1bn", "North West", 688},
+						{"₦1bn", "South East", 6.4},
+						{"₦1bn", "South South", 163.2},
+						{"₦2bn", "North East", 300.8},
+						{"₦2bn", "North West", 1446.4},
+						{"₦2bn", "South East", 25.6},
+						{"₦2bn", "South South", 227.2}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

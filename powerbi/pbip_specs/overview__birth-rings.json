@@ -1,0 +1,194 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "k"
+        }
+      ],
+      "sort": [
+        {
+          "field": "Round"
+        }
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "k",
+          "as": "n"
+        }
+      ]
+    },
+    {
+      "calculate": "0.42 + (datum.k - 1) * 0.12",
+      "as": "ri"
+    },
+    {
+      "calculate": "datum.ri + 0.085",
+      "as": "ro"
+    },
+    {
+      "calculate": "(datum.ri + datum.ro) / 2",
+      "as": "rm"
+    },
+    {
+      "calculate": "0",
+      "as": "t0"
+    },
+    {
+      "calculate": "100",
+      "as": "t100"
+    },
+    {
+      "calculate": "datum.Round == 2024 ? '2023/24' : '' + datum.Round",
+      "as": "Survey"
+    },
+    {
+      "calculate": "format(datum['Facility delivery %'], '.0f') + '%'",
+      "as": "pct"
+    }
+  ],
+  "encoding": {
+    "radius": {
+      "field": "ro",
+      "type": "quantitative",
+      "scale": {
+        "type": "linear",
+        "domain": [
+          0,
+          1
+        ],
+        "zero": true
+      }
+    },
+    "radius2": {
+      "field": "ri"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "color": "#223036"
+      },
+      "encoding": {
+        "theta": {
+          "field": "t0",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          }
+        },
+        "theta2": {
+          "field": "t100"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "arc",
+        "cornerRadius": 6
+      },
+      "encoding": {
+        "theta": {
+          "field": "t0",
+          "type": "quantitative"
+        },
+        "theta2": {
+          "field": "Facility delivery %"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.k == datum.n",
+            "value": "#3D8597"
+          },
+          "value": "#2A4F59"
+        },
+        "tooltip": [
+          {
+            "field": "Survey",
+            "title": "NDHS"
+          },
+          {
+            "field": "Facility delivery %",
+            "format": ".1f",
+            "title": "Births in a facility, %"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 9,
+        "color": "#8C989C"
+      },
+      "encoding": {
+        "theta": {
+          "datum": 0,
+          "type": "quantitative"
+        },
+        "radius": {
+          "field": "rm",
+          "type": "quantitative"
+        },
+        "radius2": null,
+        "text": {
+          "field": "Survey"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.k == datum.n"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "fontSize": 26,
+            "fontWeight": 600,
+            "color": "#E6ECEC",
+            "dy": -6
+          },
+          "encoding": {
+            "text": {
+              "field": "pct"
+            },
+            "radius": null,
+            "radius2": null
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "fontSize": 9.5,
+            "color": "#8C989C",
+            "dy": 14,
+            "text": "in a facility"
+          },
+          "encoding": {
+            "radius": null,
+            "radius2": null
+          }
+        }
+      ]
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

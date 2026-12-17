@@ -1,0 +1,6 @@
+ndhs_round,round_label,previous_round,has_state_data
+2003,2003,,f
+2008,2008,2003,f
+2013,2013,2008,t
+2018,2018,2013,t
+2024,2023/24,2018,t

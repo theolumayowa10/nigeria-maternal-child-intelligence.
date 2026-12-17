@@ -1,0 +1,46 @@
+table Budget
+	lineageTag: aba378f7-ac01-5189-bed8-fc453734589f
+
+	column Budget
+		dataType: string
+		lineageTag: 855ac7fb-5af5-5f2f-b0e1-b7ef2594b079
+		summarizeBy: none
+		sourceColumn: Budget
+		sortByColumn: 'Budget order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Budget naira'
+		dataType: double
+		formatString: #,0
+		lineageTag: 916c939a-92b1-5aff-ad63-95e79e8ff92f
+		summarizeBy: none
+		sourceColumn: Budget naira
+
+		annotation SummarizationSetBy = User
+
+	column 'Budget order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94a9bf57-7ddf-5c58-a017-f9ce25a3967c
+		summarizeBy: none
+		sourceColumn: Budget order
+
+		annotation SummarizationSetBy = User
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Budget = text, #"Budget naira" = number, #"Budget order" = Int64.Type],
+				        {
+						{"₦0.5bn", 500000000, 1},
+						{"₦1bn", 1000000000, 2},
+						{"₦2bn", 2000000000, 3}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

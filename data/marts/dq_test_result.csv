@@ -1,0 +1,41 @@
+test_id,layer,test_name,severity,failed_rows,total_rows,status,run_at
+1,stg,facility_uid is unique,error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+2,stg,every facility has a recognised state,error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+3,stg,state names harmonised (no FCT variants left),error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+4,stg,facilities without coordinates,warn,11706,70235,WARN,2026-12-17 12:34:43.864983+00
+5,stg,coordinates outside Nigeria bounding box,warn,0,70235,PASS,2026-12-17 12:34:43.864983+00
+6,stg,GRID3 point lies outside its own ward,warn,8931,70235,WARN,2026-12-17 12:34:43.864983+00
+7,stg,possible duplicate (another point within 50 m),warn,8582,70235,WARN,2026-12-17 12:34:43.864983+00
+8,stg,functional status not reported,warn,34496,70235,WARN,2026-12-17 12:34:43.864983+00
+9,stg,ward rows repaired (columns shifted in source),warn,167,9307,WARN,2026-12-17 12:34:43.864983+00
+10,stg,ward population is present and not negative,error,0,9307,PASS,2026-12-17 12:34:43.864983+00
+11,stg,wards with zero settled population,warn,1,9307,WARN,2026-12-17 12:34:43.864983+00
+12,stg,ward state inferred from its LGA,warn,1,9307,WARN,2026-12-17 12:34:43.864983+00
+13,stg,electricity access within 0-100%,error,0,9307,PASS,2026-12-17 12:34:43.864983+00
+14,stg,NDHS percentages within 0-100,error,0,37,PASS,2026-12-17 12:34:43.864983+00
+15,stg,NDHS covers 36 states + FCT,error,0,37,PASS,2026-12-17 12:34:43.864983+00
+16,stg,NDHS zero-dose missing (refresh from DHS API),warn,5,37,WARN,2026-12-17 12:34:43.864983+00
+17,dw,wards that did not join to an LGA,warn,0,9307,PASS,2026-12-17 12:34:43.864983+00
+18,dw,LGA count equals 774,error,0,774,PASS,2026-12-17 12:34:43.864983+00
+19,dw,every facility has an LGA key,error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+20,dw,facility rows preserved from staging,error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+21,dw,population preserved (dim_lga vs ward facts),error,0,1,PASS,2026-12-17 12:34:43.864983+00
+22,dw,readiness score within 0-100,error,0,70235,PASS,2026-12-17 12:34:43.864983+00
+23,dw,LGAs with no LGA centroid,error,0,774,PASS,2026-12-17 12:34:43.864983+00
+24,dw,allocation never exceeds budget,error,0,3,PASS,2026-12-17 12:34:43.864983+00
+25,dw,every survey state maps to dim_state,error,0,111,PASS,2026-12-17 12:34:44.149442+00
+26,dw,"37 states in each NDHS round (2013, 2018, 2024)",error,0,3,PASS,2026-12-17 12:34:44.149442+00
+27,dw,6 zones in each NDHS round,error,0,3,PASS,2026-12-17 12:34:44.149442+00
+28,dw,survey percentages within 0-100,error,0,111,PASS,2026-12-17 12:34:44.149442+00
+29,dw,skilled birth >= facility delivery - 5pp (survey consistency),warn,8,111,WARN,2026-12-17 12:34:44.149442+00
+30,dw,national U5MR >= IMR >= NMR,error,0,5,PASS,2026-12-17 12:34:44.149442+00
+31,dw,annual series covers 2000-2024 without gaps,error,0,25,PASS,2026-12-17 12:34:44.149442+00
+32,dw,2024 survey matches the 2024 state fact (skilled birth),error,0,37,PASS,2026-12-17 12:34:44.149442+00
+33,analytics,state panel has 37 states,error,0,37,PASS,2026-12-17 12:34:46.343899+00
+34,analytics,"correlations within [-1, 1] and CI brackets r",error,0,16,PASS,2026-12-17 12:34:46.343899+00
+35,analytics,"Lorenz curve ends at (1, 1)",error,0,1,PASS,2026-12-17 12:34:46.343899+00
+36,analytics,"Gini within [0, 1]",error,0,1,PASS,2026-12-17 12:34:46.343899+00
+37,analytics,Monte Carlo: every LGA has a rank interval,error,0,774,PASS,2026-12-17 12:34:46.343899+00
+38,analytics,strategies never exceed budget,error,0,12,PASS,2026-12-17 12:34:46.343899+00
+39,analytics,need-ranked strategy reproduces dw.allocation,error,0,3,PASS,2026-12-17 12:34:46.343899+00
+40,analytics,every LGA has an action,error,0,774,PASS,2026-12-17 12:34:46.343899+00

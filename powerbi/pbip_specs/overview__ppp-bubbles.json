@@ -1,0 +1,186 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "Population",
+          "as": "tp"
+        },
+        {
+          "op": "sum",
+          "field": "PHCs",
+          "as": "tc"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.tp / datum.tc",
+      "as": "nat"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Zone",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "People per PHC",
+        "order": "descending"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF"
+      }
+    },
+    "x": {
+      "field": "People per PHC",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domainMin": 0
+      },
+      "axis": {
+        "tickCount": 3,
+        "format": "~s",
+        "labelColor": "#55636A",
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#55636A",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "People per PHC"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.9,
+        "stroke": "#192225",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "size": {
+          "field": "Population",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              60,
+              520
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum['People per PHC'] > datum.nat",
+            "value": "#3D8597"
+          },
+          "value": "#2A4F59"
+        },
+        "tooltip": [
+          {
+            "field": "Zone"
+          },
+          {
+            "field": "People per PHC",
+            "format": ",.0f"
+          },
+          {
+            "field": "Population",
+            "format": ",.0f"
+          },
+          {
+            "field": "PHCs",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 14,
+        "fontSize": 10,
+        "color": "#C3CDCF"
+      },
+      "encoding": {
+        "text": {
+          "field": "People per PHC",
+          "format": ",.0f"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "nat",
+              "as": "nat"
+            }
+          ]
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#C49D4E",
+            "strokeDash": [
+              4,
+              4
+            ]
+          },
+          "encoding": {
+            "x": {
+              "field": "nat",
+              "type": "quantitative"
+            },
+            "y": null
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "y": -2,
+            "baseline": "bottom",
+            "align": "center",
+            "fontSize": 9.5,
+            "color": "#C49D4E"
+          },
+          "encoding": {
+            "x": {
+              "field": "nat",
+              "type": "quantitative"
+            },
+            "y": null,
+            "text": {
+              "value": "National"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

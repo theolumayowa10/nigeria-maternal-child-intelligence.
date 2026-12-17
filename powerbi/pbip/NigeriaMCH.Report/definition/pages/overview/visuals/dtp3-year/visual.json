@@ -1,0 +1,405 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dtp3-year",
+  "position": {
+    "x": 440,
+    "y": 184,
+    "z": 1400,
+    "height": 252,
+    "width": 400,
+    "tabOrder": 1400
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Annual"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Annual.Year",
+              "nativeQueryRef": "Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Annual"
+                    }
+                  },
+                  "Property": "DTP3 %"
+                }
+              },
+              "queryRef": "Annual.DTP3 %",
+              "nativeQueryRef": "DTP3 %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"Year\",\n      \"type\": \"quantitative\",\n      \"title\": null,\n      \"axis\": {\n        \"format\": \"d\",\n        \"tickCount\": 4,\n        \"grid\": false,\n        \"labelColor\": \"#55636A\"\n      }\n    },\n    \"y\": {\n      \"field\": \"DTP3 %\",\n      \"type\": \"quantitative\",\n      \"title\": null,\n      \"scale\": {\n        \"domainMin\": 0\n      },\n      \"axis\": {\n        \"tickCount\": 3,\n        \"labelColor\": \"#55636A\",\n        \"gridDash\": [\n          2,\n          3\n        ]\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"area\",\n        \"interpolate\": \"monotone\",\n        \"color\": {\n          \"x1\": 1,\n          \"y1\": 1,\n          \"x2\": 1,\n          \"y2\": 0,\n          \"gradient\": \"linear\",\n          \"stops\": [\n            {\n              \"offset\": 0,\n              \"color\": \"#192225\"\n            },\n            {\n              \"offset\": 1,\n              \"color\": \"#3D8597\"\n            }\n          ]\n        },\n        \"opacity\": 0.35\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"interpolate\": \"monotone\",\n        \"strokeWidth\": 2.5,\n        \"color\": \"#3D8597\",\n        \"strokeCap\": \"round\"\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"t\": 90\n          }\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#C49D4E\",\n            \"strokeDash\": [\n              4,\n              4\n            ],\n            \"strokeWidth\": 1.2\n          },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"t\",\n              \"type\": \"quantitative\"\n            },\n            \"x\": null\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"bottom\",\n            \"x\": 2,\n            \"dy\": -3,\n            \"fontSize\": 9.5,\n            \"color\": \"#C49D4E\",\n            \"text\": \"IA2030 target: 90%\"\n          },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"t\",\n              \"type\": \"quantitative\"\n            },\n            \"x\": null\n          }\n        }\n      ]\n    },\n    {\n      \"transform\": [\n        {\n          \"window\": [\n            {\n              \"op\": \"rank\",\n              \"as\": \"r\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"Year\"\n            }\n          ]\n        },\n        {\n          \"filter\": \"datum.r == 1\"\n        },\n        {\n          \"calculate\": \"format(datum[''DTP3 %''], ''.0f'') + ''%'' + '' in '' + datum.Year\",\n          \"as\": \"l\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"point\",\n            \"filled\": true,\n            \"size\": 36,\n            \"color\": \"#8C989C\"\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"dx\": 6,\n            \"dy\": -10,\n            \"fontSize\": 10,\n            \"color\": \"#8C989C\"\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"l\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"transform\": [\n        {\n          \"window\": [\n            {\n              \"op\": \"rank\",\n              \"as\": \"r\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"Year\",\n              \"order\": \"descending\"\n            }\n          ]\n        },\n        {\n          \"filter\": \"datum.r == 1\"\n        },\n        {\n          \"calculate\": \"format(datum[''DTP3 %''], ''.0f'') + ''%''\",\n          \"as\": \"l\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"point\",\n            \"filled\": true,\n            \"size\": 90,\n            \"color\": \"#3D8597\",\n            \"stroke\": \"#192225\",\n            \"strokeWidth\": 2\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"dy\": -16,\n            \"fontSize\": 15,\n            \"fontWeight\": 600,\n            \"color\": \"#E6ECEC\"\n          },\n          \"encoding\": {\n            \"text\": {\n              \"field\": \"l\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"params\": [\n        {\n          \"name\": \"hov\",\n          \"select\": {\n            \"type\": \"point\",\n            \"encodings\": [\n              \"x\"\n            ],\n            \"nearest\": true,\n            \"on\": \"mouseover\",\n            \"clear\": \"mouseout\"\n          }\n        }\n      ],\n      \"mark\": {\n        \"type\": \"point\",\n        \"opacity\": 0,\n        \"size\": 400\n      },\n      \"encoding\": {\n        \"tooltip\": [\n          {\n            \"field\": \"Year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"DTP3 %\",\n            \"format\": \".1f\"\n          }\n        ]\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": {\n            \"param\": \"hov\",\n            \"empty\": false\n          }\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#8C989C\",\n            \"strokeDash\": [\n              2,\n              2\n            ]\n          },\n          \"encoding\": {\n            \"y\": null\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"point\",\n            \"filled\": true,\n            \"size\": 60,\n            \"color\": \"#E6ECEC\",\n            \"stroke\": \"#3D8597\",\n            \"strokeWidth\": 2\n          }\n        }\n      ]\n    }\n  ],\n  \"width\": \"container\",\n  \"height\": \"container\"\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"background\": null,\n  \"font\": \"Segoe UI\",\n  \"view\": {\n    \"stroke\": \"transparent\"\n  },\n  \"padding\": 4,\n  \"axis\": {\n    \"labelColor\": \"#8C989C\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"titleFontSize\": 10,\n    \"titleFontWeight\": \"normal\",\n    \"domain\": false,\n    \"ticks\": false,\n    \"gridColor\": \"#223036\",\n    \"labelPadding\": 4\n  },\n  \"legend\": {\n    \"labelColor\": \"#C3CDCF\",\n    \"labelFontSize\": 10,\n    \"titleColor\": \"#8C989C\",\n    \"orient\": \"top\",\n    \"symbolSize\": 60,\n    \"symbolType\": \"circle\",\n    \"title\": null\n  },\n  \"text\": {\n    \"color\": \"#C3CDCF\",\n    \"fontSize\": 10\n  },\n  \"title\": {\n    \"color\": \"#E6ECEC\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.6.2.1'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "display": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "252.0D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "400.0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#192225'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#26323A'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'DTP3 vaccination trend'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6ECEC'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% of infants vaccinated'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8C989C'"
+                    }
+                  }
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

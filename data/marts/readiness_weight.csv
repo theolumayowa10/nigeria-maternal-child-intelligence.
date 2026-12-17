@@ -1,0 +1,6 @@
+component,max_points,rule
+Operating status,35,"Functional 35, partially functional 20, not reported 15, non-functional/closed 0 (GRID3 functional_status)"
+Power,25,"Ward electricity access 2025 (VIIRS): 75%+ 25, 50-75 19, 25-50 12, 10-25 6, <10 0"
+Service scope,20,"Facility type: PHC/health centre/maternity/hospital 20, clinic 14, health post/dispensary 8, unclassified 10"
+Verified location,10,"Valid coordinates, inside its ward, not in a 50 m duplicate cluster"
+Public & BHCPF-eligible,10,Public ownership

@@ -1,0 +1,289 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "encoding": {
+    "x": {
+      "field": "Year",
+      "type": "quantitative",
+      "title": null,
+      "axis": {
+        "format": "d",
+        "tickCount": 4,
+        "grid": false,
+        "labelColor": "#55636A"
+      }
+    },
+    "y": {
+      "field": "DTP3 %",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domainMin": 0
+      },
+      "axis": {
+        "tickCount": 3,
+        "labelColor": "#55636A",
+        "gridDash": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "interpolate": "monotone",
+        "color": {
+          "x1": 1,
+          "y1": 1,
+          "x2": 1,
+          "y2": 0,
+          "gradient": "linear",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#192225"
+            },
+            {
+              "offset": 1,
+              "color": "#3D8597"
+            }
+          ]
+        },
+        "opacity": 0.35
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone",
+        "strokeWidth": 2.5,
+        "color": "#3D8597",
+        "strokeCap": "round"
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": 90
+          }
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#C49D4E",
+            "strokeDash": [
+              4,
+              4
+            ],
+            "strokeWidth": 1.2
+          },
+          "encoding": {
+            "y": {
+              "field": "t",
+              "type": "quantitative"
+            },
+            "x": null
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "x": 2,
+            "dy": -3,
+            "fontSize": 9.5,
+            "color": "#C49D4E",
+            "text": "IA2030 target: 90%"
+          },
+          "encoding": {
+            "y": {
+              "field": "t",
+              "type": "quantitative"
+            },
+            "x": null
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "r"
+            }
+          ],
+          "sort": [
+            {
+              "field": "Year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.r == 1"
+        },
+        {
+          "calculate": "format(datum['DTP3 %'], '.0f') + '%' + ' in ' + datum.Year",
+          "as": "l"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 36,
+            "color": "#8C989C"
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 6,
+            "dy": -10,
+            "fontSize": 10,
+            "color": "#8C989C"
+          },
+          "encoding": {
+            "text": {
+              "field": "l"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "r"
+            }
+          ],
+          "sort": [
+            {
+              "field": "Year",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.r == 1"
+        },
+        {
+          "calculate": "format(datum['DTP3 %'], '.0f') + '%'",
+          "as": "l"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 90,
+            "color": "#3D8597",
+            "stroke": "#192225",
+            "strokeWidth": 2
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dy": -16,
+            "fontSize": 15,
+            "fontWeight": 600,
+            "color": "#E6ECEC"
+          },
+          "encoding": {
+            "text": {
+              "field": "l"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "params": [
+        {
+          "name": "hov",
+          "select": {
+            "type": "point",
+            "encodings": [
+              "x"
+            ],
+            "nearest": true,
+            "on": "mouseover",
+            "clear": "mouseout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "opacity": 0,
+        "size": 400
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "Year",
+            "type": "ordinal"
+          },
+          {
+            "field": "DTP3 %",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hov",
+            "empty": false
+          }
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#8C989C",
+            "strokeDash": [
+              2,
+              2
+            ]
+          },
+          "encoding": {
+            "y": null
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 60,
+            "color": "#E6ECEC",
+            "stroke": "#3D8597",
+            "strokeWidth": 2
+          }
+        }
+      ]
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

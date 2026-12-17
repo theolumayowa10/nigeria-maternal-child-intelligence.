@@ -1,0 +1,126 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "datum['People reached'] / 1e6",
+      "as": "m"
+    },
+    {
+      "calculate": "datum.Rule == 'Need-ranked (chosen)'",
+      "as": "hi"
+    },
+    {
+      "calculate": "6",
+      "as": "track"
+    },
+    {
+      "calculate": "format(datum.m, '.2f') + 'm'",
+      "as": "lab"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Rule",
+      "type": "nominal",
+      "sort": [
+        "Need-ranked (chosen)",
+        "Reach-maximising",
+        "Population share by state",
+        "Equal split by state"
+      ],
+      "title": null,
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "labelLimit": 240,
+        "labelPadding": 8
+      }
+    },
+    "x": {
+      "field": "m",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          6
+        ]
+      },
+      "axis": null
+    },
+    "tooltip": [
+      {
+        "field": "Rule"
+      },
+      {
+        "field": "People reached",
+        "format": ",.0f"
+      },
+      {
+        "field": "Reach in robust-priority LGAs %",
+        "format": ".1f",
+        "title": "% in priority LGAs"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#223036",
+        "cornerRadius": 4,
+        "height": {
+          "band": 0.5
+        }
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "track"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadius": 4,
+        "height": {
+          "band": 0.5
+        }
+      },
+      "encoding": {
+        "x2": {
+          "datum": 0
+        },
+        "color": {
+          "condition": {
+            "test": "datum.hi",
+            "value": "#3D8597"
+          },
+          "value": "#4A5A60"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11,
+        "color": "#E6ECEC"
+      },
+      "encoding": {
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

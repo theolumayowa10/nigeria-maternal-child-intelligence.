@@ -1,0 +1,255 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "note": "Deneb (Vega-Lite 5). Dataset fields are listed in 'usermeta.fields'. Colours come from measures so the light/dark toggle works.",
+    "fields": [
+      "Rank (int, LGA rank or period)",
+      "Curve Value",
+      "KPI Label",
+      "KPI Value Text",
+      "KPI Sub",
+      "KPI Foot",
+      "Col Ink",
+      "Col Ink 2",
+      "Col Series 1"
+    ],
+    "reference": "KPI card row with sparkline and subtext (top of every page)"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "params": [
+    {
+      "name": "ink",
+      "expr": "data('dataset')[0]['Col Ink']"
+    },
+    {
+      "name": "ink2",
+      "expr": "data('dataset')[0]['Col Ink 2']"
+    },
+    {
+      "name": "s1",
+      "expr": "data('dataset')[0]['Col Series 1']"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 0,
+        "y": 0,
+        "fontSize": 10,
+        "fontWeight": 700,
+        "color": {
+          "expr": "ink2"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "KPI Label",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 0,
+        "y": 16,
+        "fontSize": 24,
+        "fontWeight": 600,
+        "color": {
+          "expr": "ink"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "KPI Value Text",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 0,
+        "y": 48,
+        "fontSize": 10,
+        "color": {
+          "expr": "ink2"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "KPI Sub",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "x": 0,
+        "y": {
+          "expr": "height"
+        },
+        "fontSize": 9.5,
+        "fontStyle": "italic",
+        "color": {
+          "expr": "ink2"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "KPI Foot",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "_rn"
+            }
+          ]
+        },
+        {
+          "filter": "datum._rn == 1"
+        }
+      ]
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "area",
+            "opacity": 0.15,
+            "color": {
+              "expr": "s1"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "Rank",
+              "type": "quantitative",
+              "axis": null,
+              "scale": {
+                "range": [
+                  {
+                    "expr": "width-90"
+                  },
+                  {
+                    "expr": "width"
+                  }
+                ]
+              }
+            },
+            "y": {
+              "field": "Curve Value",
+              "type": "quantitative",
+              "axis": null,
+              "scale": {
+                "range": [
+                  50,
+                  14
+                ]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 1.6,
+            "color": {
+              "expr": "s1"
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "Rank",
+              "type": "quantitative",
+              "axis": null,
+              "scale": {
+                "range": [
+                  {
+                    "expr": "width-90"
+                  },
+                  {
+                    "expr": "width"
+                  }
+                ]
+              }
+            },
+            "y": {
+              "field": "Curve Value",
+              "type": "quantitative",
+              "axis": null,
+              "scale": {
+                "range": [
+                  50,
+                  14
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

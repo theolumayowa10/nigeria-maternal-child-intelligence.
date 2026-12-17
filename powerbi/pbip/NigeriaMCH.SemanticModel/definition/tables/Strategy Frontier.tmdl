@@ -1,0 +1,80 @@
+table 'Strategy Frontier'
+	lineageTag: 1d3ebb48-1be8-57bc-a994-3a364320a6af
+
+	column Budget
+		dataType: string
+		lineageTag: 7a09ce05-255d-55e4-80c1-b188d1b57f9c
+		summarizeBy: none
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = User
+
+	column Rule
+		dataType: string
+		lineageTag: 457ab871-a47d-5c66-acf7-2762c3d077ed
+		summarizeBy: none
+		sourceColumn: Rule
+
+		annotation SummarizationSetBy = User
+
+	column 'PHCs funded'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36073ffb-a1ef-52e4-8688-9b008cf26edb
+		summarizeBy: none
+		sourceColumn: PHCs funded
+
+		annotation SummarizationSetBy = User
+
+	column 'People reached'
+		dataType: double
+		formatString: #,0
+		lineageTag: adec7e3c-a256-58c9-a19a-112a0c45e426
+		summarizeBy: none
+		sourceColumn: People reached
+
+		annotation SummarizationSetBy = User
+
+	column 'Reach in robust-priority LGAs %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7e09b419-3de7-509b-87a9-88b51a90cdd7
+		summarizeBy: none
+		sourceColumn: Reach in robust-priority LGAs %
+
+		annotation SummarizationSetBy = User
+
+	column 'Reach in worst fifth %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 93690113-fcf5-59c3-a590-c18fe37f811e
+		summarizeBy: none
+		sourceColumn: Reach in worst fifth %
+
+		annotation SummarizationSetBy = User
+
+	partition 'Strategy Frontier' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Budget = text, Rule = text, #"PHCs funded" = Int64.Type, #"People reached" = number, #"Reach in robust-priority LGAs %" = number, #"Reach in worst fifth %" = number],
+				        {
+						{"₦0.5bn", "Equal split by state", 148, 1134942, 34.8, 70.8},
+						{"₦0.5bn", "Need-ranked (chosen)", 156, 1807245, 100, 100},
+						{"₦0.5bn", "Population share by state", 139, 1075656, 39.4, 73.7},
+						{"₦0.5bn", "Reach-maximising", 156, 2980490, 42.4, 70.5},
+						{"₦1bn", "Equal split by state", 296, 2237195, 35.1, 69.9},
+						{"₦1bn", "Need-ranked (chosen)", 312, 3163038, 97.7, 100},
+						{"₦1bn", "Population share by state", 293, 2268533, 39.3, 72.7},
+						{"₦1bn", "Reach-maximising", 312, 5038207, 42.1, 73.6},
+						{"₦2bn", "Equal split by state", 592, 4173997, 33.6, 65},
+						{"₦2bn", "Need-ranked (chosen)", 625, 5625036, 94.1, 100},
+						{"₦2bn", "Population share by state", 597, 4420946, 38, 68.2},
+						{"₦2bn", "Reach-maximising", 625, 8413276, 39.4, 70.1}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "size": 6,
+        "color": "#55636A",
+        "opacity": 0.6
+      },
+      "encoding": {
+        "longitude": {
+          "field": "Longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "Latitude",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum['Gap fifth'] == 1"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.9,
+        "stroke": "#192225",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "longitude": {
+          "field": "Longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "Latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "Population",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              15,
+              220
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "field": "Primary action",
+          "type": "nominal",
+          "legend": {
+            "orient": "right",
+            "labelLimit": 140
+          },
+          "scale": {
+            "domain": [
+              "Upgrade readiness",
+              "Extend coverage",
+              "Power the PHCs",
+              "Demand-side outreach",
+              "Maintain"
+            ],
+            "range": [
+              "#7CC3C5",
+              "#C49D4E",
+              "#3D8597",
+              "#8A93B8",
+              "#55636A"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "LGA"
+          },
+          {
+            "field": "Primary action"
+          },
+          {
+            "field": "Population",
+            "format": ",.0f"
+          },
+          {
+            "field": "Median rank"
+          },
+          {
+            "field": "Robustness"
+          }
+        ]
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

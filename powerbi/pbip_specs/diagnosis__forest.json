@@ -1,0 +1,161 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "format(datum.r, '.2f') + (datum['p value'] < 0.001 ? '  p<0.001' : '  p=' + format(datum['p value'], '.3f'))",
+      "as": "lab"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Driver",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "r",
+        "order": "descending"
+      },
+      "axis": {
+        "labelColor": "#C3CDCF",
+        "labelLimit": 200
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#55636A"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "opacity": 0.6
+      },
+      "encoding": {
+        "x": {
+          "field": "CI low",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -1,
+              1
+            ]
+          },
+          "title": "Correlation across 37 states (95% CI)",
+          "axis": {
+            "tickCount": 5
+          }
+        },
+        "x2": {
+          "field": "CI high"
+        },
+        "color": {
+          "condition": {
+            "test": "datum['CI low'] > 0 || datum['CI high'] < 0",
+            "value": "#7CC3C5"
+          },
+          "value": "#55636A"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#C49D4E",
+        "thickness": 2,
+        "size": 14
+      },
+      "encoding": {
+        "x": {
+          "field": "Partial r",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "Partial r",
+            "format": ".2f",
+            "title": "Partial r (North/South)"
+          },
+          {
+            "field": "Partial p",
+            "format": ".3f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 80,
+        "stroke": "#192225",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "r",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.r < 0",
+            "value": "#E0858A"
+          },
+          "value": "#7CC3C5"
+        },
+        "tooltip": [
+          {
+            "field": "Driver"
+          },
+          {
+            "field": "r",
+            "format": ".2f"
+          },
+          {
+            "field": "CI low",
+            "format": ".2f"
+          },
+          {
+            "field": "CI high",
+            "format": ".2f"
+          },
+          {
+            "field": "p value",
+            "format": ".4f"
+          },
+          {
+            "field": "Verdict"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "x": "width",
+        "dx": 8,
+        "color": "#C3CDCF"
+      },
+      "encoding": {
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "width": "container",
+  "height": "container"
+}

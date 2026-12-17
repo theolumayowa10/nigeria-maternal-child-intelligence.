@@ -1,0 +1,36 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {"deneb": {"build": "1.6", "provider": "vegaLite"}, "note": "Overview page area charts (U5MR, DTP3, NMR by year). Dataset fields: year, value, selected_round (from dim_round slicer). Smooth spline, dots, gradient fill, two-level axis (year / decade), dashed marker at the selected NDHS round."},
+  "data": {"name": "dataset"},
+  "height": 170,
+  "transform": [
+    {"filter": "datum.year <= datum.selected_round"},
+    {"calculate": "floor(datum.year/10)*10 + 's'", "as": "decade"},
+    {"calculate": "\"'\" + substring(toString(datum.year), 2, 4)", "as": "yy"}
+  ],
+  "vconcat": [
+    {
+      "height": 170,
+      "layer": [
+        {"mark": {"type": "area", "interpolate": "monotone", "line": {"color": "#3D8597", "strokeWidth": 1.4},
+          "color": {"x1": 1, "y1": 0, "x2": 1, "y2": 1, "gradient": "linear",
+            "stops": [{"offset": 0, "color": "rgba(61,133,151,0.9)"}, {"offset": 1, "color": "rgba(61,133,151,0.03)"}]}},
+         "encoding": {"x": {"field": "year", "type": "ordinal", "axis": {"labelExpr": "\"'\" + substring(datum.label, 2, 4)", "title": null, "labelColor": "#8C989C", "tickColor": "#26323A", "domainColor": "#26323A", "labelFontSize": 9}},
+           "y": {"field": "value", "type": "quantitative", "scale": {"zero": true}, "axis": {"title": null, "grid": false, "tickCount": 3, "labelColor": "#8C989C", "domain": false, "labelFontSize": 9}}}},
+        {"mark": {"type": "circle", "size": 22, "color": "#C3CDCF", "stroke": "#192225", "strokeWidth": 0.8, "opacity": 1},
+         "encoding": {"x": {"field": "year", "type": "ordinal"}, "y": {"field": "value", "type": "quantitative"},
+           "tooltip": [{"field": "year", "title": "Year"}, {"field": "value", "title": "Value", "format": ".1f"}]}},
+        {"transform": [{"filter": "datum.year == datum.selected_round"}],
+         "mark": {"type": "rule", "strokeDash": [3, 3], "color": "#C49D4E"},
+         "encoding": {"x": {"field": "year", "type": "ordinal"}}}
+      ]
+    },
+    {
+      "height": 12,
+      "mark": {"type": "text", "color": "#8C989C", "fontSize": 9},
+      "transform": [{"aggregate": [{"op": "min", "field": "year", "as": "y0"}, {"op": "max", "field": "year", "as": "y1"}], "groupby": ["decade"]}],
+      "encoding": {"x": {"field": "decade", "type": "ordinal", "axis": null, "scale": {"paddingInner": 0}}, "text": {"field": "decade"}}
+    }
+  ],
+  "config": {"view": {"stroke": null}, "font": "Segoe UI", "concat": {"spacing": 2}}
+}

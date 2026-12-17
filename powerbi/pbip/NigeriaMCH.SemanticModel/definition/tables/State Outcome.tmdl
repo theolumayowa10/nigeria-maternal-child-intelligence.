@@ -1,0 +1,215 @@
+table 'State Outcome'
+	lineageTag: ea8c741d-9da0-5bc8-b0ac-492edfd1de83
+
+	column State
+		dataType: string
+		lineageTag: b5c3fb39-087c-5c84-9b65-be3f4afae282
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	column Zone
+		dataType: string
+		lineageTag: 0f1d226a-d28a-55e5-b8d1-f1c0ed3999c6
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = User
+
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 070d7071-40b2-5dd3-8fe8-1f4caad23f92
+		summarizeBy: none
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = User
+
+	column Population
+		dataType: double
+		formatString: #,0
+		lineageTag: b653c9d8-2136-5ecd-848c-84c2f0187e5b
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = User
+
+	column 'Skilled birth %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 381a3e86-0617-54cf-b7c3-ece01500622a
+		summarizeBy: none
+		sourceColumn: Skilled birth %
+
+		annotation SummarizationSetBy = User
+
+	column 'Facility delivery %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5a01c81c-9682-5d9f-a8d9-89a8de01a9d8
+		summarizeBy: none
+		sourceColumn: Facility delivery %
+
+		annotation SummarizationSetBy = User
+
+	column 'ANC4 %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: ae7a6b96-ce96-527e-ab4c-3c21ab3b94ca
+		summarizeBy: none
+		sourceColumn: ANC4 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Basic vaccination %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: daf0f43a-6998-5085-8145-04c66326256c
+		summarizeBy: none
+		sourceColumn: Basic vaccination %
+
+		annotation SummarizationSetBy = User
+
+	column 'Zero-dose %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6c922081-edcd-5aad-8dfc-1b750f6744d4
+		summarizeBy: none
+		sourceColumn: Zero-dose %
+
+		annotation SummarizationSetBy = User
+
+	column U5MR
+		dataType: double
+		formatString: 0
+		lineageTag: 53e07b19-e5b1-5aa9-8ee3-8351ff01baf7
+		summarizeBy: none
+		sourceColumn: U5MR
+
+		annotation SummarizationSetBy = User
+
+	partition 'State Outcome' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [State = text, Zone = text, Round = Int64.Type, Population = number, #"Skilled birth %" = number, #"Facility delivery %" = number, #"ANC4 %" = number, #"Basic vaccination %" = number, #"Zero-dose %" = number, U5MR = number],
+				        {
+						{"FCT", "North Central", 2013, 4974242.6, 70.9, 67.4, 84.1, 60.9, 7.3, 76},
+						{"Benue", "North Central", 2013, 6618609.7, 52.1, 51.5, 35.6, 20, 19.2, 127},
+						{"Kogi", "North Central", 2013, 5474204.7, 71.5, 79.7, 84.9, 35.6, 12.9, 72},
+						{"Kwara", "North Central", 2013, 3830345, 79.1, 75.3, 84.4, 42.9, 19.1, 63},
+						{"Nasarawa", "North Central", 2013, 3722825.8, 44.2, 44.9, 57.7, 20.1, 29.8, 119},
+						{"Niger", "North Central", 2013, 6726599.2, 33.4, 29.6, 50.5, 23, 10.9, 86},
+						{"Plateau", "North Central", 2013, 4904734, 35.8, 36.3, 37.8, 23.6, 25.7, 130},
+						{"Adamawa", "North East", 2013, 5358511.2, 38.7, 34.8, 64.7, 40.4, 13.3, 174},
+						{"Bauchi", "North East", 2013, 7780923.7, 20.1, 20.6, 42.3, 6.1, 44.3, 228},
+						{"Borno", "North East", 2013, 7583385.3, 24.9, 17.9, 27.6, 9.7, 71, 79},
+						{"Gombe", "North East", 2013, 3582238.5, 29.7, 31.1, 50.8, 22.4, 51.9, 186},
+						{"Taraba", "North East", 2013, 3430358.8, 15.7, 25.4, 38.8, 14.4, 9.7, 152},
+						{"Yobe", "North East", 2013, 4311120, 11.9, 8.8, 21, 6.9, 65.2, 143},
+						{"Jigawa", "North West", 2013, 6589633.4, 11.4, 10.1, 36.5, 3.6, 29.9, 218},
+						{"Kaduna", "North West", 2013, 10003146.6, 35.4, 33.6, 44.7, 35.3, 28.9, 73},
+						{"Kano", "North West", 2013, 15525758.3, 14.6, 13.6, 42.7, 13.2, 22.3, 158},
+						{"Katsina", "North West", 2013, 9291700.8, 8.3, 9.4, 24.5, 8.7, 4.9, 220},
+						{"Kebbi", "North West", 2013, 5141089.4, 9.8, 9.3, 18.1, 2.8, 5.8, 194},
+						{"Sokoto", "North West", 2013, 5751679.6, 6.5, 5.7, 15.3, 1.4, 24.1, 210},
+						{"Zamfara", "North West", 2013, 5298389.8, 6.9, 5.5, 18.8, 2.1, 28.6, 256},
+						{"Abia", "South East", 2013, 4421141.5, 74.6, 71.6, 83.6, 49.8, 5.4, 132},
+						{"Anambra", "South East", 2013, 6807210.1, 91.9, 90.6, 78.2, 51.6, 9, 87},
+						{"Ebonyi", "South East", 2013, 3630065.7, 67, 63.3, 76.2, 51.1, 8.1, 179},
+						{"Enugu", "South East", 2013, 5016455.8, 94, 87, 93.5, 45, 8.6, 111},
+						{"Imo", "South East", 2013, 6371382.1, 95.7, 89.9, 87.2, 62.4, 2.8, 133},
+						{"Ekiti", "South West", 2013, 4085818.8, 87.2, 85.5, 83.2, 49.4, 0, 105},
+						{"Lagos", "South West", 2013, 13039389.5, 86.2, 77.2, 92.8, 53.9, 4.2, 96},
+						{"Ogun", "South West", 2013, 10700354.4, 87.1, 76.7, 91.5, 24.4, 12.3, 93},
+						{"Ondo", "South West", 2013, 5329977.7, 67.3, 55.9, 76.9, 47.2, 14.9, 119},
+						{"Osun", "South West", 2013, 5470840.4, 94.1, 86.9, 93.4, 55.3, 5.8, 61},
+						{"Oyo", "South West", 2013, 9682662.4, 77.4, 73, 79.5, 25.8, 18.3, 76},
+						{"Akwa Ibom", "South South", 2013, 6469919.1, 48.5, 46.4, 55.1, 48, 7.2, 79},
+						{"Bayelsa", "South South", 2013, 2793321.1, 31.1, 25.9, 31.5, 51.5, 19.4, 91},
+						{"Cross River", "South South", 2013, 4348111.2, 41.3, 41.2, 72.5, 52.5, 6.1, 104},
+						{"Delta", "South South", 2013, 6717921.7, 61.9, 58.6, 76.1, 50.7, 19.2, 93},
+						{"Edo", "South South", 2013, 5110418.1, 79.3, 75, 71.2, 52.2, 1.8, 71},
+						{"Rivers", "South South", 2013, 9193328.1, 65.8, 51.2, 53.2, 55.5, 7.4, 98},
+						{"FCT", "North Central", 2018, 4974242.6, 72.9, 61.5, 67.7, 49.6, 9.1, 75},
+						{"Benue", "North Central", 2018, 6618609.7, 70, 70.6, 59.4, 27.4, 12.7, 59},
+						{"Kogi", "North Central", 2018, 5474204.7, 72.1, 71.2, 72.4, 26.2, 10.5, 148},
+						{"Kwara", "North Central", 2018, 3830345, 63.9, 56.8, 65.1, 29.3, 33.2, 74},
+						{"Nasarawa", "North Central", 2018, 3722825.8, 61.4, 56.1, 67.5, 39.1, 8.7, 120},
+						{"Niger", "North Central", 2018, 6726599.2, 27.7, 28.4, 34, 23.3, 13.4, 98},
+						{"Plateau", "North Central", 2018, 4904734, 46.4, 47.9, 54.3, 47.8, 8.6, 106},
+						{"Adamawa", "North East", 2018, 5358511.2, 49.6, 47.6, 70.2, 36.8, 18.8, 104},
+						{"Bauchi", "North East", 2018, 7780923.7, 23.8, 23.8, 40.4, 19.6, 28, 147},
+						{"Borno", "North East", 2018, 7583385.3, 31.6, 32.4, 36.8, 21.9, 22.7, 86},
+						{"Gombe", "North East", 2018, 3582238.5, 21.1, 30.2, 45.5, 18.2, 34.4, 189},
+						{"Taraba", "North East", 2018, 3430358.8, 30.2, 31.4, 49.8, 24.1, 20.1, 129},
+						{"Yobe", "North East", 2018, 4311120, 21.1, 18.9, 38.3, 20.6, 19.9, 152},
+						{"Jigawa", "North West", 2018, 6589633.4, 22.3, 21.8, 49.5, 23.8, 20.3, 213},
+						{"Kaduna", "North West", 2018, 10003146.6, 27.6, 17.2, 54.4, 21.8, 40.2, 187},
+						{"Kano", "North West", 2018, 15525758.3, 23.1, 20.1, 50.2, 34.3, 8.8, 164},
+						{"Katsina", "North West", 2018, 9291700.8, 20.6, 17.3, 38.5, 21.2, 32.9, 188},
+						{"Kebbi", "North West", 2018, 5141089.4, 4.7, 8.6, 26.7, 6.3, 20.6, 252},
+						{"Sokoto", "North West", 2018, 5751679.6, 10.3, 9.4, 29.9, 4.6, 52.4, 197},
+						{"Zamfara", "North West", 2018, 5298389.8, 13.8, 12, 29.8, 7.4, 58.5, 130},
+						{"Abia", "South East", 2018, 4421141.5, 96.9, 91.2, 88.5, 39, 4.3, 86},
+						{"Anambra", "South East", 2018, 6807210.1, 94.8, 88.4, 80.7, 75.8, 7.2, 58},
+						{"Ebonyi", "South East", 2018, 3630065.7, 52.8, 56.3, 73.3, 44.8, 1.7, 91},
+						{"Enugu", "South East", 2018, 5016455.8, 93.5, 81, 89, 36.4, 6.8, 61},
+						{"Imo", "South East", 2018, 6371382.1, 97.3, 93.5, 83.2, 62.6, 5, 87},
+						{"Ekiti", "South West", 2018, 4085818.8, 86, 73.1, 84.5, 41.1, 3.4, 95},
+						{"Lagos", "South West", 2018, 13039389.5, 82.2, 73.8, 78.6, 62.4, 1.7, 59},
+						{"Ogun", "South West", 2018, 10700354.4, 81.9, 74, 92.3, 23.1, 17.8, 30},
+						{"Ondo", "South West", 2018, 5329977.7, 87.6, 81.8, 83.3, 50.5, 12.4, 79},
+						{"Osun", "South West", 2018, 5470840.4, 94.9, 91.7, 97.4, 33.8, 5.7, 70},
+						{"Oyo", "South West", 2018, 9682662.4, 88, 71, 80, 23.3, 9.3, 64},
+						{"Akwa Ibom", "South South", 2018, 6469919.1, 39.7, 28.5, 64.6, 42, 9.6, 98},
+						{"Bayelsa", "South South", 2018, 2793321.1, 30.7, 26.6, 27.8, 18, 20.1, 31},
+						{"Cross River", "South South", 2018, 4348111.2, 57.8, 54.8, 62.5, 46, 4.4, 80},
+						{"Delta", "South South", 2018, 6717921.7, 67.5, 58.6, 67, 44.4, 12.5, 53},
+						{"Edo", "South South", 2018, 5110418.1, 86.3, 75.9, 72.8, 56.3, 5, 71},
+						{"Rivers", "South South", 2018, 9193328.1, 77, 46.4, 77.3, 39.2, 11, 79},
+						{"FCT", "North Central", 2024, 4974242.6, 82.4, 81.3, 79.9, 45.6, 5.8, 60},
+						{"Benue", "North Central", 2024, 6618609.7, 66.7, 59, 49.1, 25.4, 26.1, 53},
+						{"Kogi", "North Central", 2024, 5474204.7, 61.1, 62.2, 54.1, 16.8, 54.2, 78},
+						{"Kwara", "North Central", 2024, 3830345, 55.3, 51.5, 51.3, 28.1, 48.1, 14},
+						{"Nasarawa", "North Central", 2024, 3722825.8, 69.2, 55.7, 66, 42.3, 17.5, 106},
+						{"Niger", "North Central", 2024, 6726599.2, 33.7, 30.2, 34.7, 28.3, 51.2, 49},
+						{"Plateau", "North Central", 2024, 4904734, 50.1, 45.7, 46.4, 25.3, 26.7, 98},
+						{"Adamawa", "North East", 2024, 5358511.2, 24.4, 41.6, 56.4, 38.4, 25.1, 144},
+						{"Bauchi", "North East", 2024, 7780923.7, 28.4, 31.1, 46.6, 51.4, 32.3, 125},
+						{"Borno", "North East", 2024, 7583385.3, 37.7, 45.9, 61.1, 28.5, 21.2, 86},
+						{"Gombe", "North East", 2024, 3582238.5, 37.9, 48.5, 39.1, 49.2, 25.5, 157},
+						{"Taraba", "North East", 2024, 3430358.8, 33.8, 33, 50.5, 26, 32.1, 126},
+						{"Yobe", "North East", 2024, 4311120, 35.4, 32.1, 48.5, 37.4, 17.5, 145},
+						{"Jigawa", "North West", 2024, 6589633.4, 24.6, 21.4, 37.7, 56.9, 26.9, 161},
+						{"Kaduna", "North West", 2024, 10003146.6, 35.6, 25.9, 59.4, 35.7, 34, 153},
+						{"Kano", "North West", 2024, 15525758.3, 36.3, 32.7, 51.3, 35.8, 35.5, 158},
+						{"Katsina", "North West", 2024, 9291700.8, 19.1, 15.8, 37.2, 45.3, 34.1, 105},
+						{"Kebbi", "North West", 2024, 5141089.4, 9.6, 8.8, 14, 9.7, 78.1, 159},
+						{"Sokoto", "North West", 2024, 5751679.6, 12.4, 12.5, 22.7, 8.4, 84.2, 109},
+						{"Zamfara", "North West", 2024, 5298389.8, 13.2, 15.3, 21.5, 9.6, 73.4, 119},
+						{"Abia", "South East", 2024, 4421141.5, 95.2, 86, 79.1, 38, 1.3, 69},
+						{"Anambra", "South East", 2024, 6807210.1, 91.8, 83.2, 84.9, 48.7, 8.7, 72},
+						{"Ebonyi", "South East", 2024, 3630065.7, 73.6, 79.4, 61.7, 57.9, 1.8, 68},
+						{"Enugu", "South East", 2024, 5016455.8, 96.3, 92.6, 61.9, 51.8, 12.8, 49},
+						{"Imo", "South East", 2024, 6371382.1, 97.2, 97, 84.9, 59.1, 5, 85},
+						{"Ekiti", "South West", 2024, 4085818.8, 93.5, 81.7, 68.6, 56.6, 6, 44},
+						{"Lagos", "South West", 2024, 13039389.5, 86.6, 85.8, 95.4, 66.1, 3.1, 46},
+						{"Ogun", "South West", 2024, 10700354.4, 82.6, 83.3, 73.7, 51.4, 11.6, 60},
+						{"Ondo", "South West", 2024, 5329977.7, 76.3, 83.2, 66.3, 50.9, 23.5, 15},
+						{"Osun", "South West", 2024, 5470840.4, 91.7, 86.7, 92, 55.3, 8.4, 55},
+						{"Oyo", "South West", 2024, 9682662.4, 83.2, 75, 73.8, 31.1, 26.9, 23},
+						{"Akwa Ibom", "South South", 2024, 6469919.1, 51.5, 38.6, 65.7, 50.8, 6.9, 80},
+						{"Bayelsa", "South South", 2024, 2793321.1, 56.7, 46.1, 48.6, 63.4, 14.9, 73},
+						{"Cross River", "South South", 2024, 4348111.2, 56.2, 58.8, 80, 68.6, 2, 60},
+						{"Delta", "South South", 2024, 6717921.7, 81.4, 83, 60.5, 68.1, 6.2, 33},
+						{"Edo", "South South", 2024, 5110418.1, 92.8, 90.9, 63, 58.4, 2.1, 19},
+						{"Rivers", "South South", 2024, 9193328.1, 91.6, 56.9, 76.5, 55.7, 21.2, 54}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
